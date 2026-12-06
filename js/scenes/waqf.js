@@ -10,18 +10,18 @@
 TOPIC_SCENES.waqf = function (ctx) {
   const { THREE, scene, camera, controls } = ctx;
 
-  scene.background = new THREE.Color(0x9fd3f0);
-  scene.fog = new THREE.Fog(0x9fd3f0, 30, 70);
-  const hemi = new THREE.HemisphereLight(0xffffff, 0x5f7f3f, 0.75);
+  scene.background = new THREE.Color(0x0b1017);
+  scene.fog = new THREE.Fog(0x0b1017, 30, 70);
+  const hemi = new THREE.HemisphereLight(0xdfe6f0, 0x23301a, 0.7);
   scene.add(hemi);
   const sun = new THREE.DirectionalLight(0xfff1d6, 0.9);
   sun.position.set(10, 20, 8);
   scene.add(sun);
 
   // ground and a winding path
-  const ground = new THREE.Mesh(new THREE.CircleGeometry(30, 64), H3.mat(0x7fb661, { roughness: 1 }));
+  const ground = new THREE.Mesh(new THREE.CircleGeometry(30, 64), H3.mat(0x1d2a26, { roughness: 1 }));
   ground.rotation.x = -Math.PI / 2; scene.add(ground);
-  const plaza = new THREE.Mesh(new THREE.CircleGeometry(3.4, 40), H3.mat(0xd8c49a, { roughness: 1 }));
+  const plaza = new THREE.Mesh(new THREE.CircleGeometry(3.4, 40), H3.mat(0x33403d, { roughness: 1 }));
   plaza.rotation.x = -Math.PI / 2; plaza.position.y = 0.01; scene.add(plaza);
   // a geometric star tile in the plaza (two rotated squares)
   for (let r = 0; r < 2; r++) {
@@ -132,11 +132,11 @@ TOPIC_SCENES.waqf = function (ctx) {
   const sparkle = H3.glow(0xffe066, 5); sparkle.position.set(0, 1.5, 0); sparkle.material.opacity = 0; scene.add(sparkle);
 
   // ---------------- Hotspots ----------------
-  ctx.hotspot(new THREE.Vector3(0, 4.6, 0), "🔒 Asset preserved", "asset");
-  ctx.hotspot(trustee, "🧑‍💼 Trustee (mutawalli)", "trustee", { offset: new THREE.Vector3(0, 1.4, 0) });
-  ctx.hotspot(new THREE.Vector3(-6.5, 2.4, 3), "👨‍👩‍👧 Beneficiaries", "people");
-  ctx.hotspot(new THREE.Vector3(6.2, 2.4, -4), "❓ What is waqf?", "waqf");
-  ctx.hotspot(new THREE.Vector3(-5, 2.4, -6), "📜 Waqf in history", "history");
+  ctx.hotspot(new THREE.Vector3(0, 4.6, 0), "Asset preserved", "asset");
+  ctx.hotspot(trustee, "Trustee (mutawalli)", "trustee", { offset: new THREE.Vector3(0, 1.4, 0) });
+  ctx.hotspot(new THREE.Vector3(-6.5, 2.4, 3), "Beneficiaries", "people");
+  ctx.hotspot(new THREE.Vector3(6.2, 2.4, -4), "What is waqf?", "waqf");
+  ctx.hotspot(new THREE.Vector3(-5, 2.4, -6), "Waqf in history", "history");
 
   // ---------------- Camera ----------------
   camera.position.set(0, 14, 20);
@@ -146,12 +146,12 @@ TOPIC_SCENES.waqf = function (ctx) {
 
   // ---------------- Right panel ----------------
   ctx.tools.innerHTML = `
-    <h3>🕌 Waqf Village</h3>
+    <h3>Waqf Village</h3>
     <div class="how">${ctx.topic.howTo}</div>
     <div id="w-wallet"></div>
     <div class="tool-section">
       <div class="label-sm">1 · Donate an asset as waqf</div>
-      <div class="tool-row">${Object.keys(ASSETS).map((k) => `<button class="btn ghost small" data-a="${k}">${ASSETS[k].icon} ${ASSETS[k].name}</button>`).join("")}</div>
+      <div class="tool-row">${Object.keys(ASSETS).map((k) => `<button class="btn ghost small" data-a="${k}">${ASSETS[k].name}</button>`).join("")}</div>
     </div>
     <div class="tool-section">
       <div class="label-sm">2 · Move through time</div>
@@ -163,12 +163,13 @@ TOPIC_SCENES.waqf = function (ctx) {
     <div class="result-box good">
       <div class="label-sm" id="w-unit">Choose an asset above</div>
       <div class="big-number" id="w-count">0</div>
+      <div class="how">Teaching example: it assumes a fixed number of new people benefit each year. Real waqf results vary.</div>
       <div id="w-status">The asset: <b>preserved ✓</b> · Benefit: <b>given away ✓</b> · Donor's reward: <b>continuing ✓</b></div>
     </div>
-    <div class="tool-row"><button class="btn ghost small" id="w-hadith">📜 Sahih Muslim 1631</button><button class="btn ghost small" id="w-umar">📜 Umar's waqf</button><button class="btn ghost small" id="w-love">📖 3:92</button></div>
+    <div class="tool-row"><button class="btn ghost small" id="w-hadith">Sahih Muslim 1631</button><button class="btn ghost small" id="w-umar">Umar's waqf</button><button class="btn ghost small" id="w-love">3:92</button></div>
     <div class="tool-section">
       <div class="label-sm">3 · Learn more about waqf</div>
-      <div class="tool-row"><button class="btn ghost small" id="w-rumah">💧 Uthman's well of Rumah</button><button class="btn ghost small" id="w-kinds">📋 Kinds &amp; conditions</button><button class="btn ghost small" id="w-uae">🏛️ Waqf in the UAE today</button></div>
+      <div class="tool-row"><button class="btn ghost small" id="w-rumah">Uthman's well of Rumah</button><button class="btn ghost small" id="w-kinds">Kinds &amp; conditions</button><button class="btn ghost small" id="w-uae">Waqf in the UAE today</button></div>
     </div>`;
   const $t = (id) => ctx.tools.querySelector(id);
   ctx.tools.querySelectorAll("[data-a]").forEach((b) => b.onclick = () => donate(b.dataset.a));
@@ -191,18 +192,18 @@ TOPIC_SCENES.waqf = function (ctx) {
   function renderWallet() {
     if (!wBox.isConnected) return false;
     const st = W.state, m = ctx.money;
-    let html = `<div class="wallet-box"><div class="wb-head"><span class="label-sm">💳 Your wallet · step 3</span><span class="wb-bal">${m(st.balance)}</span></div>`;
+    let html = `<div class="wallet-box"><div class="wb-head"><span class="label-sm">Your wallet · step 3</span><span class="wb-bal">${m(st.balance)}</span></div>`;
     if (st.waqf > 0) {
-      html += `<div class="wb-note">✅ You gave ${m(st.waqf)} as a waqf (${st.waqfAsset}). The asset is never sold; its benefit keeps flowing.</div>
-               <button class="btn accent" id="w-journey">🌟 See my whole money journey</button>`;
+      html += `<div class="wb-note">You gave ${m(st.waqf)} as a waqf (${st.waqfAsset}). The asset is never sold; its benefit keeps flowing.</div>
+               <button class="btn accent" id="w-journey">See my whole money journey</button>`;
     } else if (st.balance <= 0) {
       html += `<div class="wb-note">Your wallet is empty, so the village below is a demonstration. To give from your own money journey, start at the Halal ATM, then invest in the Market.</div>
-               <button class="btn ghost small" id="w-atm">🏧 Go to the ATM ▶</button>`;
+               <button class="btn ghost small" id="w-atm">Go to the ATM ▶</button>`;
     } else {
       const amt = Math.round(st.balance * givePct / 100);
       html += `<div class="label-sm">How much of your wallet?</div>
                <div class="seg" id="w-pct">${[10, 25, 50].map((p) => `<button data-p="${p}" class="${p === givePct ? "on" : ""}">${p}%</button>`).join("")}</div>
-               <button class="btn accent" id="w-give" style="margin-top:8px">🕌 Endow ${m(amt)}${assetKey ? " as a " + ASSETS[assetKey].name.toLowerCase() : ""}</button>
+               <button class="btn accent" id="w-give" style="margin-top:8px">Endow ${m(amt)}${assetKey ? " as a " + ASSETS[assetKey].name.toLowerCase() : ""}</button>
                <div class="wb-note">${assetKey ? "Then watch 300 years pass." : "Choose an asset below first."}</div>`;
     }
     wBox.innerHTML = html + `</div>`;
@@ -211,10 +212,10 @@ TOPIC_SCENES.waqf = function (ctx) {
     on("#w-atm", () => window.APP_ENTER("atm"));
     on("#w-journey", () => W.open());
     on("#w-give", () => {
-      if (!assetKey) { ctx.toast("👇 First choose an asset to donate: water well, school, orchard or hospital."); return; }
+      if (!assetKey) { ctx.toast("First choose an asset to donate: water well, school, orchard or hospital."); return; }
       const amt = Math.round(st.balance * givePct / 100);
       if (W.endow(amt, ASSETS[assetKey].name)) {
-        ctx.toast("🕌 " + m(amt) + " endowed. Watch it keep giving for 300 years…");
+        ctx.toast("" + m(amt) + " endowed. Watch it keep giving for 300 years…");
         setYear(0); playTo(300, 20);
       }
     });
@@ -232,15 +233,16 @@ TOPIC_SCENES.waqf = function (ctx) {
     particles.forEach((p) => p.s.material.color.set(ASSETS[key].color));
     // "drop in" animation
     ctx.tween(0.8, (k) => { assetGroup.scale.setScalar(Math.max(0.01, k)); assetGroup.position.y = (1 - k) * 4; });
-    ctx.toast(`${ASSETS[key].icon} ${ASSETS[key].name} donated as waqf, for the sake of Allah`);
+    ctx.toast(`${ASSETS[key].name} donated as waqf, for the sake of Allah`);
     setYear(year);
     renderWallet();
   }
 
-  /** How many people have benefited after `y` years (simple model, grows as the village grows) */
+  /** How many people have benefited after `y` years. A plain teaching model: a fixed number of
+      new people every year on top of the starting number. It is not real data. */
   function benefited(y) {
     const a = ASSETS[assetKey];
-    return Math.round(a.initial + a.perYear * (y + (y * y) / 200));
+    return Math.round(a.initial + a.perYear * y);
   }
 
   function eraText(y) {
@@ -261,14 +263,14 @@ TOPIC_SCENES.waqf = function (ctx) {
     $t("#w-gen").textContent = tr("Generation " + (1 + Math.floor(y / 25)));
     $t("#w-era").textContent = tr(eraText(Math.round(y)));
     if (assetKey) {
-      $t("#w-unit").textContent = tr(ASSETS[assetKey].icon + " " + ASSETS[assetKey].unit);
+      $t("#w-unit").textContent = tr(ASSETS[assetKey].unit);
       $t("#w-count").textContent = benefited(y).toLocaleString("en-US");
     }
     // the trustee repairs the asset every 40 years using waqf income
     const rep = Math.floor(y / 40);
     if (assetKey && rep > lastRepair) {
       ctx.tween(1.2, (k) => { sparkle.material.opacity = Math.sin(k * Math.PI) * 0.9; });
-      ctx.toast("🔧 Year " + rep * 40 + ": the trustee repairs the " + ASSETS[assetKey].name.toLowerCase() + " using waqf income");
+      ctx.toast("Year " + rep * 40 + ": the trustee repairs the " + ASSETS[assetKey].name.toLowerCase() + " using waqf income");
     }
     lastRepair = rep;
     // grass gets a little greener and trees taller as the centuries pass

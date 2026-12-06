@@ -187,6 +187,8 @@ window.UI_AR = {
   "Local solar time at the solstice. Real clock times depend on your longitude, time zone and season.": "التوقيت الشمسي المحلي يوم الانقلاب. الأوقات الحقيقية تعتمد على خط الطول والمنطقة الزمنية والفصل.",
   "The Sun never gets 18° below the horizon here, so the angle rule gives no Fajr or Isha time": "لا تنخفض الشمس هنا 18° تحت الأفق، فلا تعطي قاعدة الزاوية وقتًا للفجر أو العشاء",
   "Angle from the Sun": "الزاوية عن الشمس",
+  // Waqf additions (check with a native speaker)
+  "Teaching example: it assumes a fixed number of new people benefit each year. Real waqf results vary.": "مثال تعليمي: يفترض أن عددًا ثابتًا من الأشخاص الجدد ينتفع كل سنة. تختلف نتائج الوقف الحقيقية.",
   // Halal Finance ATM additions (check with a native speaker)
   "For comparison, the Murabaha markup uses the same yearly rate, added once without compounding.": "للمقارنة، تُحسب ربحية المرابحة بالنسبة السنوية نفسها، تُضاف مرة واحدة دون تركيب.",
   // Ocean additions (check with a native speaker)

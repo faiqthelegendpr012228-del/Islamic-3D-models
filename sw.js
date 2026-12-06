@@ -12,7 +12,7 @@
    ===================================================================== */
 
 // BUILD START (written by tools/build_offline.py, do not edit by hand)
-const VERSION = "10acaa82af";
+const VERSION = "af178e6507";
 const CORE = [
 "./",
 "404.html",
