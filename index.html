@@ -1,230 +1,155 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Signs &amp; Systems · Islamic Studies Interactive Museum</title>
-  <meta name="description" content="Six interactive 3D exhibits connecting the Qur'an and Sunnah to science, money and everyday life.">
-  <!-- link previews (WhatsApp, Instagram, Teams…) -->
-  <link rel="canonical" href="https://islamicassist.netlify.app/">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Signs &amp; Systems">
-  <meta property="og:title" content="Signs &amp; Systems · Islamic Studies Interactive Museum">
-  <meta property="og:description" content="Six interactive 3D exhibits connecting the Qur'an and Sunnah to science, money and everyday life. GEMS Westminster School Sharjah.">
-  <meta property="og:url" content="https://islamicassist.netlify.app/">
-  <meta property="og:image" content="https://islamicassist.netlify.app/images/og-image.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Signs &amp; Systems: six interactive 3D exhibits on the Qur'an, science and money">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/dive.css">
-  <link rel="stylesheet" href="css/wallet.css">
-  <link rel="stylesheet" href="css/passport.css">
-  <link rel="stylesheet" href="css/video.css">
-  <link rel="stylesheet" href="css/kiosk.css">
-  <link rel="stylesheet" href="css/glossary.css">
-  <link rel="stylesheet" href="css/myths.css">
-  <link rel="stylesheet" href="css/i18n.css">
-  <link rel="stylesheet" href="css/ar.css">
-  <link rel="stylesheet" href="css/tools.css">
-  <!-- install as an app + works with no Wi-Fi (sw.js) -->
-  <link rel="manifest" href="manifest.webmanifest">
-  <meta name="theme-color" content="#08131f">
-  <link rel="icon" href="images/icon-192.png">
-  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="Signs &amp; Systems">
-  <!-- easy-read options (⚙ Settings) applied before the page draws, so it doesn't flicker -->
-  <script>
-    try {
-      var ez = JSON.parse(localStorage.getItem("signs-systems-easyread")) || {}, c = document.documentElement.classList;
-      if (ez.size === 1) c.add("ez-l"); if (ez.size === 2) c.add("ez-xl");
-      if (ez.dys) c.add("ez-dys"); if (ez.hc) c.add("ez-hc"); if (ez.calm) c.add("ez-calm");
-      // Arabic visitors: hide the English first paint until the page has been translated
-      if (localStorage.getItem("signs-systems-lang") === "ar" || /[?&]lang=ar/.test(location.search)) c.add("pre-ar");
-    } catch (e) {}
-  </script>
+<meta charset="utf-8">
+<!-- Old links such as /#ocean or /?lang=ar opened the app. Send them to app.html so they keep working. -->
+<script>
+  if (/^#(clock|sky|atm|market|waqf|ocean)$/.test(location.hash) || location.search) {
+    location.replace("app.html" + location.search + location.hash);
+  }
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signs &amp; Systems · Islamic Studies Interactive Museum</title>
+<meta name="description" content="Six interactive 3D exhibits connecting the Qur'an and Sunnah to science, money and everyday life.">
+<meta name="theme-color" content="#0b1017">
+<link rel="icon" href="images/icon-192.png">
+<style>
+  :root{
+    --bg:#0b1017; --bg2:#121923; --line:rgba(241,237,228,.10);
+    --text:#f1ede4; --text-2:#c3cad3; --muted:#98a2ae;
+    --accent:#d9b25f; --accent-ink:#1c1504;
+    --font:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    --mono:ui-monospace,"Cascadia Mono","SF Mono",Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.55 var(--font)}
+  a{color:inherit;text-decoration:none}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+
+  /* navigation */
+  nav{display:flex;align-items:center;gap:24px;height:72px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:500;font-size:18px;margin-inline-end:auto}
+  .star{width:16px;height:16px;fill:var(--accent);flex:none}
+  nav a.link{color:var(--text-2);font-size:15px;transition:color .15s}
+  nav a.link:hover{color:var(--text)}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:10px;font:500 15px var(--font);
+    border:1px solid var(--line);color:var(--text);background:transparent;cursor:pointer;transition:background-color .15s,filter .15s,transform .15s}
+  .btn:hover{background:var(--bg2)}
+  .btn:active{transform:scale(.98)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .btn.primary:hover{filter:brightness(1.08)}
+  .btn.lg{padding:14px 26px;font-size:17px}
+
+  /* hero */
+  .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center;min-height:calc(100vh - 72px);padding:24px 0 64px}
+  .eyebrow{font:400 14px var(--mono);color:var(--muted);margin:0 0 20px}
+  h1,h2.t,.card h3,.rail b{font-family:var(--serif)}
+  h1{font-weight:400;font-size:clamp(3rem,7vw,5.5rem);line-height:1.04;letter-spacing:-.01em;margin:0 0 28px;max-width:14ch}
+  .lead{color:var(--text-2);font-size:1.15rem;max-width:46ch;margin:0 0 36px}
+  .actions{display:flex;gap:12px;flex-wrap:wrap}
+
+  /* the signature object: an altitude ladder from the Moon to the sea floor */
+  .ladder{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:28px 28px 20px}
+  .ladder h2{font:400 14px var(--mono);color:var(--muted);margin:0 0 20px;display:flex;justify-content:space-between}
+  .rail{list-style:none;margin:0;padding:0;position:relative}
+  .rail::before{content:"";position:absolute;inset-block:14px;inset-inline-start:7px;width:1px;background:var(--line)}
+  .rail li a{display:grid;grid-template-columns:16px 1fr auto;gap:16px;align-items:center;padding:14px 12px;margin-inline:-12px;border-radius:10px;transition:background-color .15s}
+  .rail li a:hover{background:rgba(241,237,228,.04)}
+  .dot{width:15px;height:15px;border-radius:50%;background:var(--bg2);border:2px solid var(--c);position:relative;z-index:1}
+  .rail b{font-weight:500;display:block;font-size:17px}
+  .rail small{color:var(--muted);font-size:14px}
+  .alt{font:400 13px var(--mono);color:var(--muted);text-align:end;white-space:nowrap}
+
+  /* exhibits */
+  section.ex{padding:96px 0;border-top:1px solid var(--line)}
+  .head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:40px;flex-wrap:wrap}
+  h2.t{font-weight:400;font-size:clamp(2rem,4vw,3rem);line-height:1.12;margin:0;max-width:18ch}
+  .head p{color:var(--text-2);margin:0;max-width:44ch}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .card{display:flex;flex-direction:column;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:24px;min-height:220px;transition:border-color .15s}
+  .card:hover{border-color:var(--c)}
+  .card .n{font:400 13px var(--mono);color:var(--muted);display:flex;justify-content:space-between;margin-bottom:28px}
+  .card .n i{width:8px;height:8px;border-radius:50%;background:var(--c);align-self:center}
+  .card h3{font-weight:400;font-size:1.5rem;line-height:1.2;margin:0 0 10px}
+  .card p{color:var(--text-2);font-size:15px;margin:0 0 auto}
+  .card .go{margin-top:24px;color:var(--text);font-size:15px;font-weight:500}
+  .card .cat{color:var(--muted);font-size:14px;margin-top:20px}
+
+  footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--muted);font-size:14px}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+  @media (max-width:960px){
+    .hero{grid-template-columns:1fr;gap:48px;min-height:0;padding-top:24px}
+    .grid{grid-template-columns:1fr 1fr}
+    nav a.link{display:none}
+  }
+  @media (max-width:640px){
+    .wrap{padding:0 20px}
+    .grid{grid-template-columns:1fr}
+    section.ex{padding:64px 0}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to the exhibits</a>
+<div class="wrap">
+  <nav aria-label="Main">
+    <a class="logo" href="index.html"><svg class="star" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,0 61,25 85,15 75,39 100,50 75,61 85,85 61,75 50,100 39,75 15,85 25,61 0,50 25,39 15,15 39,25"/></svg>Signs &amp; Systems</a>
+    <a class="link" href="#exhibits">Exhibits</a>
+    <a class="link" href="app.html?lang=ar" lang="ar" dir="rtl">العربية</a>
+    <a class="btn primary" href="app.html">Begin the dive</a>
+  </nav>
 
-  <!-- Shown if JavaScript is switched off -->
-  <noscript>
-    <div style="position:fixed;inset:0;z-index:999;display:grid;place-items:center;background:#08131f;color:#f6f2e7;font:18px/1.5 'Segoe UI',Arial,sans-serif;padding:24px;text-align:center">
-      <div><h1 style="margin:0 0 8px">Signs &amp; Systems</h1>
-      <p>Six interactive 3D exhibits connecting the Qur'an and Sunnah to science, money and everyday life.</p>
-      <p>Please switch on JavaScript to open the museum.</p></div>
-    </div>
-  </noscript>
-
-  <!-- Shown until Three.js has loaded (needs an internet connection) -->
-  <div id="loading" class="hide" role="status"></div>
-
-  <main id="main" tabindex="-1">
-
-  <!-- ============ SCREEN 1: THE DIVE (homepage: space → sky → town → sea) ============ -->
-  <section id="screen-topics" class="screen dive active">
-    <nav id="dive-rail" class="hidden" aria-label="Exhibits"></nav>
-    <!-- The first screen is in the HTML, so it appears at once (dive.js then builds the whole journey) -->
-    <div id="dive">
-      <section class="dive-stop dive-hero zone-space" id="stop-hero">
-        <div class="sc"><div class="sc-stars"></div><div class="sc-stars s2"></div></div>
-        <div class="hero-inner">
-          <div class="kicker">GEMS Westminster School Sharjah</div>
-          <h1 class="title-xl">Signs &amp; Systems</h1>
-          <p class="subtitle">Don't just read the Qur'an's teachings. Explore them.</p>
-          <div class="divider"><span class="star" aria-hidden="true"></span></div>
-          <p class="hero-text">Six interactive 3D exhibits on one journey, from the Moon's orbit to the bottom of the sea. Scroll down to begin the dive.</p>
-          <button class="btn accent small hero-kiosk" id="hero-begin">▼ Begin the dive</button>
-          <button class="btn ghost small hero-kiosk" id="hero-kiosk" title="The website plays all six exhibits by itself (shortcut: Shift + K)">▶ Auto tour <kbd class="kbd-hint no-tr">Shift + K</kbd></button>
-          <div class="hero-scroll" aria-hidden="true"><span></span></div>
-        </div>
-      </section>
-    </div>
-  </section>
-
-  <!-- ============ SCREEN 2: START SCREEN for the chosen topic ============ -->
-  <section id="screen-start" class="screen">
-    <div class="screen-inner" style="padding-top:70px">
-      <div class="big-icon" id="start-icon">🏧</div>
-      <div class="kicker" id="start-cat">Islamic Studies</div>
-      <h1 class="title-xl" id="start-title">Signs &amp; Systems</h1>
-      <p class="subtitle" id="start-sub">Six interactive 3D exhibits</p>
-      <div class="divider"><span class="star" aria-hidden="true"></span></div>
-      <div class="label-sm">Presented by</div>
-      <div class="members" id="start-members"></div>
-      <div class="start-actions">
-        <button class="btn big accent" id="btn-start"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l14 9-14 9z"/></svg> Start</button>
-        <button class="btn big" id="btn-watch"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l14 9-14 9z"/></svg> Watch the video</button>
-        <button class="btn ghost" id="btn-back-topics">← Choose another topic</button>
-      </div>
-      <p class="edit-hint"><span id="start-class"></span></p>
-    </div>
-  </section>
-
-  <!-- ============ SCREEN 3: THE 3D APP ============ -->
-  <div id="app">
-    <canvas id="scene-canvas" role="img" aria-label="3D model"></canvas>
-    <div id="labels"></div>
-    <div class="scene-note" id="scene-note">Drag to rotate · Scroll to zoom · Right-drag to move</div>
-
-    <header id="topbar">
-      <div class="tb-title"><span id="tb-icon">🏧</span><div><span class="cat" id="tb-cat"></span><span id="tb-title"></span></div></div>
-      <button class="nav-btn on" data-view="explore"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36z"/></svg> Explore</button>
-      <button class="nav-btn" data-view="refs"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg> Qur'an &amp; Hadith</button>
-      <button class="nav-btn" data-view="life"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .7-1.5l7-6a2 2 0 0 1 2.6 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg> Real Life</button>
-      <button class="nav-btn watch" data-view="video"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l14 9-14 9z"/></svg> Watch video</button>
-      <button class="nav-btn present" data-view="present"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h20"/><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/><path d="m7 21 5-5 5 5"/></svg> Presentation Mode</button>
-      <button class="nav-btn" data-view="quiz"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg> Quiz</button>
-      <button class="nav-btn" data-view="myths"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6"/></svg> Myth or Fact</button>
-      <button class="nav-btn" data-view="credits"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/></svg> Credits</button>
-      <button class="nav-btn" data-view="home"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg> Topics</button>
-    </header>
-
-    <!-- right panel: controls for the current topic (filled by the scene file) -->
-    <aside id="tools"></aside>
-
-    <!-- left panel: info about whatever hotspot was clicked -->
-    <aside id="info"><button class="close" id="info-close" title="Close" aria-label="Close"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button><div id="info-body"></div></aside>
-
-    <!-- overlays -->
-    <section class="overlay" id="view-refs"><div class="overlay-inner" id="refs-body"></div></section>
-    <section class="overlay" id="view-life"><div class="overlay-inner" id="life-body"></div></section>
-    <section class="overlay" id="view-quiz"><div class="overlay-inner" id="quiz-body"></div></section>
-    <section class="overlay" id="view-myths"><div class="overlay-inner" id="myth-body"></div></section>
-    <section class="overlay" id="view-credits"><div class="overlay-inner" id="credits-body"></div></section>
-
-    <!-- presentation mode bar -->
-    <div id="present">
-      <div class="speaker"><div class="sp-label">Now speaking</div><div class="sp-name" id="sp-name"></div><div class="sp-label" id="sp-num">Presenter</div></div>
-      <div class="present-text">
-        <h3 id="pr-title"></h3>
-        <p id="pr-say"></p>
-        <div class="present-meta">
-          <span id="pr-step">Step 1 / 8</span>
-          <div class="progress"><div id="pr-progress"></div></div>
-          <span id="pr-timer">0:00</span>
-        </div>
-      </div>
-      <div class="present-btns">
-        <button class="btn accent" id="pr-next">Next ▶</button>
-        <button class="btn ghost small" id="pr-back">◀ Back</button>
-        <button class="btn ghost small" id="pr-exit">Exit</button>
+  <header class="hero">
+    <div>
+      <p class="eyebrow">Islamic Studies Interactive Museum</p>
+      <h1>Don't just read the Qur'an's teachings. Explore them.</h1>
+      <p class="lead">Six interactive 3D exhibits connecting the Qur'an and Sunnah to science, money and everyday life, on one journey from the Moon's orbit to the bottom of the sea.</p>
+      <div class="actions">
+        <a class="btn primary lg" href="app.html">Begin the dive</a>
+        <a class="btn lg" href="#exhibits">See the six exhibits</a>
       </div>
     </div>
 
-    <div id="toast" role="status" aria-live="polite"></div>
+    <aside class="ladder" aria-label="The journey, from space to the sea floor">
+      <h2><span>The journey</span><span>6 stops</span></h2>
+      <ol class="rail">
+        <li><a href="app.html#clock" style="--c:#b28cff"><span class="dot"></span><span><b>Cosmic Clock</b><small>Space</small></span><span class="alt">384,400 km up</span></a></li>
+        <li><a href="app.html#sky" style="--c:#4fa8ff"><span class="dot"></span><span><b>Sky Shield</b><small>Atmosphere</small></span><span class="alt">100 km up</span></a></li>
+        <li><a href="app.html#atm" style="--c:#2fbf9b"><span class="dot"></span><span><b>Halal Finance ATM</b><small>The Town</small></span><span class="alt">Ground level</span></a></li>
+        <li><a href="app.html#market" style="--c:#ff9f5a"><span class="dot"></span><span><b>Investment Simulator</b><small>The Market</small></span><span class="alt">Ground level</span></a></li>
+        <li><a href="app.html#waqf" style="--c:#e0b04a"><span class="dot"></span><span><b>Waqf</b><small>The Village</small></span><span class="alt">Ground level</span></a></li>
+        <li><a href="app.html#ocean" style="--c:#2bc4d8"><span class="dot"></span><span><b>Ocean Depth Explorer</b><small>The Deep Sea</small></span><span class="alt">1,000 m down</span></a></li>
+      </ol>
+    </aside>
+  </header>
+</div>
+
+<section class="ex" id="exhibits">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="t">Six exhibits, each one you can turn in your hands</h2>
+      <p>Drag to rotate, scroll to zoom, then read the verse and the science behind what you are looking at.</p>
+    </div>
+    <div class="grid">
+      <a class="card" href="app.html#clock" style="--c:#b28cff"><div class="n"><span>01</span><i></i></div><h3>Cosmic Clock</h3><p>The Sun and the Moon move by precise calculation</p><span class="cat">Scientific Miracles</span><span class="go">Enter exhibit</span></a>
+      <a class="card" href="app.html#sky" style="--c:#4fa8ff"><div class="n"><span>02</span><i></i></div><h3>Sky Shield</h3><p>Earth's protective atmosphere: the sky as a protected ceiling</p><span class="cat">Scientific Miracles</span><span class="go">Enter exhibit</span></a>
+      <a class="card" href="app.html#atm" style="--c:#2fbf9b"><div class="n"><span>03</span><i></i></div><h3>Halal Finance ATM</h3><p>Zakat, Sadaqah and the difference between trade and riba</p><span class="cat">Financial Contracts</span><span class="go">Enter exhibit</span></a>
+      <a class="card" href="app.html#market" style="--c:#ff9f5a"><div class="n"><span>04</span><i></i></div><h3>Islamic Business Investment Simulator</h3><p>Share the profit and the risk: Mudarabah &amp; Musharakah</p><span class="cat">Financial Contracts</span><span class="go">Enter exhibit</span></a>
+      <a class="card" href="app.html#waqf" style="--c:#e0b04a"><div class="n"><span>05</span><i></i></div><h3>Waqf: A Charity That Keeps Giving</h3><p>Keep the asset, give away its benefit, for generations</p><span class="cat">Financial Contracts</span><span class="go">Enter exhibit</span></a>
+      <a class="card" href="app.html#ocean" style="--c:#2bc4d8"><div class="n"><span>06</span><i></i></div><h3>Ocean Depth Explorer</h3><p>Darkness upon darkness, waves upon waves, and the barrier between two seas</p><span class="cat">Scientific Miracles</span><span class="go">Enter exhibit</span></a>
+    </div>
   </div>
-  </main>
+</section>
 
-  <!-- ============ SHARED WALLET (finance topics) ============ -->
-  <!-- floating buttons (bottom-left): passport always, wallet in the finance topics -->
-  <div id="hud">
-    <button id="wallet-chip" class="hud-chip" title="Open my money journey"></button>
-    <button id="passport-chip" class="hud-chip show" title="Open my explorer's passport"></button>
-    <button id="glossary-chip" class="hud-chip show" title="Glossary of Islamic terms" onclick="window.GLOSSARY && GLOSSARY.open()"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg> <span class="wc-steps" data-i18n="glossary.chip">Glossary</span></button>
-    <button id="kiosk-chip" class="hud-chip show" title="The website plays all six exhibits by itself (shortcut: Shift + K)" onclick="window.KIOSK && KIOSK.start()"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l14 9-14 9z"/></svg> <span class="wc-steps">Auto tour</span></button>
+<footer>
+  <div class="wrap">
+    <span>Muhammad Faiq Naveed · Y12-BD</span>
+    <span>GEMS Westminster School Sharjah</span>
   </div>
-  <section id="journey" class="modal" role="dialog" aria-label="My money journey"><div id="journey-body" class="modal-body"></div></section>
-  <section id="passport" class="modal" role="dialog" aria-label="Explorer's passport"><div id="passport-body" class="modal-body"></div></section>
-  <section id="certificate" class="modal" role="dialog" aria-label="Certificate"><div id="certificate-body"></div></section>
-
-  <!-- ===== Scripts =====
-       lib/three.min.js + OrbitControls: the Three.js r128 3D engine (MIT licence, lib/three-LICENSE.txt),
-       kept in the site so it still loads if a school network blocks outside CDNs.
-       Then settings, references and text, English/Arabic, the engine and the six scenes, the
-       toolkit, and screen-reader names for emoji buttons. -->
-  <!-- The scripts load after the first screen has been drawn, in this order, so the page
-       appears at once even on a slow phone connection -->
-  <script>
-    (function () {
-      var SCRIPTS = [
-        "lib/three.min.js",
-        "lib/OrbitControls.js",
-        "js/config.js",
-        "js/references.js",
-        "js/content.js",
-        "js/content-ar.js",
-        "js/references-ar.js",
-        "js/ui-ar.js",
-        "js/i18n.js",
-        "js/wallet.js",
-        "js/passport.js",
-        "js/helpers3d.js",
-        "js/scenes/atm.js",
-        "js/scenes/sky.js",
-        "js/scenes/waqf.js",
-        "js/scenes/clock.js",
-        "js/scenes/market.js",
-        "js/scenes/ocean.js",
-        "js/dive.js",
-        "js/app.js",
-        "js/narration.js",
-        "js/video.js",
-        "js/kiosk.js",
-        "js/ar.js",
-        "js/glossary-data.js",
-        "js/glossary.js",
-        "js/myths-data.js",
-        "js/myths.js",
-        "js/prayer.js",
-        "js/zakat.js",
-        "js/timeline.js",
-        "js/settings.js",
-        "js/toolkit.js",
-        "js/a11y.js"
-      ];
-      function go() {
-        SCRIPTS.forEach(function (src) {
-          var s = document.createElement("script");
-          s.src = src; s.async = false;          // keep the order
-          document.body.appendChild(s);
-        });
-      }
-      if (document.readyState === "complete") setTimeout(go, 0);
-      else window.addEventListener("load", function () { setTimeout(go, 0); });
-    })();
-  </script>
+</footer>
 </body>
 </html>

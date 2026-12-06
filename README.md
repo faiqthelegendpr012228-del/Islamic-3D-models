@@ -48,7 +48,7 @@ Six interactive 3D exhibits that connect the Qur'an and Sunnah to science, money
 That's it: no installing and no server.
 The 3D engine (Three.js) is included in the `lib` folder, so the exhibits open without an internet connection, even from the folder. The **live website** also works offline once it has been opened (see ⚙ Settings → Works with no Wi-Fi).
 
-**Shortcut:** to jump straight to one topic, add its name after a `#`, for example `index.html#ocean`.
+**Shortcut:** to jump straight to one topic, add its name after a `#`, for example `app.html#ocean`.
 Topic names: `atm`, `sky`, `waqf`, `clock`, `market`, `ocean`.
 
 ---
@@ -104,7 +104,8 @@ arabic: "[PASTE ARABIC TEXT HERE from quran.com/2/275]",
 
 | File | In simple words |
 |---|---|
-| `index.html` | The main page. It holds the screens, buttons and panels, and loads all the scripts. |
+| `index.html` | The landing page. It links into the exhibits in `app.html`. |
+| `app.html` | The app. It holds the screens, buttons and panels, and loads all the scripts. |
 | `info-card.html` | Printable **A5 project information card**. Choose the topic, then press **Print** (pick A5 paper). |
 | `demo-script.md` | The **2-minute presentation script** for all 6 topics, for one presenter (matches Presentation Mode). |
 | `README.md` | This guide. |

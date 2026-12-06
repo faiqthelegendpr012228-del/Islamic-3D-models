@@ -12,13 +12,15 @@
    ===================================================================== */
 
 // BUILD START (written by tools/build_offline.py, do not edit by hand)
-const VERSION = "be3e055e1b";
+const VERSION = "b8546133aa";
 const CORE = [
 "./",
 "404.html",
+"app.html",
 "index.html",
 "manifest.webmanifest",
 "revision.html",
+".impeccable/hook.cache.json",
 "css/ar.css",
 "css/dive.css",
 "css/glossary.css",
