@@ -11,8 +11,8 @@ TOPIC_SCENES.atm = function (ctx) {
   const money = ctx.money;
 
   // ---------------- Scene, lights, floor & patterned wall ----------------
-  scene.background = new THREE.Color(0x0a1724);
-  scene.fog = new THREE.Fog(0x0a1724, 18, 40);
+  scene.background = new THREE.Color(0x0b1017);          // same dark stage as the interface
+  scene.fog = new THREE.Fog(0x0b1017, 18, 40);
   scene.add(new THREE.HemisphereLight(0xdfefff, 0x1a2a3a, 0.9));
   const sun = new THREE.DirectionalLight(0xffffff, 0.8);
   sun.position.set(5, 10, 8);
@@ -105,10 +105,10 @@ TOPIC_SCENES.atm = function (ctx) {
 
   // ---------------- Sadaqah causes ----------------
   const causes = [
-    { id: "water", name: "Clean Water", icon: "💧", pos: new THREE.Vector3(-5.2, 0, 1.2), color: 0x4fa8ff, total: 0 },
-    { id: "food", name: "Food Bank", icon: "🍞", pos: new THREE.Vector3(-3.6, 0, 3.6), color: 0xff9f5a, total: 0 },
-    { id: "school", name: "School Books", icon: "📚", pos: new THREE.Vector3(3.6, 0, 3.6), color: 0xb28cff, total: 0 },
-    { id: "orphans", name: "Orphan Care", icon: "🤲", pos: new THREE.Vector3(5.2, 0, 1.2), color: 0x3ddc97, total: 0 }
+    { id: "water", name: "Clean Water", icon: "", pos: new THREE.Vector3(-5.2, 0, 1.2), color: 0x4fa8ff, total: 0 },
+    { id: "food", name: "Food Bank", icon: "", pos: new THREE.Vector3(-3.6, 0, 3.6), color: 0xff9f5a, total: 0 },
+    { id: "school", name: "School Books", icon: "", pos: new THREE.Vector3(3.6, 0, 3.6), color: 0xb28cff, total: 0 },
+    { id: "orphans", name: "Orphan Care", icon: "", pos: new THREE.Vector3(5.2, 0, 1.2), color: 0x3ddc97, total: 0 }
   ];
   causes.forEach((c) => {
     const g = new THREE.Group(); g.position.copy(c.pos);
@@ -165,7 +165,7 @@ TOPIC_SCENES.atm = function (ctx) {
 
   // ---------------- Hotspots on the ATM ----------------
   ctx.hotspot(new THREE.Vector3(-1.75, 4.25, 0.9), "Why an ATM?", "atm", { anchor: "right" });
-  ctx.hotspot(new THREE.Vector3(1.75, 3.75, 0.9), "📖 Learn: this screen", () => ctx.info(currentTab || "atm"), { anchor: "left" });
+  ctx.hotspot(new THREE.Vector3(1.75, 3.75, 0.9), "Learn: this screen", () => ctx.info(currentTab || "atm"), { anchor: "left" });
 
   // ---------------- Camera ----------------
   camera.position.set(0, 4, 13);
@@ -178,7 +178,7 @@ TOPIC_SCENES.atm = function (ctx) {
   // =====================================================================
   const T = ctx.tools;
   T.innerHTML = `
-    <h3>🏧 Halal Finance ATM</h3>
+    <h3>Halal Finance ATM</h3>
     <div class="how">${ctx.topic.howTo}</div>
     <div id="atm-wallet"></div>
     <div class="seg" id="atm-tabs">
@@ -195,38 +195,38 @@ TOPIC_SCENES.atm = function (ctx) {
   function renderWallet() {
     if (!wBox.isConnected) return false;            // topic closed: stop listening
     const st = W.state, nisab = ctx.config.defaultNisab;
-    let html = `<div class="wallet-box"><div class="wb-head"><span class="label-sm">💳 Your wallet · step 1</span><span class="wb-bal">${money(st.balance)}</span></div>`;
+    let html = `<div class="wallet-box"><div class="wb-head"><span class="label-sm">Your wallet · step 1</span><span class="wb-bal">${money(st.balance)}</span></div>`;
     if (!st.earned) {
-      html += `<button class="btn accent" id="w-earn">💼 Withdraw my savings (${money(W.START_SAVINGS)})</button>
+      html += `<button class="btn accent" id="w-earn">Withdraw my savings (${money(W.START_SAVINGS)})</button>
                <div class="wb-note">Savings you have held for one full lunar year.</div>`;
     } else if (!st.zakatPaid) {
-      html += `<button class="btn accent" id="w-zakat">🕌 Pay zakat from my wallet (2.5%)</button>
+      html += `<button class="btn accent" id="w-zakat">Pay zakat from my wallet (2.5%)</button>
                <div class="wb-note">Your savings are above the nisab (${money(nisab)}), so zakat is due.</div>`;
     } else {
-      html += `<div class="wb-note">✅ Savings withdrawn and purified with zakat.</div>
-               <button class="btn accent" id="w-next">🏪 Next: grow it fairly in the Market ▶</button>`;
+      html += `<div class="wb-note">Savings withdrawn and purified with zakat.</div>
+               <button class="btn accent" id="w-next">Next: grow it fairly in the Market ▶</button>`;
     }
-    if (st.earned) html += `<button class="btn ghost small" id="w-loan">🏦 Ask for a ${money(20000)} interest loan</button>`;
+    if (st.earned) html += `<button class="btn ghost small" id="w-loan">Ask for a ${money(20000)} interest loan</button>`;
     wBox.innerHTML = html + `</div>`;
     const on = (id, fn) => { const b = wBox.querySelector(id); if (b) b.onclick = fn; };
     on("#w-earn", () => {
       W.earn();
       for (let i = 0; i < 6; i++) launchCoin(causes[i % causes.length], i * 0.1);
       drawScreen("WITHDRAWAL", ["Savings: " + money(W.START_SAVINGS), "Held for one lunar year", "Next: pay zakat"], "#3ddc97");
-      ctx.toast("💼 " + money(W.START_SAVINGS) + " added to your wallet");
+      ctx.toast("" + money(W.START_SAVINGS) + " added to your wallet");
     });
     on("#w-zakat", () => {
       const z = W.payZakat(nisab);
       if (z > 0) {
         drawScreen("ZAKAT PAID", ["2.5% of your savings", "Zakat: " + money(z), "To the 8 groups of 9:60"], "#3ddc97");
-        ctx.toast("🕌 Zakat of " + money(z) + " paid. Your wealth is purified.");
+        ctx.toast("Zakat of " + money(z) + " paid. Your wealth is purified.");
         ctx.info("zakat");
-      } else if (z === -1) ctx.toast("ℹ️ Your balance is below the nisab, so no zakat is due.");
+      } else if (z === -1) ctx.toast("Your balance is below the nisab, so no zakat is due.");
     });
     on("#w-loan", () => {
       W.refuseLoan();
       drawScreen("LOAN REFUSED", ["Interest = riba", "2:275 Trade ✓  Riba ✗", "Try Murabaha instead"], "#ff6b6b");
-      ctx.toast("❌ The Halal ATM refuses interest loans: riba is forbidden (2:275).");
+      ctx.toast("The Halal ATM refuses interest loans: riba is forbidden (2:275).");
       ctx.info("riba");
     });
     on("#w-next", () => window.APP_ENTER("market"));
@@ -252,22 +252,28 @@ TOPIC_SCENES.atm = function (ctx) {
     const when = d ? d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "";
     return `Nisab = 85 g of gold × ${ctx.money(c.goldPricePerGram)} per gram${when ? ` (price on ${when})` : ""}. Gold prices change every day, so type today's nisab if it has changed.`;
   }
+  /** Some scholars use the silver nisab (595 g), which is lower than the gold one */
+  function silverNote() {
+    const c = ctx.config;
+    return `Some scholars use the silver nisab (595 g of silver, about ${ctx.money(595 * c.silverPricePerGram)}), which is lower. Ask a trusted scholar which applies to you.`;
+  }
   function renderZakat() {
     tabEl.innerHTML = `
       <div class="tool-section">
         <div class="label-sm">Your wealth (held for one lunar year)</div>
-        <div class="field">💵 Cash & bank savings <input type="number" id="z-cash" value="0" min="0"></div>
-        <div class="field">🥇 Gold & silver value <input type="number" id="z-gold" value="0" min="0"></div>
-        <div class="field">📦 Business stock / shares <input type="number" id="z-stock" value="0" min="0"></div>
-        <div class="field">🤝 Money others owe you <input type="number" id="z-owed" value="0" min="0"></div>
-        <div class="field">➖ Debts due now <input type="number" id="z-debt" value="0" min="0"></div>
-        <div class="field">⚖️ Nisab (85 g gold) <input type="number" id="z-nisab" value="${ctx.config.defaultNisab}" min="0" step="0.01"></div>
+        <div class="field">Cash & bank savings <input type="number" id="z-cash" value="0" min="0"></div>
+        <div class="field">Gold & silver value <input type="number" id="z-gold" value="0" min="0"></div>
+        <div class="field">Business stock / shares <input type="number" id="z-stock" value="0" min="0"></div>
+        <div class="field">Money others owe you <input type="number" id="z-owed" value="0" min="0"></div>
+        <div class="field">Debts due now <input type="number" id="z-debt" value="0" min="0"></div>
+        <div class="field">Nisab (85 g gold) <input type="number" id="z-nisab" value="${ctx.config.defaultNisab}" min="0" step="0.01"></div>
         <div class="how">${priceNote()}</div>
+        <div class="how">${silverNote()}</div>
         <button class="btn accent" id="z-calc" style="width:100%">Calculate Zakat</button>
       </div>
       <div id="z-out"></div>
       <button class="btn ghost small" id="z-who" style="width:100%">Who receives zakat? (9:60)</button>
-      <button class="btn small" id="z-family" style="width:100%;margin-top:6px">🧮 Full family calculator (gold in grams)</button>`;
+      <button class="btn small" id="z-family" style="width:100%;margin-top:6px">Full family calculator (gold in grams)</button>`;
     tabEl.querySelector("#z-calc").onclick = calcZakat;
     tabEl.querySelector("#z-who").onclick = showRecipients;
     tabEl.querySelector("#z-family").onclick = () => window.ZAKAT && ZAKAT.open();
@@ -282,8 +288,8 @@ TOPIC_SCENES.atm = function (ctx) {
     const nisab = v("#z-nisab");
     const due = total >= nisab && total > 0;
     const zakat = due ? total * 0.025 : 0;
-    const why = debts > assets ? "ℹ️ Your debts are more than your savings, so no zakat is due." :
-      due ? "✅ Above the nisab: zakat is due." : "ℹ️ Below the nisab: no zakat is due this year.";
+    const why = debts > assets ? "Your debts are more than your savings, so no zakat is due." :
+      due ? "Above the nisab: zakat is due." : "Below the nisab: no zakat is due this year.";
     tabEl.querySelector("#z-out").innerHTML = `
       <div class="result-box ${due ? "good" : ""}">
         <div class="label-sm">Zakatable wealth</div><div style="font-size:1.4rem;font-weight:800">${money(total)}</div>
@@ -324,15 +330,16 @@ TOPIC_SCENES.atm = function (ctx) {
     tabEl.querySelector("#r-late-v").textContent = late;
     // Interest loan: compound interest, and extra interest keeps adding for every late month
     const interestTotal = amt * Math.pow(1 + rate, years) * Math.pow(1 + rate / 12, late);
-    // Murabaha: the bank buys the car and sells it for a price agreed ONCE (same profit rate for the example).
-    // Lateness does NOT increase the price.
-    const murabaha = amt * (1 + rate * years * 0.85);
+    // Murabaha: the bank buys the car and sells it for a price agreed ONCE. For a fair comparison the markup
+    // uses the same yearly rate, added once and not compounded. Lateness does NOT increase the price.
+    const murabaha = amt * (1 + rate * years);
     const qard = amt;
     const max = Math.max(interestTotal, murabaha, qard);
     const bar = (v, c) => `<div class="bar"><div class="val">${money(v)}</div><div class="fill" style="height:${(v / max) * 100}%;background:${c}"></div></div>`;
     tabEl.querySelector("#r-bars").innerHTML = bar(interestTotal, "#ff6b6b") + bar(murabaha, "#3ddc97") + bar(qard, "#4fa8ff");
     tabEl.querySelector("#r-out").innerHTML = `
       <div class="result-box bad"><b>Interest loan:</b> money is rented out for a guaranteed extra. ${late ? `Being ${late} months late adds <b>${money(interestTotal - amt * Math.pow(1 + rate, years))}</b> more, and the debt keeps growing.` : "Try the late-payment slider ↑"}</div>
+      <div class="how">For comparison, the Murabaha markup uses the same yearly rate, added once without compounding.</div>
       <div class="result-box good"><b>Murabaha:</b> the bank really buys the car, takes the risk of owning it, and sells it to you at a price fixed in advance. Paying late does <b>not</b> increase it.</div>
       <div class="result-box"><b>Qard Hasan:</b> a friend or family member lends and you return exactly what you borrowed.</div>`;
     drawScreen("RIBA CHECK", ["Interest: " + money(interestTotal), "Murabaha: " + money(murabaha) + " (fixed)", "Qard Hasan: " + money(qard), "2:275 Trade ✓  Riba ✗"], "#ff6b6b");
@@ -350,7 +357,7 @@ TOPIC_SCENES.atm = function (ctx) {
       </div>
       <div class="result-box good">
         <div class="label-sm">Total given</div><div class="big-number" id="s-total">${money(totalGiven)}</div>
-        <div>🌾 The Qur'an's parable (2:261): one seed grows <b>7 ears × 100 grains = 700</b>. Allah multiplies reward for whom He wills.</div>
+        <div>The Qur'an's parable (2:261): one seed grows <b>7 ears × 100 grains = 700</b>. Allah multiplies reward for whom He wills.</div>
       </div>`;
     tabEl.querySelectorAll("#s-amt button").forEach((b) => b.onclick = () => {
       tabEl.querySelectorAll("#s-amt button").forEach((x) => x.classList.remove("on")); b.classList.add("on");
@@ -414,7 +421,7 @@ TOPIC_SCENES.atm = function (ctx) {
     scene.add(card);
     flyingCards.push({ card, start: card.position.clone(), end: new THREE.Vector3(it.halal ? -1.6 : 1.6, 0.6, 4.6), t: 0, dur: 1 });
     tabEl.querySelectorAll("button").forEach((b) => b.disabled = true);
-    tabEl.querySelector("#g-fb").innerHTML = `<div class="result-box ${right ? "good" : "bad"}">${right ? "✅ Correct!" : "❌ Not quite."} It is <b>${it.halal ? "HALAL" : "HARAM"}</b>. ${it.why}</div>
+    tabEl.querySelector("#g-fb").innerHTML = `<div class="result-box ${right ? "good" : "bad"}">${right ? "Correct!" : "Not quite."} It is <b>${it.halal ? "HALAL" : "HARAM"}</b>. ${it.why}</div>
       <button class="btn accent" id="g-next" style="width:100%">Next ▶</button>`;
     tabEl.querySelector("#g-next").onclick = () => { sortI++; renderSort(); };
   }
@@ -430,7 +437,7 @@ TOPIC_SCENES.atm = function (ctx) {
   // ANIMATION (called every frame)
   // =====================================================================
   function update(dt, time) {
-    header.material.color.setScalar(0.85 + Math.sin(time * 2) * 0.15);   // gentle glowing header
+    header.material.color.setScalar(1);   // steady header (no glowing loop)
     // flying coins follow an arc from the cash slot to the cause
     for (let i = flyingCoins.length - 1; i >= 0; i--) {
       const f = flyingCoins[i];

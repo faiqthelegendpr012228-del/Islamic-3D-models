@@ -187,6 +187,8 @@ window.UI_AR = {
   "Local solar time at the solstice. Real clock times depend on your longitude, time zone and season.": "التوقيت الشمسي المحلي يوم الانقلاب. الأوقات الحقيقية تعتمد على خط الطول والمنطقة الزمنية والفصل.",
   "The Sun never gets 18° below the horizon here, so the angle rule gives no Fajr or Isha time": "لا تنخفض الشمس هنا 18° تحت الأفق، فلا تعطي قاعدة الزاوية وقتًا للفجر أو العشاء",
   "Angle from the Sun": "الزاوية عن الشمس",
+  // Halal Finance ATM additions (check with a native speaker)
+  "For comparison, the Murabaha markup uses the same yearly rate, added once without compounding.": "للمقارنة، تُحسب ربحية المرابحة بالنسبة السنوية نفسها، تُضاف مرة واحدة دون تركيب.",
   // Ocean additions (check with a native speaker)
   "The boundary is sharp but not a solid wall: a few particles slowly cross it.": "الحاجز واضح لكنه ليس جدارًا صلبًا: تعبره بعض الجسيمات ببطء.",
   // Sky Shield additions (check with a native speaker)
@@ -245,6 +247,7 @@ window.UI_AR_PATTERNS = [
   [/^(\d+)\/(\d+) · (.+)$/, "$1/$2 · $3"],
   [/^(\d+)% of the face is lit · a new month starts when the crescent is sighted$/, "$1٪ من الوجه مضاء · يبدأ الشهر الجديد عند رؤية الهلال"],
   [/^Angle from the Sun: (\d+)°$/, "الزاوية عن الشمس: $1°"],
+  [/^Some scholars use the silver nisab \(595 g of silver, about (.+)\), which is lower\. Ask a trusted scholar which applies to you\.$/, "يعتمد بعض العلماء نصاب الفضة (595 غرامًا من الفضة، أي نحو $1)، وهو أقل. اسأل عالمًا موثوقًا عمّا يناسبك."],
   [/^(.+): real thickness ([\d,]+) km · drawn (\d+)× (thicker|thinner)$/, (m, t) => `${t(m[1])}: السماكة الحقيقية ${m[2]} كم · مرسومة ${m[4] === "thicker" ? "أسمك" : "أرقّ"} بمقدار ${m[3]}×`],
   [/^You need to buy a AED ([\d,]+) car$/, "تحتاج إلى شراء سيارة بقيمة $1 درهم"],
   [/^Withdraw my savings \(AED ([\d,]+)\)$/, "اسحب مدخراتي ($1 درهم)"],
