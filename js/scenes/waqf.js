@@ -165,7 +165,11 @@ TOPIC_SCENES.waqf = function (ctx) {
       <div class="big-number" id="w-count">0</div>
       <div id="w-status">The asset: <b>preserved ✓</b> · Benefit: <b>given away ✓</b> · Donor's reward: <b>continuing ✓</b></div>
     </div>
-    <div class="tool-row"><button class="btn ghost small" id="w-hadith">📜 Sahih Muslim 1631</button><button class="btn ghost small" id="w-umar">📜 Umar's waqf</button><button class="btn ghost small" id="w-love">📖 3:92</button></div>`;
+    <div class="tool-row"><button class="btn ghost small" id="w-hadith">📜 Sahih Muslim 1631</button><button class="btn ghost small" id="w-umar">📜 Umar's waqf</button><button class="btn ghost small" id="w-love">📖 3:92</button></div>
+    <div class="tool-section">
+      <div class="label-sm">3 · Learn more about waqf</div>
+      <div class="tool-row"><button class="btn ghost small" id="w-rumah">💧 Uthman's well of Rumah</button><button class="btn ghost small" id="w-kinds">📋 Kinds &amp; conditions</button><button class="btn ghost small" id="w-uae">🏛️ Waqf in the UAE today</button></div>
+    </div>`;
   const $t = (id) => ctx.tools.querySelector(id);
   ctx.tools.querySelectorAll("[data-a]").forEach((b) => b.onclick = () => donate(b.dataset.a));
   $t("#w-slider").oninput = (e) => setYear(+e.target.value);
@@ -174,6 +178,9 @@ TOPIC_SCENES.waqf = function (ctx) {
   $t("#w-hadith").onclick = () => ctx.info("people");
   $t("#w-umar").onclick = () => ctx.info("waqf");
   $t("#w-love").onclick = () => ctx.info("love");
+  $t("#w-rumah").onclick = () => ctx.info("rumah");
+  $t("#w-kinds").onclick = () => ctx.info("kinds");
+  $t("#w-uae").onclick = () => ctx.info("uae");
 
   let year = 0, lastRepair = 0;
 
@@ -189,7 +196,7 @@ TOPIC_SCENES.waqf = function (ctx) {
       html += `<div class="wb-note">✅ You gave ${m(st.waqf)} as a waqf (${st.waqfAsset}). The asset is never sold; its benefit keeps flowing.</div>
                <button class="btn accent" id="w-journey">🌟 See my whole money journey</button>`;
     } else if (st.balance <= 0) {
-      html += `<div class="wb-note">Your wallet is empty. Start at the Halal ATM, then invest in the Market.</div>
+      html += `<div class="wb-note">Your wallet is empty, so the village below is a demonstration. To give from your own money journey, start at the Halal ATM, then invest in the Market.</div>
                <button class="btn ghost small" id="w-atm">🏧 Go to the ATM ▶</button>`;
     } else {
       const amt = Math.round(st.balance * givePct / 100);
@@ -248,11 +255,13 @@ TOPIC_SCENES.waqf = function (ctx) {
   function setYear(y) {
     year = y;
     $t("#w-slider").value = y;
-    $t("#w-year").textContent = "Year " + Math.round(y);
-    $t("#w-gen").textContent = "Generation " + (1 + Math.floor(y / 25));
-    $t("#w-era").textContent = eraText(Math.round(y));
+    // translated here (not by the live translator) because these change many times a second
+    const tr = (en) => (window.I18N ? I18N.t(en) : en);
+    $t("#w-year").textContent = tr("Year " + Math.round(y));
+    $t("#w-gen").textContent = tr("Generation " + (1 + Math.floor(y / 25)));
+    $t("#w-era").textContent = tr(eraText(Math.round(y)));
     if (assetKey) {
-      $t("#w-unit").textContent = ASSETS[assetKey].icon + " " + ASSETS[assetKey].unit;
+      $t("#w-unit").textContent = tr(ASSETS[assetKey].icon + " " + ASSETS[assetKey].unit);
       $t("#w-count").textContent = benefited(y).toLocaleString("en-US");
     }
     // the trustee repairs the asset every 40 years using waqf income

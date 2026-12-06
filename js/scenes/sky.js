@@ -199,7 +199,7 @@ TOPIC_SCENES.sky = function (ctx) {
   $t("#sky-spin").onclick = (e) => { spin = !spin; e.target.textContent = spin ? "⏸ Stop spin" : "▶ Spin Earth"; };
   ctx.tools.querySelectorAll("[data-l]").forEach((b) => b.onclick = () => selectLayer(b.dataset.l));
   setUV(false);
-  document.getElementById("scene-note").textContent = "Layers enlarged, not to scale · Drag to rotate · Scroll to zoom";
+  document.getElementById("scene-note").textContent = "Layers enlarged, not to scale · Drag to rotate · " + (window.matchMedia && matchMedia("(pointer: coarse)").matches ? "Pinch to zoom" : "Scroll to zoom");
 
   // ---------------- Animation ----------------
   function update(dt, time) {

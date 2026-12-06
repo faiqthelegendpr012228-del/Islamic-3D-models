@@ -281,9 +281,11 @@ TOPIC_SCENES.clock = function (ctx) {
                        : { name: "—", text: AR ? "الآن: بعد الشروق وقبل الظهر" : "Now: after sunrise, before Dhuhr" };
       }
       $t("#c-now").textContent = cp.text;
-      $t("#c-times").innerHTML = prayerTimes().map((p) => `<b style="color:${p.color}">${p.name}</b> ${fmt(p.t)}`).join(" · ") +
-        "<br>Local solar time at the equinox. Real clock times depend on your longitude, time zone and season.";
-      obsLabel.el.innerHTML = "🧍 " + (cp.name === "—" ? "Morning" : cp.name);
+      // translated here (not by the live translator) because this text is redrawn while the Earth spins
+      const tr = (en) => (window.I18N ? I18N.t(en) : en);
+      $t("#c-times").innerHTML = prayerTimes().map((p) => `<b style="color:${p.color}">${tr(p.name)}</b> ${fmt(p.t)}`).join(" · ") +
+        "<br>" + tr("Local solar time at the equinox. Real clock times depend on your longitude, time zone and season.");
+      obsLabel.el.innerHTML = "🧍 " + (cp.name === "—" ? tr("Morning") : cp.name);
       drawSky();
     }
   }
@@ -348,7 +350,7 @@ TOPIC_SCENES.clock = function (ctx) {
   camera.position.set(16, 12, 10);
   controls.target.set(8, 0, -6);
   controls.minDistance = 2; controls.maxDistance = 90;
-  document.getElementById("scene-note").textContent = "Sizes & distances not to scale · Drag to rotate · Scroll to zoom";
+  document.getElementById("scene-note").textContent = "Sizes & distances not to scale · Drag to rotate · " + (window.matchMedia && matchMedia("(pointer: coarse)").matches ? "Pinch to zoom" : "Scroll to zoom");
   setMode("moon");
   setOrbits(false);
 

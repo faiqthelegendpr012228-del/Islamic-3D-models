@@ -215,12 +215,16 @@ TOPIC_SCENES.market = function (ctx) {
     if (s.halal) {
       shop = s;
       $t("#m-screen").innerHTML = `<b>${s.icon} ${s.name}: ✅ PASSED</b><br>${s.why}<br><small>No alcohol, gambling, pork or interest-based income.</small>`;
-      $t("#m-sim").style.opacity = 1; $t("#m-sim").style.pointerEvents = "auto";
+      $t("#m-sim").style.opacity = 1; $t("#m-sim").style.pointerEvents = "auto"; $t("#m-sim").removeAttribute("aria-disabled");
       resetSim();
       ctx.toast(`✅ ${s.name} passed halal screening. Now choose a contract.`);
     } else {
       $t("#m-screen").innerHTML = `<b>${s.icon} ${s.name}: ❌ REJECTED</b><br>${s.why}<br><button class="btn ghost small" id="m-why" style="margin-top:6px">📖 Show the verse</button>`;
       $t("#m-why").onclick = () => ctx.info("screening");
+      // a rejected shop locks steps 2 and 3 until a halal shop is chosen
+      shop = null;
+      $t("#m-sim").style.opacity = 0.45; $t("#m-sim").style.pointerEvents = "none"; $t("#m-sim").setAttribute("aria-disabled", "true");
+      resetSim();
       ctx.toast(`❌ ${s.name} fails halal screening. We cannot invest here.`);
     }
   }

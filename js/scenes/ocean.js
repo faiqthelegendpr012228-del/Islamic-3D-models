@@ -323,7 +323,7 @@ TOPIC_SCENES.ocean = function (ctx) {
     $t("#o-depth").textContent = Math.round(depth).toLocaleString("en-US") + " m";
     $t("#o-zone").textContent = z.name;
     const temp = depth < 200 ? 25 - depth * 0.05 : depth < 1000 ? 15 - (depth - 200) * 0.0125 : depth < 4000 ? 5 - (depth - 1000) * 0.001 : 2;
-    $t("#o-stats").innerHTML = `Pressure ≈ <b>${(1 + depth / 10).toFixed(0)}×</b> surface · Water ≈ <b>${temp.toFixed(0)} °C</b> · Sunlight <b>${depth >= 1000 ? "none" : Math.max(0, Math.round(lightPct(depth))) + "%"}</b>${depth >= 1000 ? "<br>🌑 Total darkness: 'he can hardly see his hand' (24:40)" : ""}`;
+    $t("#o-stats").innerHTML = `Pressure ≈ <b>${(1 + depth / 10).toFixed(0)}×</b> surface · Water ≈ <b><bdi dir="ltr">${temp.toFixed(0)} °C</bdi></b> · Sunlight <b>${depth >= 1000 ? "none" : Math.max(0, Math.round(lightPct(depth))) + "%"}</b>${depth >= 1000 ? "<br>🌑 Total darkness: 'When one puts out his hand [therein], he can hardly see it' (24:40)" : ""}`;
     BANDS.forEach((b, i) => { $t("#o-b" + i).style.opacity = Math.max(0.06, bandI(b, depth)); });
   }
   function goDepth(d, secs) {
@@ -356,11 +356,17 @@ TOPIC_SCENES.ocean = function (ctx) {
       ctx.tween(0.01, () => {}, null, "depth");     // stop any dive in progress
       scene.background.set(0x8fd0ea); scene.fog.color.set(0x8fd0ea); scene.fog.density = 0.004;
       hemi.intensity = 1.0; sunL.intensity = 0.8; hemi.color.set(0xffffff);
-      ctx.flyTo(new THREE.Vector3(400 + 4, 4, 22), new THREE.Vector3(400, -4, 0), 1.5);
+      // the two scenes are 400 units apart: cut straight to the estuary, then settle,
+      // instead of flying across empty space (which showed a blank screen)
+      if (changed) { camera.position.set(400 + 10, 9, 34); controls.target.set(400, -4, 0); }
+      ctx.flyTo(new THREE.Vector3(400 + 4, 4, 22), new THREE.Vector3(400, -4, 0), 0.9);
       setProbe(+$t("#o-probe").value);
     } else {
       setDepth(depth);
-      if (changed) ctx.flyTo(new THREE.Vector3(sub.position.x + 3, sub.position.y + 3, 13), sub.position.clone(), 1.2);
+      if (changed) {
+        camera.position.set(sub.position.x + 6, sub.position.y + 5, 20); controls.target.copy(sub.position);
+        ctx.flyTo(new THREE.Vector3(sub.position.x + 3, sub.position.y + 3, 13), sub.position.clone(), 0.8);
+      }
     }
   }
 

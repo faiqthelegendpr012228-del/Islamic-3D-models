@@ -51,7 +51,7 @@ TOPIC_SCENES.atm = function (ctx) {
   atm.add(H3.box(3.4, 0.25, 2.0, 0xe8c36a, 0, 5.5, 0, { metalness: 0.7, roughness: 0.3 }));      // gold top trim
   atm.add(H3.box(3.4, 0.25, 2.0, 0xe8c36a, 0, 0.12, 0, { metalness: 0.7, roughness: 0.3 }));     // gold base trim
   // header sign
-  const header = H3.sign(["☪ HALAL ATM"], 2.8, 0.6, { w: 512, h: 110, font: "bold 64px Segoe UI", bg: "#0b1f17", fg: "#e8c36a" });
+  const header = H3.sign(["HALAL ATM"], 2.8, 0.6, { w: 512, h: 110, font: "bold 64px Segoe UI", bg: "#0b1f17", fg: "#e8c36a" });
   header.position.set(0, 5.0, 0.91); atm.add(header);
 
   // Screen: a canvas we redraw whenever the mode changes
@@ -164,8 +164,8 @@ TOPIC_SCENES.atm = function (ctx) {
   const flyingCards = [];
 
   // ---------------- Hotspots on the ATM ----------------
-  ctx.hotspot(new THREE.Vector3(-1.9, 4.6, 0.9), "Why an ATM?", "atm");
-  ctx.hotspot(new THREE.Vector3(2.3, 3.75, 0.9), "📖 Learn: this screen", () => ctx.info(currentTab || "atm"));
+  ctx.hotspot(new THREE.Vector3(-1.75, 4.25, 0.9), "Why an ATM?", "atm", { anchor: "right" });
+  ctx.hotspot(new THREE.Vector3(1.75, 3.75, 0.9), "📖 Learn: this screen", () => ctx.info(currentTab || "atm"), { anchor: "left" });
 
   // ---------------- Camera ----------------
   camera.position.set(0, 4, 13);
@@ -246,6 +246,12 @@ TOPIC_SCENES.atm = function (ctx) {
   }
 
   // ---------- ZAKAT CALCULATOR ----------
+  /** "85 g of gold at AED 496.75/g (price on 26 Nov 2026)…" from config.js */
+  function priceNote() {
+    const c = ctx.config, d = c.pricesDate ? new Date(c.pricesDate + "T12:00:00") : null;
+    const when = d ? d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "";
+    return `Nisab = 85 g of gold × ${ctx.money(c.goldPricePerGram)} per gram${when ? ` (price on ${when})` : ""}. Gold prices change every day, so type today's nisab if it has changed.`;
+  }
   function renderZakat() {
     tabEl.innerHTML = `
       <div class="tool-section">
@@ -256,7 +262,7 @@ TOPIC_SCENES.atm = function (ctx) {
         <div class="field">🤝 Money others owe you <input type="number" id="z-owed" value="0" min="0"></div>
         <div class="field">➖ Debts due now <input type="number" id="z-debt" value="0" min="0"></div>
         <div class="field">⚖️ Nisab (85 g gold) <input type="number" id="z-nisab" value="${ctx.config.defaultNisab}" min="0" step="0.01"></div>
-        <div class="how">Nisab changes with the gold price. Check today's value.</div>
+        <div class="how">${priceNote()}</div>
         <button class="btn accent" id="z-calc" style="width:100%">Calculate Zakat</button>
       </div>
       <div id="z-out"></div>
@@ -270,15 +276,19 @@ TOPIC_SCENES.atm = function (ctx) {
   }
   function calcZakat() {
     const v = (id) => Math.max(0, +tabEl.querySelector(id).value || 0);
-    const total = v("#z-cash") + v("#z-gold") + v("#z-stock") + v("#z-owed") - v("#z-debt");
+    const assets = v("#z-cash") + v("#z-gold") + v("#z-stock") + v("#z-owed");
+    const debts = v("#z-debt");
+    const total = Math.max(0, assets - debts);        // wealth can't be less than nothing
     const nisab = v("#z-nisab");
     const due = total >= nisab && total > 0;
     const zakat = due ? total * 0.025 : 0;
+    const why = debts > assets ? "ℹ️ Your debts are more than your savings, so no zakat is due." :
+      due ? "✅ Above the nisab: zakat is due." : "ℹ️ Below the nisab: no zakat is due this year.";
     tabEl.querySelector("#z-out").innerHTML = `
       <div class="result-box ${due ? "good" : ""}">
         <div class="label-sm">Zakatable wealth</div><div style="font-size:1.4rem;font-weight:800">${money(total)}</div>
         <div class="label-sm" style="margin-top:6px">Zakat due (2.5%)</div><div class="big-number">${money(zakat)}</div>
-        <div>${due ? "✅ Above the nisab: zakat is due." : "ℹ️ Below the nisab: no zakat is due this year."}</div>
+        <div>${why}</div>
       </div>`;
     drawScreen("ZAKAT RESULT", ["Wealth: " + money(total), "Nisab: " + money(nisab), due ? "Zakat due: " + money(zakat) : "Below nisab: none due"], due ? "#3ddc97" : "#e8c36a");
   }
