@@ -77,7 +77,7 @@
   // =====================================================================
   function showStart(id) {
     topic = TOPICS.find((t) => t.id === id) || TOPICS[0];
-    document.documentElement.style.setProperty("--accent", topic.accent);
+    document.documentElement.style.setProperty("--topic", topic.accent);
     $("start-icon").textContent = topic.icon;
     $("start-cat").textContent = topic.category;
     $("start-title").textContent = topic.title;
@@ -245,7 +245,7 @@
   function openTopic(id) {
     if (window.VIDEO) VIDEO.stop();
     topic = TOPICS.find((t) => t.id === id);
-    document.documentElement.style.setProperty("--accent", topic.accent);
+    document.documentElement.style.setProperty("--topic", topic.accent);
     clearScene();
 
     $("tb-icon").textContent = topic.icon;

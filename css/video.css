@@ -2,9 +2,9 @@
    video.css  —  The "Watch video" player bar and recorded-video chooser
    ===================================================================== */
 
-.nav-btn.watch { border-color: var(--bad); color: #ffc2cf; }
-.nav-btn.watch.on { background: var(--bad); color: #1a0610; border-color: var(--bad); }
-#btn-watch { background: transparent; color: #ffc2cf; border-color: var(--bad); }
+.nav-btn.watch { border-color: var(--line); color: var(--text); }
+.nav-btn.watch.on { background: var(--bg2); color: var(--text); border-color: var(--accent); }
+#btn-watch { background: transparent; color: var(--text); border-color: var(--line); }
 
 /* while the video plays: clean, cinematic screen */
 body.video-mode #tools,

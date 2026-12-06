@@ -86,7 +86,7 @@ a { color: var(--text); }
   content: ""; position: fixed; inset: 0;
   background-image: var(--pattern);
   background-size: 96px;
-  opacity: 0.09;
+  opacity: 0.04;
   pointer-events: none;
 }
 .screen-inner {
