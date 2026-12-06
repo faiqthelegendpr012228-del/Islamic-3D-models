@@ -12,7 +12,8 @@
     --bg:#0b1017; --bg2:#121923; --line:rgba(241,237,228,.10);
     --text:#f1ede4; --text-2:#c3cad3; --muted:#98a2ae;
     --accent:#d9b25f; --accent-ink:#1c1504;
-    --font:"Inter","Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+    --font:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
     --mono:ui-monospace,"Cascadia Mono","SF Mono",Consolas,monospace;
   }
   *{box-sizing:border-box}
@@ -25,8 +26,7 @@
   /* navigation */
   nav{display:flex;align-items:center;gap:24px;height:72px}
   .logo{display:flex;align-items:center;gap:10px;font-weight:500;font-size:18px;margin-inline-end:auto}
-  .star{width:16px;height:16px;background:var(--accent);flex:none;
-    clip-path:polygon(50% 0,61% 25%,85% 15%,75% 39%,100% 50%,75% 61%,85% 85%,61% 75%,50% 100%,39% 75%,15% 85%,25% 61%,0 50%,25% 39%,15% 15%,39% 25%)}
+  .star{width:16px;height:16px;fill:var(--accent);flex:none}
   nav a.link{color:var(--text-2);font-size:15px;transition:color .15s}
   nav a.link:hover{color:var(--text)}
   .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:10px;font:500 15px var(--font);
@@ -40,7 +40,8 @@
   /* hero */
   .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center;min-height:calc(100vh - 72px);padding:24px 0 64px}
   .eyebrow{font:400 14px var(--mono);color:var(--muted);margin:0 0 20px}
-  h1{font-weight:500;font-size:clamp(2.4rem,5vw,4.1rem);line-height:1.08;margin:0 0 24px;max-width:15ch}
+  h1,h2.t,.card h3,.rail b{font-family:var(--serif)}
+  h1{font-weight:400;font-size:clamp(3rem,7vw,5.5rem);line-height:1.04;letter-spacing:-.01em;margin:0 0 28px;max-width:14ch}
   .lead{color:var(--text-2);font-size:1.15rem;max-width:46ch;margin:0 0 36px}
   .actions{display:flex;gap:12px;flex-wrap:wrap}
 
@@ -59,14 +60,14 @@
   /* exhibits */
   section.ex{padding:96px 0;border-top:1px solid var(--line)}
   .head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:40px;flex-wrap:wrap}
-  h2.t{font-weight:500;font-size:clamp(1.8rem,3.2vw,2.5rem);line-height:1.15;margin:0;max-width:20ch}
+  h2.t{font-weight:400;font-size:clamp(2rem,4vw,3rem);line-height:1.12;margin:0;max-width:18ch}
   .head p{color:var(--text-2);margin:0;max-width:44ch}
   .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
   .card{display:flex;flex-direction:column;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:24px;min-height:220px;transition:border-color .15s}
   .card:hover{border-color:var(--c)}
   .card .n{font:400 13px var(--mono);color:var(--muted);display:flex;justify-content:space-between;margin-bottom:28px}
   .card .n i{width:8px;height:8px;border-radius:50%;background:var(--c);align-self:center}
-  .card h3{font-weight:500;font-size:1.3rem;line-height:1.25;margin:0 0 8px}
+  .card h3{font-weight:400;font-size:1.5rem;line-height:1.2;margin:0 0 10px}
   .card p{color:var(--text-2);font-size:15px;margin:0 0 auto}
   .card .go{margin-top:24px;color:var(--text);font-size:15px;font-weight:500}
   .card .cat{color:var(--muted);font-size:14px;margin-top:20px}
@@ -90,7 +91,7 @@
 <body>
 <div class="wrap">
   <nav aria-label="Main">
-    <a class="logo" href="landing.html"><span class="star" aria-hidden="true"></span>Signs &amp; Systems</a>
+    <a class="logo" href="landing.html"><svg class="star" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,0 61,25 85,15 75,39 100,50 75,61 85,85 61,75 50,100 39,75 15,85 25,61 0,50 25,39 15,15 39,25"/></svg>Signs &amp; Systems</a>
     <a class="link" href="#exhibits">Exhibits</a>
     <a class="link" href="index.html?lang=ar" lang="ar" dir="rtl">العربية</a>
     <a class="btn primary" href="index.html">Begin the dive</a>
