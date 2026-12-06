@@ -10,13 +10,10 @@ visitor's browser picks up the change.
 import hashlib, json, os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SKIP_DIRS = {"_to_delete", "tools", ".git", "print", "videos"}
+SKIP_DIRS = {"_to_delete", "tools", "tests", ".git", "print", "videos"}
 SKIP_FILES = {"sw.js", "README.md", "demo-script.md", ".gitignore", "info-card.html"}
 
-CDN = [
-    "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js",
-    "https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js",
-]
+CDN = []   # Three.js now lives in lib/, so the core needs no outside CDN
 CDN_EXTRA = ["https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"]
 
 core, extra, h = ["./"], [], hashlib.sha1()
