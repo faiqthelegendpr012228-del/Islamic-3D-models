@@ -11,7 +11,7 @@
 TOPIC_SCENES.sky = function (ctx) {
   const { THREE, scene, camera, controls } = ctx;
 
-  scene.background = new THREE.Color(0x02060d);
+  scene.background = new THREE.Color(0x0b1017);          // same dark stage as the interface
   scene.add(H3.stars(1500, 400));
   scene.add(new THREE.AmbientLight(0x6f86a8, 0.45));
   const sunDir = new THREE.Vector3(-0.8, 0.25, 0.55).normalize();
@@ -23,7 +23,7 @@ TOPIC_SCENES.sky = function (ctx) {
   const sunPos = sunDir.clone().multiplyScalar(40);
   const sunGlow = H3.glow(0xffd36b, 14); sunGlow.position.copy(sunPos); scene.add(sunGlow);
   const sunCore = H3.sphere(2.2, 0xfff1b0, sunPos.x, sunPos.y, sunPos.z, { emissive: 0xffc94a, emissiveIntensity: 1 }); scene.add(sunCore);
-  ctx.hotspot(sunPos.clone().add(new THREE.Vector3(0, 3.5, 0)), "☀️ UV rays", "uv");
+  ctx.hotspot(sunPos.clone().add(new THREE.Vector3(0, 3.5, 0)), "UV rays", "uv");
 
   // ---------------- Earth with a procedural texture ----------------
   const R = 3;   // Earth radius in scene units
@@ -69,8 +69,8 @@ TOPIC_SCENES.sky = function (ctx) {
   const ozone = new THREE.Mesh(new THREE.SphereGeometry(ozoneR, 48, 32, PHI_START, PHI_LEN),
     new THREE.MeshBasicMaterial({ color: 0x9ff7ff, transparent: true, opacity: 0.18, side: THREE.DoubleSide, depthWrite: false }));
   scene.add(ozone);
-  ctx.hotspot(new THREE.Vector3(-ozoneR * 0.68, -ozoneR * 0.3, ozoneR * 0.68).normalize().multiplyScalar(ozoneR), "🛡️ Ozone layer", () => { ctx.info("stratosphere"); setUV(true); }, { hideBehind: new THREE.Vector3() });
-  ctx.hotspot(new THREE.Vector3(0, 6.2, 0), "📖 Verse & science", "verse");
+  ctx.hotspot(new THREE.Vector3(-ozoneR * 0.68, -ozoneR * 0.3, ozoneR * 0.68).normalize().multiplyScalar(ozoneR), "Ozone layer", () => { ctx.info("stratosphere"); setUV(true); }, { hideBehind: new THREE.Vector3() });
+  ctx.hotspot(new THREE.Vector3(0, 6.2, 0), "Verse & science", "verse");
 
   // ---------------- UV rays ----------------
   const uvTypes = [
@@ -121,7 +121,7 @@ TOPIC_SCENES.sky = function (ctx) {
     ozone.material.opacity = ozoneOn ? 0.18 : 0.0;
     refreshPanel();
   }
-  function setOzone(on) { ozoneOn = on; setUV(uvOn); ctx.toast(on ? "🛡️ Ozone ON: UV-C and most UV-B are absorbed" : "⚠️ What if there were no ozone? Harmful UV reaches the ground!"); }
+  function setOzone(on) { ozoneOn = on; setUV(uvOn); ctx.toast(on ? "Ozone ON: UV-C and most UV-B are absorbed" : "What if there were no ozone? Harmful UV reaches the ground!"); }
 
   // ---------------- Meteors ----------------
   const meteors = [];
@@ -148,8 +148,20 @@ TOPIC_SCENES.sky = function (ctx) {
   function meteorShower(n) { for (let i = 0; i < n; i++) ctx.later(launchMeteor, i * 300); }
 
   // ---------------- Layer selection & highlight ----------------
+  // Honest scale: the layers are drawn exaggerated, so say by how much for the layer you picked.
+  // Earth is R = 3 units = 6,371 km, so one unit is about 2,124 km.
+  const KM_PER_UNIT = 6371 / R;
+  const REAL_KM = [[0, 12], [12, 50], [50, 85], [85, 600], [600, 10000]];
+  function scaleNote(key) {
+    const i = layerDefs.findIndex((d) => d.key === key), d = layerDefs[i];
+    const real = REAL_KM[i][1] - REAL_KM[i][0], drawn = (d.r1 - d.r0) * KM_PER_UNIT, ratio = drawn / real;
+    const how = ratio >= 1 ? Math.round(ratio) + "× thicker" : Math.round(1 / ratio) + "× thinner";
+    return `${d.name}: real thickness ${real.toLocaleString("en-US")} km · drawn ${how}`;
+  }
   function selectLayer(key, noInfo) {
     const L = layers[key];
+    const sc = document.getElementById("sky-scale");
+    if (sc) sc.textContent = (window.I18N ? I18N.t(scaleNote(key)) : scaleNote(key));
     if (!noInfo) ctx.info(key);
     // flash the selected layer brighter for a moment
     ctx.tween(1.8, (k) => {
@@ -168,35 +180,36 @@ TOPIC_SCENES.sky = function (ctx) {
   let spin = true;
   function refreshPanel() {
     const u = document.getElementById("sky-uv"), o = document.getElementById("sky-oz");
-    if (u) { u.textContent = uvOn ? "☀️ UV rays: ON" : "☀️ UV rays: OFF"; u.classList.toggle("on", uvOn); }
-    if (o) { o.textContent = ozoneOn ? "🛡️ Ozone: ON" : "⚠️ Ozone: OFF"; o.classList.toggle("on", ozoneOn); }
+    if (u) { u.textContent = uvOn ? "UV rays: ON" : "UV rays: OFF"; u.classList.toggle("on", uvOn); }
+    if (o) { o.textContent = ozoneOn ? "Ozone: ON" : "Ozone: OFF"; o.classList.toggle("on", ozoneOn); }
   }
   ctx.tools.innerHTML = `
-    <h3>🌍 Sky Shield</h3>
+    <h3>Sky Shield</h3>
     <div class="how">${ctx.topic.howTo}</div>
     <div class="tool-section">
-      <div class="label-sm">☄️ Meteors</div>
+      <div class="label-sm">Meteors</div>
       <div class="tool-row"><button class="btn accent" id="sky-m1">Launch meteor</button><button class="btn" id="sky-m10">Meteor shower</button></div>
     </div>
     <div class="tool-section">
-      <div class="label-sm">☀️ Ultraviolet (UV) light</div>
-      <div class="seg"><button id="sky-uv">☀️ UV rays: OFF</button><button id="sky-oz" class="on">🛡️ Ozone: ON</button></div>
+      <div class="label-sm">Ultraviolet (UV) light</div>
+      <div class="seg"><button id="sky-uv">UV rays: OFF</button><button id="sky-oz" class="on">Ozone: ON</button></div>
       <div class="how">Turn the ozone OFF to see what would happen without it.</div>
     </div>
     <div class="tool-section">
       <div class="label-sm">Layers (click for facts)</div>
+      <div class="how" id="sky-scale">Click a layer to compare its real thickness with how it is drawn here</div>
       ${layerDefs.map((L, i) => `<button class="btn ghost small" data-l="${L.key}" style="width:100%;margin:3px 0;justify-content:space-between"><span>${i + 1}. ${L.name}</span><span>${["0–12 km", "12–50 km", "50–85 km", "85–600 km", "600–10,000 km"][i]}</span></button>`).join("")}
     </div>
     <div class="tool-section">
-      <div class="tool-row"><button class="btn ghost small" id="sky-verse">📖 Verse vs. science</button><button class="btn ghost small" id="sky-spin">⏸ Stop spin</button></div>
+      <div class="tool-row"><button class="btn ghost small" id="sky-verse">Verse vs. science</button><button class="btn ghost small" id="sky-spin">Stop spin</button></div>
     </div>`;
   const $t = (id) => ctx.tools.querySelector(id);
   $t("#sky-m1").onclick = () => { launchMeteor(); };
-  $t("#sky-m10").onclick = () => { meteorShower(12); ctx.toast("☄️ Watch them burn up in the mesosphere!"); };
+  $t("#sky-m10").onclick = () => { meteorShower(12); ctx.toast("Watch them burn up in the mesosphere!"); };
   $t("#sky-uv").onclick = () => setUV(!uvOn);
   $t("#sky-oz").onclick = () => { if (!uvOn) setUV(true); setOzone(!ozoneOn); };
   $t("#sky-verse").onclick = () => ctx.info("verse");
-  $t("#sky-spin").onclick = (e) => { spin = !spin; e.target.textContent = spin ? "⏸ Stop spin" : "▶ Spin Earth"; };
+  $t("#sky-spin").onclick = (e) => { spin = !spin; e.target.textContent = spin ? "Stop spin" : "Spin Earth"; };
   ctx.tools.querySelectorAll("[data-l]").forEach((b) => b.onclick = () => selectLayer(b.dataset.l));
   setUV(false);
   document.getElementById("scene-note").textContent = "Layers enlarged, not to scale · Drag to rotate · " + (window.matchMedia && matchMedia("(pointer: coarse)").matches ? "Pinch to zoom" : "Scroll to zoom");
@@ -204,7 +217,6 @@ TOPIC_SCENES.sky = function (ctx) {
   // ---------------- Animation ----------------
   function update(dt, time) {
     if (spin) earth.rotation.y += dt * 0.12;
-    sunGlow.material.opacity = 0.8 + Math.sin(time * 3) * 0.1;
 
     // UV pulses travel along each ray
     if (uvOn) rays.forEach((ray) => {
@@ -212,7 +224,7 @@ TOPIC_SCENES.sky = function (ctx) {
         p.userData.k = (p.userData.k + dt * 0.5) % 1;
         p.position.lerpVectors(ray.start, ray.end, p.userData.k);
       });
-      ray.flash.scale.setScalar(0.6 + Math.sin(time * 8 + ray.off.x) * 0.25);
+      ray.flash.scale.setScalar(0.7);   // steady marker where the ray stops (no blinking)
     });
 
     // meteors fly in, then burn up

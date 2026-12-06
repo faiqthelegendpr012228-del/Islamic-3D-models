@@ -187,6 +187,9 @@ window.UI_AR = {
   "Local solar time at the solstice. Real clock times depend on your longitude, time zone and season.": "التوقيت الشمسي المحلي يوم الانقلاب. الأوقات الحقيقية تعتمد على خط الطول والمنطقة الزمنية والفصل.",
   "The Sun never gets 18° below the horizon here, so the angle rule gives no Fajr or Isha time": "لا تنخفض الشمس هنا 18° تحت الأفق، فلا تعطي قاعدة الزاوية وقتًا للفجر أو العشاء",
   "Angle from the Sun": "الزاوية عن الشمس",
+  // Sky Shield additions (check with a native speaker)
+  "Click a layer to compare its real thickness with how it is drawn here": "انقر على طبقة لمقارنة سماكتها الحقيقية بما هو مرسوم هنا",
+  "Ozone ON: UV-C and most UV-B are absorbed": "الأوزون يعمل: تُمتص الأشعة فوق البنفسجية C ومعظم B",
   // Market
   "Investment Simulator": "محاكي الاستثمار", "Islamic Business Investment Simulator": "محاكي الاستثمار الإسلامي",
   "Step 1 · Halal screening": "الخطوة ١ · الفحص الشرعي", "Step 2 · Choose a contract": "الخطوة ٢ · اختر عقدا", "Step 3 · Simulate a year": "الخطوة ٣ · جرّب سنة",
@@ -240,6 +243,7 @@ window.UI_AR_PATTERNS = [
   [/^(\d+)\/(\d+) · (.+)$/, "$1/$2 · $3"],
   [/^(\d+)% of the face is lit · a new month starts when the crescent is sighted$/, "$1٪ من الوجه مضاء · يبدأ الشهر الجديد عند رؤية الهلال"],
   [/^Angle from the Sun: (\d+)°$/, "الزاوية عن الشمس: $1°"],
+  [/^(.+): real thickness ([\d,]+) km · drawn (\d+)× (thicker|thinner)$/, (m, t) => `${t(m[1])}: السماكة الحقيقية ${m[2]} كم · مرسومة ${m[4] === "thicker" ? "أسمك" : "أرقّ"} بمقدار ${m[3]}×`],
   [/^You need to buy a AED ([\d,]+) car$/, "تحتاج إلى شراء سيارة بقيمة $1 درهم"],
   [/^Withdraw my savings \(AED ([\d,]+)\)$/, "اسحب مدخراتي ($1 درهم)"],
   [/^Ask for a AED ([\d,]+) interest loan$/, "اطلب قرضا بفائدة بقيمة $1 درهم"],
