@@ -10,17 +10,17 @@
   border: 1px solid var(--line); background: rgba(255,255,255,0.06); color: var(--text);
   font-size: 1.1rem; cursor: pointer;
 }
-.x-close:hover { border-color: var(--gold); }
-.modal-body h3 { color: var(--gold-soft); font-size: 1.1rem; margin: 18px 0 8px; }
+.x-close:hover { border-color: var(--accent); }
+.modal-body h3 { color: var(--text); font-size: 1.1rem; margin: 18px 0 8px; }
 
 /* ---------- ⚙ Settings pill (homepage), under the language pill ---------- */
 #settings-pill {
   position: fixed; top: 58px; right: 14px; z-index: 80;
-  font: inherit; font-size: 0.9rem; font-weight: 700; cursor: pointer;
-  background: rgba(8,19,31,0.85); color: var(--gold-soft);
-  border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px;
+  font: inherit; font-size: 0.9rem; font-weight: 500; cursor: pointer;
+  background: rgba(8,19,31,0.85); color: var(--text);
+  border: 1px solid var(--line); border-radius: 10px; padding: 7px 14px;
 }
-#settings-pill:hover { border-color: var(--gold); }
+#settings-pill:hover { border-color: var(--accent); }
 html[dir="rtl"] #settings-pill { right: auto; left: 14px; }
 body[data-screen="app"] #settings-pill, body.kiosk #settings-pill, body.video-mode #settings-pill { display: none; }
 @media (max-width: 760px) { #settings-pill span { display: none; } }
@@ -33,7 +33,7 @@ body[data-screen="app"] #settings-pill, body.kiosk #settings-pill, body.video-mo
   background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.14);
   transition: transform 0.15s, border-color 0.15s;
 }
-.tk-tile:hover { transform: translateY(-2px); border-color: var(--gold); }
+.tk-tile:hover { border-color: var(--accent); }
 .tk-icon { font-size: 1.9rem; }
 .tk-tile b { font-size: 1.05rem; }
 .tk-tile small { color: var(--muted); font-size: 0.85rem; }
@@ -42,10 +42,10 @@ body[data-screen="app"] #settings-pill, body.kiosk #settings-pill, body.video-mo
 .st-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
 .st-row small { display: block; color: var(--muted); font-size: 0.82rem; }
 .st-row .seg { margin: 0; }
-.st-row .seg button { min-width: 52px; font-weight: 800; }
+.st-row .seg button { min-width: 52px; font-weight: 600; }
 .st-toggle { cursor: pointer; }
-.st-toggle input { width: 22px; height: 22px; accent-color: var(--gold); flex: none; }
-.st-preview { margin: 12px 0; padding: 12px 14px; border-radius: 12px; background: rgba(232,195,106,0.08); border-inline-start: 3px solid var(--gold); }
+.st-toggle input { width: 22px; height: 22px; accent-color: var(--accent); flex: none; }
+.st-preview { margin: 12px 0; padding: 12px 14px; border-radius: 12px; background: rgba(241,237,228,0.06); border-inline-start: 3px solid var(--gold); }
 #st-offline p { margin: 6px 0; }
 .st-bar { height: 10px; border-radius: 6px; background: rgba(255,255,255,0.1); overflow: hidden; margin: 8px 0; }
 .st-bar span { display: block; height: 100%; width: 0; background: var(--gold); transition: width 0.3s; }
@@ -53,21 +53,21 @@ body[data-screen="app"] #settings-pill, body.kiosk #settings-pill, body.video-mo
 
 /* ---------- 🕌 Prayer times card ---------- */
 .pt-card .pt-head { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
-.pt-date { font-weight: 800; font-size: 1.05rem; }
-.pt-hijri { color: var(--gold-soft); font-size: 0.92rem; }
+.pt-date { font-weight: 600; font-size: 1.05rem; }
+.pt-hijri { color: var(--text); font-size: 0.92rem; }
 .pt-next { text-align: end; }
 .pt-next b { font-size: 1.5rem; display: block; line-height: 1.1; }
 .pt-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0; }
 .pt-row {
   display: flex; flex-direction: column; align-items: center; padding: 8px 4px; border-radius: 12px;
-  background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-top: 3px solid var(--pc);
+  background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-top: 2px solid var(--pc);
 }
 .pt-row span { font-size: 0.85rem; color: var(--muted); }
 .pt-row b { font-size: 1.2rem; font-variant-numeric: tabular-nums; }
 .pt-row.sr { opacity: 0.75; }
-.pt-row.now { background: rgba(232,195,106,0.14); border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold) inset; }
+.pt-row.now { background: rgba(241,237,228,0.06); border-color: var(--accent); box-shadow: 0 0 0 1px var(--gold) inset; }
 .pt-controls { display: flex; flex-wrap: wrap; gap: 8px; }
-.pt-controls select { font: inherit; font-size: 0.9rem; padding: 6px 10px; border-radius: 999px; background: var(--panel-solid); color: var(--text); border: 1px solid var(--line); }
+.pt-controls select { font: inherit; font-size: 0.9rem; padding: 6px 10px; border-radius: 10px; background: var(--panel-solid); color: var(--text); border: 1px solid var(--line); }
 .pt-note { margin-top: 8px; font-size: 0.78rem; color: var(--muted); }
 #prayer-modal .modal-body { width: min(560px, 100%); }
 #prayer-modal .pt-go { margin-top: 12px; }
@@ -78,11 +78,11 @@ body[data-screen="app"] #settings-pill, body.kiosk #settings-pill, body.video-mo
 .zk-cols h3 { margin-top: 6px; }
 .zk-field { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 6px 0; font-size: 0.93rem; }
 .zk-field input { width: 120px; flex: none; font: inherit; padding: 6px 8px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.25); background: rgba(0,0,0,0.25); color: var(--text); text-align: end; }
-.zk-prices { margin-top: 10px; padding: 8px 10px; border-radius: 12px; background: rgba(232,195,106,0.07); }
+.zk-prices { margin-top: 10px; padding: 8px 10px; border-radius: 12px; background: rgba(241,237,228,0.06); }
 .zk-options { margin: 10px 0; }
 .zk-options .seg button { flex: 1; }
 .zk-check { display: flex; gap: 10px; align-items: center; font-size: 0.93rem; cursor: pointer; }
-.zk-check input { width: 20px; height: 20px; accent-color: var(--gold); }
+.zk-check input { width: 20px; height: 20px; accent-color: var(--accent); }
 .zk-row { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; }
 .zk-due { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 6px 0; }
 .zk .result-box hr { border: 0; border-top: 1px solid rgba(255,255,255,0.15); margin: 6px 0; }
@@ -104,19 +104,19 @@ body[data-screen="app"] #settings-pill, body.kiosk #settings-pill, body.video-mo
 /* ---------- 🕰 Then & now ---------- */
 .tl-tabs button { flex: 1; font-size: 0.9rem; }
 .tl-line { position: relative; margin: 16px 0 8px; padding-inline-start: 26px; }
-.tl-line::before { content: ""; position: absolute; top: 6px; bottom: 6px; inset-inline-start: 8px; width: 3px; border-radius: 2px; background: linear-gradient(var(--gold), #4fa8ff); }
+.tl-line::before { content: ""; position: absolute; top: 6px; bottom: 6px; inset-inline-start: 8px; width: 3px; border-radius: 2px; background: var(--line); }
 .tl-item { position: relative; display: grid; grid-template-columns: 120px 1fr; gap: 14px; margin: 0 0 16px; }
-.tl-item::before { content: ""; position: absolute; inset-inline-start: -24px; top: 6px; width: 15px; height: 15px; border-radius: 50%; background: #4fa8ff; border: 3px solid var(--panel-solid); }
+.tl-item::before { content: ""; position: absolute; inset-inline-start: -24px; top: 6px; width: 15px; height: 15px; border-radius: 50%; background: #4fa8ff; border: 1px solid var(--panel-solid); }
 .tl-item.then::before { background: var(--gold); width: 19px; height: 19px; inset-inline-start: -26px; }
 .tl-item.before::before { background: #8a97a8; }
 .tl-item.classical::before { background: #b28cff; }
 .tl-item.classical .tl-year { color: #cbb3ff; }
 .tl-item.classical .tl-text { padding: 8px 12px; border-radius: 12px; background: rgba(178,140,255,0.08); border: 1px solid rgba(178,140,255,0.35); }
-.tl-year { font-weight: 800; font-size: 1.3rem; color: #9cd0ff; line-height: 1.1; }
+.tl-year { font-weight: 600; font-size: 1.3rem; color: #9cd0ff; line-height: 1.1; }
 .tl-item.then .tl-year { color: var(--gold); font-size: 1.1rem; }
 .tl-item.before .tl-year { color: #b8c4d2; font-size: 1rem; }
 .tl-year small { display: block; font-size: 0.75rem; color: var(--muted); font-weight: 600; margin-top: 3px; }
-.tl-item.then .tl-text { padding: 10px 12px; border-radius: 12px; background: rgba(232,195,106,0.08); border: 1px solid var(--line); }
+.tl-item.then .tl-text { padding: 10px 12px; border-radius: 12px; background: rgba(241,237,228,0.06); border: 1px solid var(--line); }
 .tl-verse { margin-top: 8px; }
 .tl-verse .arabic { font-size: 1.25rem; }
 .tl-tr { font-style: italic; font-size: 0.92rem; }
@@ -131,7 +131,7 @@ body[data-screen="app"] #settings-pill, body.kiosk #settings-pill, body.video-mo
    👓 EASY-READ MODES (classes on <html>, set by js/settings.js)
    ===================================================================== */
 @font-face { font-family: "OpenDyslexic"; src: url("../fonts/opendyslexic-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "OpenDyslexic"; src: url("../fonts/opendyslexic-latin-700-normal.woff2") format("woff2"); font-weight: 700 900; font-display: swap; }
+@font-face { font-family: "OpenDyslexic"; src: url("../fonts/opendyslexic-latin-700-normal.woff2") format("woff2"); font-weight: 500 900; font-display: swap; }
 
 html.ez-l { font-size: 118%; }
 html.ez-xl { font-size: 135%; }
@@ -140,7 +140,7 @@ html.ez-dys body, html.ez-dys button, html.ez-dys input, html.ez-dys select, htm
   font-family: "OpenDyslexic", "Segoe UI", "Noto Naskh Arabic", Tahoma, sans-serif !important;
 }
 html.ez-dys body { word-spacing: 0.14em; }
-html.ez-dys p, html.ez-dys li, html.ez-dys .how, html.ez-dys .j-intro { line-height: 1.75 !important; letter-spacing: 0.03em; }
+html.ez-dys p, html.ez-dys li, html.ez-dys .how, html.ez-dys .j-intro { line-height: 1.75 !important; }
 html.ez-dys .arabic, html.ez-dys [lang="ar"]:not(html) { font-family: "Amiri", "Traditional Arabic", "Scheherazade New", serif !important; letter-spacing: 0; word-spacing: normal; }
 html[lang="ar"].ez-dys * { letter-spacing: 0 !important; }
 

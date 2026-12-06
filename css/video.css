@@ -2,9 +2,9 @@
    video.css  —  The "Watch video" player bar and recorded-video chooser
    ===================================================================== */
 
-.nav-btn.watch { border-color: #ff6b8a; color: #ffc2cf; }
-.nav-btn.watch.on { background: #ff6b8a; color: #1a0610; border-color: #ff6b8a; }
-#btn-watch { background: transparent; color: #ffc2cf; border-color: #ff6b8a; }
+.nav-btn.watch { border-color: var(--bad); color: #ffc2cf; }
+.nav-btn.watch.on { background: var(--bad); color: #1a0610; border-color: var(--bad); }
+#btn-watch { background: transparent; color: #ffc2cf; border-color: var(--bad); }
 
 /* while the video plays: clean, cinematic screen */
 body.video-mode #tools,
@@ -24,8 +24,8 @@ body.video-mode .scene-note { display: none !important; }
 body.video-mode #video-bar { display: block; }
 
 .vb-top { display: flex; align-items: center; gap: 10px; font-size: 0.8rem; color: var(--muted); }
-.vb-badge { background: #ff6b8a; color: #1a0610; font-weight: 800; padding: 2px 8px; border-radius: 6px; letter-spacing: 0.08em; }
-.vb-title { font-weight: 700; color: var(--text); }
+.vb-badge { background: var(--bad); color: #1a0610; font-weight: 600; padding: 2px 8px; border-radius: 6px; }
+.vb-title { font-weight: 500; color: var(--text); }
 .vb-count { margin-left: auto; }
 
 /* subtitles */
@@ -37,7 +37,7 @@ body.video-mode #video-bar { display: block; }
 /* one segment per step, like story progress bars */
 .vb-segs { display: flex; gap: 5px; }
 .vb-segs span { flex: 1; height: 5px; border-radius: 3px; background: rgba(255,255,255,0.18); overflow: hidden; }
-.vb-segs span i { display: block; height: 100%; width: 0; background: #ff6b8a; }
+.vb-segs span i { display: block; height: 100%; width: 0; background: var(--bad); }
 .vb-segs span.done i { width: 100%; transition: none; }
 
 .vb-controls { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
@@ -45,10 +45,10 @@ body.video-mode #video-bar { display: block; }
 .vb-btn {
   font: inherit; font-size: 1rem; color: var(--text); cursor: pointer;
   background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
-  border-radius: 999px; padding: 6px 14px;
+  border-radius: 10px; padding: 6px 14px;
 }
-.vb-btn:hover { border-color: #ff6b8a; }
-.vb-btn.big { font-size: 1.2rem; padding: 6px 20px; background: #ff6b8a; color: #1a0610; border-color: #ff6b8a; }
+.vb-btn:hover { border-color: var(--bad); }
+.vb-btn.big { font-size: 1.2rem; padding: 6px 20px; background: var(--bad); color: #1a0610; border-color: var(--bad); }
 
 /* end card */
 .vb-end { display: none; text-align: center; padding: 12px 0 4px; border-top: 1px solid rgba(255,255,255,0.1); margin-top: 10px; }
@@ -61,9 +61,9 @@ body.video-mode #video-bar { display: block; }
 .vc-opt {
   font: inherit; color: var(--text); cursor: pointer; text-align: left;
   display: flex; flex-direction: column; gap: 4px; padding: 16px;
-  background: rgba(255,255,255,0.05); border: 2px solid rgba(255,255,255,0.12); border-radius: 14px;
+  background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); border-radius: 14px;
 }
-.vc-opt:hover { border-color: #ff6b8a; }
+.vc-opt:hover { border-color: var(--bad); }
 .vc-opt span { font-size: 1.8rem; }
 .vc-opt small { color: var(--muted); }
 .vc-frame { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #000; }
@@ -76,13 +76,13 @@ body.video-mode #video-bar { display: block; }
 }
 
 /* language switch + voice menu */
-.vb-seg { display: inline-flex; border: 1px solid rgba(255,255,255,0.18); border-radius: 999px; overflow: hidden; }
+.vb-seg { display: inline-flex; border: 1px solid rgba(255,255,255,0.18); border-radius: 10px; overflow: hidden; }
 .vb-seg button { font: inherit; font-size: 0.85rem; color: var(--muted); background: transparent; border: 0; padding: 6px 12px; cursor: pointer; }
-.vb-seg button.on { background: #ff6b8a; color: #1a0610; font-weight: 800; }
+.vb-seg button.on { background: var(--bad); color: #1a0610; font-weight: 600; }
 .vb-select {
   font: inherit; font-size: 0.85rem; color: var(--text); cursor: pointer;
   background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
-  border-radius: 999px; padding: 6px 10px;
+  border-radius: 10px; padding: 6px 10px;
 }
 .vb-select option { background: #0f2236; }
 
@@ -113,7 +113,7 @@ body.video-mode #app::after {          /* soft dark fade at the bottom so subtit
 }
 /* show one subtitle sentence at a time, like a real video */
 .vb-caption { min-height: 2.9em; margin: 6px 0 8px; color: #fff; text-align: center; text-shadow: 0 2px 6px rgba(0,0,0,0.8); }
-.vb-caption b { font-size: 0.72em; letter-spacing: 0.04em; text-transform: uppercase; }
+.vb-caption b { font-size: 0.72em; }
 .vb-caption span { display: none; }
 .vb-caption span.on { display: inline; color: #fff; }
 .vb-caption[dir="rtl"] { text-align: center; }

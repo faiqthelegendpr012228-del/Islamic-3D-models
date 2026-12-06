@@ -74,7 +74,7 @@
           <div class="kicker">GEMS Westminster School Sharjah</div>
           <h1 class="title-xl">Signs &amp; Systems</h1>
           <p class="subtitle">Don't just read the Qur'an's teachings. Explore them.</p>
-          <div class="divider">✦</div>
+          <div class="divider"><span class="star" aria-hidden="true"></span></div>
           <p class="hero-text">Six interactive 3D exhibits on one journey, from the Moon's orbit to the bottom of the sea. Scroll down to begin the dive.</p>
           <button class="btn accent small hero-kiosk" id="hero-begin">▼ Begin the dive</button>
           <button class="btn ghost small hero-kiosk" id="hero-kiosk" title="The website plays all six exhibits by itself (shortcut: Shift + K)">▶ Auto tour <kbd class="kbd-hint no-tr">Shift + K</kbd></button>
@@ -91,12 +91,12 @@
       <div class="kicker" id="start-cat">Islamic Studies</div>
       <h1 class="title-xl" id="start-title">Signs &amp; Systems</h1>
       <p class="subtitle" id="start-sub">Six interactive 3D exhibits</p>
-      <div class="divider">✦</div>
+      <div class="divider"><span class="star" aria-hidden="true"></span></div>
       <div class="label-sm">Presented by</div>
       <div class="members" id="start-members"></div>
       <div class="start-actions">
-        <button class="btn big accent" id="btn-start">▶ Start</button>
-        <button class="btn big" id="btn-watch">🎬 Watch the video</button>
+        <button class="btn big accent" id="btn-start"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l14 9-14 9z"/></svg> Start</button>
+        <button class="btn big" id="btn-watch"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l14 9-14 9z"/></svg> Watch the video</button>
         <button class="btn ghost" id="btn-back-topics">← Choose another topic</button>
       </div>
       <p class="edit-hint"><span id="start-class"></span></p>
@@ -111,22 +111,22 @@
 
     <header id="topbar">
       <div class="tb-title"><span id="tb-icon">🏧</span><div><span class="cat" id="tb-cat"></span><span id="tb-title"></span></div></div>
-      <button class="nav-btn on" data-view="explore">🧭 Explore</button>
-      <button class="nav-btn" data-view="refs">📖 Qur'an &amp; Hadith</button>
-      <button class="nav-btn" data-view="life">🏠 Real Life</button>
-      <button class="nav-btn watch" data-view="video">🎬 Watch video</button>
-      <button class="nav-btn present" data-view="present">🎤 Presentation Mode</button>
-      <button class="nav-btn" data-view="quiz">❓ Quiz</button>
-      <button class="nav-btn" data-view="myths">🃏 Myth or Fact</button>
-      <button class="nav-btn" data-view="credits">⭐ Credits</button>
-      <button class="nav-btn" data-view="home">⌂ Topics</button>
+      <button class="nav-btn on" data-view="explore"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36z"/></svg> Explore</button>
+      <button class="nav-btn" data-view="refs"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg> Qur'an &amp; Hadith</button>
+      <button class="nav-btn" data-view="life"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .7-1.5l7-6a2 2 0 0 1 2.6 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg> Real Life</button>
+      <button class="nav-btn watch" data-view="video"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l14 9-14 9z"/></svg> Watch video</button>
+      <button class="nav-btn present" data-view="present"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h20"/><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/><path d="m7 21 5-5 5 5"/></svg> Presentation Mode</button>
+      <button class="nav-btn" data-view="quiz"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg> Quiz</button>
+      <button class="nav-btn" data-view="myths"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6"/></svg> Myth or Fact</button>
+      <button class="nav-btn" data-view="credits"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/></svg> Credits</button>
+      <button class="nav-btn" data-view="home"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg> Topics</button>
     </header>
 
     <!-- right panel: controls for the current topic (filled by the scene file) -->
     <aside id="tools"></aside>
 
     <!-- left panel: info about whatever hotspot was clicked -->
-    <aside id="info"><button class="close" id="info-close" title="Close">✕</button><div id="info-body"></div></aside>
+    <aside id="info"><button class="close" id="info-close" title="Close" aria-label="Close"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button><div id="info-body"></div></aside>
 
     <!-- overlays -->
     <section class="overlay" id="view-refs"><div class="overlay-inner" id="refs-body"></div></section>
@@ -163,8 +163,8 @@
   <div id="hud">
     <button id="wallet-chip" class="hud-chip" title="Open my money journey"></button>
     <button id="passport-chip" class="hud-chip show" title="Open my explorer's passport"></button>
-    <button id="glossary-chip" class="hud-chip show" title="Glossary of Islamic terms" onclick="window.GLOSSARY && GLOSSARY.open()">📚 <span class="wc-steps" data-i18n="glossary.chip">Glossary</span></button>
-    <button id="kiosk-chip" class="hud-chip show" title="The website plays all six exhibits by itself (shortcut: Shift + K)" onclick="window.KIOSK && KIOSK.start()">▶ <span class="wc-steps">Auto tour</span></button>
+    <button id="glossary-chip" class="hud-chip show" title="Glossary of Islamic terms" onclick="window.GLOSSARY && GLOSSARY.open()"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg> <span class="wc-steps" data-i18n="glossary.chip">Glossary</span></button>
+    <button id="kiosk-chip" class="hud-chip show" title="The website plays all six exhibits by itself (shortcut: Shift + K)" onclick="window.KIOSK && KIOSK.start()"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l14 9-14 9z"/></svg> <span class="wc-steps">Auto tour</span></button>
   </div>
   <section id="journey" class="modal" role="dialog" aria-label="My money journey"><div id="journey-body" class="modal-body"></div></section>
   <section id="passport" class="modal" role="dialog" aria-label="Explorer's passport"><div id="passport-body" class="modal-body"></div></section>

@@ -38,10 +38,10 @@
 /* ---------- hero ---------- */
 .dive-hero { justify-content: center; text-align: center; }
 .hero-inner { position: relative; z-index: 2; max-width: 900px; }
-.hero-inner .subtitle { color: var(--gold-soft); font-size: clamp(1.2rem, 2.4vw, 1.7rem); }
+.hero-inner .subtitle { color: var(--text); font-size: clamp(1.2rem, 2.4vw, 1.7rem); }
 .hero-text { color: var(--muted); font-size: 1.1rem; max-width: 640px; margin: 0 auto; }
 .hero-scroll {
-  margin: 40px auto 0; width: 30px; height: 50px; border: 2px solid var(--gold-soft);
+  margin: 40px auto 0; width: 30px; height: 50px; border: 2px solid var(--text);
   border-radius: 20px; position: relative; opacity: 0.8;
 }
 .hero-scroll span {
@@ -68,7 +68,7 @@
 }
 .stop-card.right { margin-left: auto; margin-right: 40px; }
 .dive-stop.in .stop-card { opacity: 1; transform: none; }
-.stop-meta { color: var(--gold); text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.78rem; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+.stop-meta { color: var(--gold); font-size: 0.78rem; font-weight: 500; display: flex; align-items: center; gap: 10px; }
 .stop-num {
   display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
   background: var(--c); color: #04121c; font-size: 0.85rem; letter-spacing: 0;
@@ -78,8 +78,8 @@
 .stop-sub { color: var(--text); margin: 0 0 16px; font-size: 1.05rem; }
 .stop-lesson {
   margin: 0 0 14px; padding: 12px 16px; border-left: 3px solid var(--gold);
-  background: rgba(232,195,106,0.08); border-radius: 0 12px 12px 0;
-  font-size: 1rem; color: var(--gold-soft);
+  background: rgba(241,237,228,0.06); border-radius: 0 12px 12px 0;
+  font-size: 1rem; color: var(--text);
 }
 .stop-lesson cite { display: block; margin-top: 6px; font-style: normal; font-size: 0.8rem; color: var(--muted); }
 .stop-refs { font-size: 0.82rem; color: var(--muted); margin-bottom: 18px; }
@@ -93,8 +93,8 @@
 }
 #dive-rail.hidden { opacity: 0; pointer-events: none; }
 .rail-depth {
-  font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold-soft);
-  background: rgba(6,16,28,0.7); padding: 4px 10px; border-radius: 999px; margin-bottom: 6px;
+  font-size: 0.75rem; color: var(--text);
+  background: rgba(6,16,28,0.7); padding: 4px 10px; border-radius: 10px; margin-bottom: 6px;
 }
 .rail-dot {
   position: relative; width: 16px; height: 16px; border-radius: 50%;

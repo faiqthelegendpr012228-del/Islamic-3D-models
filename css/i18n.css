@@ -1,13 +1,13 @@
 /* i18n.css — language switch + right-to-left (Arabic) layout */
 #lang-pill {
   position: fixed; top: 14px; right: 14px; z-index: 80;
-  font: inherit; font-size: 0.9rem; font-weight: 700; cursor: pointer;
-  background: rgba(8,19,31,0.85); color: var(--gold-soft);
-  border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px;
+  font: inherit; font-size: 0.9rem; font-weight: 500; cursor: pointer;
+  background: rgba(8,19,31,0.85); color: var(--text);
+  border: 1px solid var(--line); border-radius: 10px; padding: 7px 14px;
 }
-#lang-pill:hover { border-color: var(--gold); }
+#lang-pill:hover { border-color: var(--accent); }
 body[data-screen="app"] #lang-pill, body.kiosk #lang-pill { display: none; }
-.nav-btn.lang-btn { border-color: var(--gold); color: var(--gold-soft); }
+.nav-btn.lang-btn { border-color: var(--accent); color: var(--text); }
 
 /* ----- Arabic ----- */
 html[lang="ar"] body, html[lang="ar"] button, html[lang="ar"] input, html[lang="ar"] select {

@@ -1,5 +1,5 @@
 /* ar.css — "View in your room" */
-.nav-btn.ar-btn { border-color: #7c6cff; color: #cfc8ff; }
+.nav-btn.ar-btn { border-color: var(--line); color: var(--text); }
 .ar-body { width: min(720px, 100%); }
 .ar-stage { position: relative; height: min(56vh, 460px); border-radius: 16px; overflow: hidden;
   background: radial-gradient(ellipse at 50% 30%, #23466b, #0b1a2b); margin: 10px 0 12px; }
