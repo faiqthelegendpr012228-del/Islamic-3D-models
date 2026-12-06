@@ -73,7 +73,7 @@
           <div class="zk-prices">
             <label class="zk-field"><span>${L("24 carat gold price (AED per gram)", "سعر غرام الذهب عيار 24 (درهم)")}</span><input type="number" step="any" min="0" data-k="goldPrice" value="${v.goldPrice}"></label>
             <label class="zk-field"><span>${L("Silver price (AED per gram)", "سعر غرام الفضة (درهم)")}</span><input type="number" step="any" min="0" data-k="silverPrice" value="${v.silverPrice}"></label>
-            <div class="how">${L("Prices change every day. Type today's price for an exact answer.", "الأسعار تتغير يوميًا. اكتب سعر اليوم لنتيجة دقيقة.")}</div>
+            <div class="how">${L(`Prices change every day${cfg.pricesDate ? ` (these are from ${new Date(cfg.pricesDate + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })})` : ""}. Type today's price for an exact answer.`, `الأسعار تتغير يوميًا${cfg.pricesDate ? ` (هذه أسعار ${new Date(cfg.pricesDate + "T12:00:00").toLocaleDateString("ar-AE", { day: "numeric", month: "long", year: "numeric" })})` : ""}. اكتب سعر اليوم لنتيجة دقيقة.`)}</div>
           </div>
         </div>
       </div>
@@ -152,5 +152,5 @@
   }
 
   window.ZAKAT = { open, calc: () => calc() };
-  if (/[?&]zakat\b/.test(location.search)) window.addEventListener("load", () => setTimeout(open, 600));
+  if (/[?&]zakat\b/.test(location.search)) (function (f) { if (document.readyState === "complete") f(); else window.addEventListener("load", f); })(() => setTimeout(open, 600));
 })();

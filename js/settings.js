@@ -32,7 +32,7 @@
   const canOffline = "serviceWorker" in navigator && /^https?:$/.test(location.protocol);
   let installEvt = null;
   if (canOffline) {
-    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+    (function (f) { if (document.readyState === "complete") f(); else window.addEventListener("load", f); })(() => navigator.serviceWorker.register("sw.js").catch(() => {}));
   }
   window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installEvt = e; refreshOffline(); });
   window.addEventListener("appinstalled", () => { installEvt = null; refreshOffline(); });
@@ -55,8 +55,8 @@
     if (!box) return;
     if (!canOffline) {
       box.innerHTML = `<p class="how">${L(
-        "Offline saving works on the published website (the github.io link), not when the file is opened straight from a folder.",
-        "الحفظ دون إنترنت يعمل على الموقع المنشور (رابط github.io)، وليس عند فتح الملف مباشرة من مجلد.")}</p>`;
+        "Offline saving works on the published website (islamicassist.netlify.app), not when the file is opened straight from a folder.",
+        "الحفظ دون إنترنت يعمل على الموقع المنشور (islamicassist.netlify.app)، وليس عند فتح الملف مباشرة من مجلد.")}</p>`;
       return;
     }
     const s = await ask("status");
@@ -112,6 +112,9 @@
       <label class="st-row st-toggle"><span>${L("Calm mode", "وضع هادئ")}<small>${L("Turns off moving effects and animations", "يوقف المؤثرات والحركات")}</small></span><input type="checkbox" data-ez="calm"></label>
       <div class="st-preview">${L("Preview: “Indeed, in the creation of the heavens and the earth … are signs for people of understanding.” (3:190)", "معاينة: ﴿إِنَّ فِي خَلْقِ السَّمَاوَاتِ وَالْأَرْضِ … لَآيَاتٍ لِّأُولِي الْأَلْبَابِ﴾ (آل عمران ١٩٠)")}</div>
       <button class="btn ghost small" id="st-reset">↺ ${L("Back to normal", "العودة إلى الوضع العادي")}</button>
+      <h3>🧑‍🤝‍🧑 ${L("Shared computer", "جهاز مشترك")}</h3>
+      <div class="st-row"><span>${L("New visitor", "زائر جديد")}<small>${L("Clears the wallet and passport stamps so the next person starts fresh", "يمسح المحفظة وأختام الجواز ليبدأ الزائر التالي من جديد")}</small></span>
+        <button class="btn ghost small" id="st-visitor">↺ ${L("New visitor", "زائر جديد")}</button></div>
       <h3>📶 ${L("Works with no Wi-Fi", "يعمل دون إنترنت")}</h3>
       <div id="st-offline"></div>
     </div>`;
@@ -120,6 +123,14 @@
     m.querySelectorAll("[data-s]").forEach((b) => b.onclick = () => { ez.size = +b.dataset.s; apply(); sync(); });
     m.querySelectorAll("[data-ez]").forEach((c) => c.onchange = () => { ez[c.dataset.ez] = c.checked; apply(); });
     $("st-reset").onclick = () => { ez = { size: 0, dys: false, hc: false, calm: false }; apply(); sync(); };
+    $("st-visitor").onclick = (e) => {      // tap twice, so nobody clears it by accident
+      const b = e.currentTarget;
+      if (b.dataset.armed && Date.now() - +b.dataset.armed < 3000) {
+        if (window.PASSPORT) PASSPORT.newVisitor(); else if (window.WALLET) WALLET.reset();
+        b.textContent = "✅ " + L("Cleared", "تم المسح"); delete b.dataset.armed; return;
+      }
+      b.dataset.armed = Date.now(); b.textContent = L("Tap again to clear", "اضغط مرة أخرى للمسح");
+    };
     return m;
   }
   function sync() {

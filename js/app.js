@@ -4,7 +4,7 @@
    What this file does:
      1. Builds the topic chooser and start screen from content.js.
      2. Creates ONE Three.js renderer, camera and OrbitControls.
-     3. Loads the chosen topic's scene file (js/scenes/xxx.js) and gives
+     3. Loads the chosen topic's scene file (js/scenes/<topic>.js) and gives
         it a "ctx" (context) object full of helper functions.
      4. Runs the animation loop (about 60 frames per second).
      5. Handles clicks on 3D objects (raycasting) and floating hotspots.
@@ -20,10 +20,10 @@
 
   // ---------- Safety check: Three.js must load from the internet ----------
   if (typeof THREE === "undefined" || !THREE.OrbitControls) {
-    $("loading").innerHTML = "<div style='max-width:640px;text-align:center'>⚠️ The 3D engine could not load.<br><small>Please connect to the internet (Three.js is loaded from a CDN) and reload the page.</small></div>";
+    $("loading").classList.remove("hide");
+    $("loading").innerHTML = "<div style='max-width:640px;text-align:center'>⚠️ The 3D engine could not load.<br><small>Please reload the page. If it still doesn't open, try another browser (Chrome or Edge).</small></div>";
     return;
   }
-  $("loading").classList.add("hide");
 
   // =====================================================================
   // STATE
@@ -47,7 +47,7 @@
       TOPICS.forEach((t, i) => {
         if (t.category !== cat) return;
         const refNames = t.refs.slice(0, 3).map((r) => REFERENCES[r].ref.replace(/ \(.*\)/, "")).join(" · ");
-        html += `<button class="topic-card" style="--c:${t.accent}" data-topic="${t.id}">
+        html += `<button class="topic-card" style="--c:${t.accent}" data-topic="${t.id}" data-a11y-own aria-label="${i + 1}. ${t.title}: ${t.subtitle}">
           <span class="t-num">${i + 1}</span>
           <div class="t-icon">${t.icon}</div>
           <h3>${t.title}</h3>
@@ -69,7 +69,7 @@
     else $(id).classList.add("active");
     document.body.dataset.screen = id;
     // the wallet button shows on the homepage and in the finance exhibits
-    if (window.WALLET) WALLET.showChip(id === "screen-topics" || (id === "app" && topic && topic.category === "Financial Contracts"));
+    if (window.WALLET) WALLET.showChip(id === "screen-topics" || (id === "app" && topic && topic.group === "finance"));
   }
 
   // =====================================================================
@@ -84,9 +84,16 @@
     $("start-sub").textContent = topic.subtitle;
     $("start-class").textContent = CFG.className + " · " + CFG.teacherName;
     $("start-members").innerHTML = CFG.members
-      .map((m, i) => `<div class="member-chip">${m.name}<small>${CFG.members.length === 1 ? "Presenter" : "Member " + (i + 1)}</small></div>`).join("");
+      .map((m, i) => `<div class="member-chip">${m.name}<small>${CFG.members.length === 1 ? (window.I18N ? I18N.t("Presenter") : "Presenter") : "Member " + (i + 1)}</small></div>`).join("");
     location.hash = topic.id;
     showScreen("screen-start");
+  }
+
+  /** The controls hint, worded for a mouse or a touch screen */
+  function sceneHint() {
+    const touch = window.matchMedia && matchMedia("(pointer: coarse)").matches;
+    const en = touch ? "Drag to rotate · Pinch to zoom · Two-finger drag to move" : "Drag to rotate · Scroll to zoom · Right-drag to move";
+    return window.I18N ? I18N.t(en) : en;
   }
 
   window.APP_OPEN = showStart;   // used by the dive homepage (dive.js)
@@ -191,7 +198,7 @@
           if (typeof onClick === "string") showInfo(onClick); else if (onClick) onClick();
         };
         $("labels").appendChild(el);
-        const h = { el, target, offset: opts.offset || new THREE.Vector3(), visible: opts.visible, hideBehind: opts.hideBehind };
+        const h = { el, target, offset: opts.offset || new THREE.Vector3(), visible: opts.visible, hideBehind: opts.hideBehind, anchor: opts.anchor || "center" };
         hotspots.push(h);
         return h;
       },
@@ -244,6 +251,7 @@
     $("tb-icon").textContent = topic.icon;
     $("tb-cat").textContent = topic.category;
     $("tb-title").textContent = topic.title;
+    canvas.setAttribute("aria-label", (window.I18N ? I18N.t("3D model") : "3D model") + ": " + topic.title);
     $("tools").innerHTML = "";
 
     // default camera; each scene sets its own
@@ -253,7 +261,12 @@
     controls.maxPolarAngle = Math.PI;
     controls.enablePan = true;
 
-    $("scene-note").textContent = "Drag to rotate · Scroll to zoom · Right-drag to move";
+    $("scene-note").textContent = sceneHint();
+    // the controls hint fades away after a few seconds so it doesn't sit on the model
+    $("scene-note").classList.remove("faded");
+    clearTimeout(openTopic._hint);
+    openTopic._hint = setTimeout(() => $("scene-note").classList.add("faded"), 9000);
+    if (location.hash.replace("#", "") !== topic.id) history.replaceState(null, "", "#" + topic.id);
     showScreen("app");
     resize();
 
@@ -296,6 +309,11 @@
     const dt = Math.min(clock.getDelta(), 0.05);   // seconds since last frame
     const time = clock.elapsedTime;
 
+    // While a full-screen page (references, quiz, credits…) covers the model,
+    // the scene is paused: timelines and animations wait for the visitor.
+    const paused = currentView !== "explore";
+    if (paused) { renderer.render(scene, camera); hideHotspots(); return; }
+
     // run tweens (copy the list first, because a tween may start another one)
     tweens.slice().forEach((tw) => {
       if (tweens.indexOf(tw) < 0) return;
@@ -311,10 +329,41 @@
     updateHotspots();
   }
 
-  /** Move each HTML hotspot label to where its 3D point appears on screen */
+  function hideHotspots() { hotspots.forEach((hs) => { hs.el.style.display = "none"; }); }
+
+  /** The part of the screen labels may use: below the top bar, and not under
+      the side panel, the bottom sheet, the presentation bar or the corner buttons. */
+  function labelArea(w, h) {
+    const r = { left: 6, top: (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--topbar-h")) || 70) + 6, right: w - 6, bottom: h - 6 };
+    const tools = $("tools");
+    if (tools && tools.offsetParent && !document.body.classList.contains("presenting")) {
+      const t = tools.getBoundingClientRect();
+      if (t.top > h * 0.35) r.bottom = Math.min(r.bottom, t.top - 6);      // phone: bottom sheet
+      else r.right = Math.min(r.right, t.left - 6);                          // desktop: right panel
+    }
+    const pr = $("present");
+    if (pr && pr.classList.contains("open")) r.bottom = Math.min(r.bottom, pr.getBoundingClientRect().top - 6);
+    const info = $("info");
+    if (info && info.classList.contains("open")) {          // the explanation panel (left, or right while presenting)
+      const f = info.getBoundingClientRect();
+      if (f.left > w / 2) r.right = Math.min(r.right, f.left - 6); else r.left = Math.max(r.left, f.right + 6);
+    }
+    // things labels must not cover: the corner buttons (wallet, passport…) and the controls hint
+    r.avoid = [];
+    document.querySelectorAll("#hud .hud-chip, #scene-note").forEach((el) => {
+      if (getComputedStyle(el).display === "none" || getComputedStyle(el).opacity === "0") return;
+      const b = el.getBoundingClientRect();
+      if (b.width && b.height) r.avoid.push({ l: b.left, t: b.top, r: b.right, b: b.bottom });
+    });
+    return r;
+  }
+
+  /** Move each HTML hotspot label to where its 3D point appears on screen.
+      Labels are kept inside the free area and pushed apart so none overlap. */
   function updateHotspots() {
     const w = window.innerWidth, h = window.innerHeight;
     const camDir = new THREE.Vector3();
+    const placed = [];
     hotspots.forEach((hs) => {
       if (hs.target.isObject3D) hs.target.getWorldPosition(tmpV); else tmpV.copy(hs.target);
       tmpV.add(hs.offset);
@@ -328,10 +377,34 @@
       const v = tmpV.project(camera);
       if (v.z > 1 || v.z < -1) show = false;
       hs.el.style.display = show ? "flex" : "none";
-      if (show) {
-        hs.el.style.left = ((v.x + 1) / 2) * w + "px";
-        hs.el.style.top = ((1 - v.y) / 2) * h + "px";
+      if (show) placed.push({ hs, x: ((v.x + 1) / 2) * w, y: ((1 - v.y) / 2) * h });
+    });
+    if (!placed.length) return;
+    const area = labelArea(w, h);
+    placed.sort((a, b) => a.y - b.y);
+    const boxes = [];
+    placed.forEach((p) => {
+      const el = p.hs.el, ew = el.offsetWidth, eh = el.offsetHeight;
+      let left = p.hs.anchor === "left" ? p.x : p.hs.anchor === "right" ? p.x - ew : p.x - ew / 2;
+      let top = p.y - eh / 2;
+      // the point itself is outside the free area: hide the label
+      if (p.y < area.top - eh || p.y > area.bottom + eh || p.x < area.left - ew / 2 || p.x > area.right + ew / 2) { el.style.display = "none"; return; }
+      left = Math.max(area.left, Math.min(area.right - ew, left));
+      top = Math.max(area.top, Math.min(area.bottom - eh, top));
+      // push down past labels already placed, and up above the corner buttons
+      const hits = (list) => list.find((b) => left < b.r + 4 && left + ew > b.l - 4 && top < b.b + 3 && top + eh > b.t - 3);
+      let clear = false;
+      for (let pass = 0; pass < 10; pass++) {
+        const lab = hits(boxes);
+        if (lab) { top = lab.b + 3; continue; }
+        const obs = hits(area.avoid);
+        if (obs) { top = obs.t - eh - 4; continue; }
+        clear = true; break;
       }
+      if (!clear || top < area.top || top + eh > area.bottom) { el.style.display = "none"; return; }   // no room left
+      boxes.push({ l: left, t: top, r: left + ew, b: top + eh });
+      el.style.left = left + "px";
+      el.style.top = top + "px";
     });
   }
   loop();
@@ -379,14 +452,13 @@
   // =====================================================================
   // 8. INFO PANEL + REFERENCE CARDS
   // =====================================================================
-  /** HTML for one Qur'an / Hadith reference (Arabic placeholder if not pasted yet) */
+  /** HTML for one Qur'an / Hadith reference card */
   function refCard(id) {
     const r = REFERENCES[id];
-    if (!r) return `<div class="ref-card">Missing reference: ${id}</div>`;
-    const isPlaceholder = !r.arabic || r.arabic.indexOf(window.ARABIC_PLACEHOLDER) === 0;
-    const arabic = isPlaceholder
-      ? `<div class="arabic placeholder">📝 ARABIC TEXT PLACEHOLDER: copy from <u>${r.link.replace("https://", "")}</u> and paste into js/references.js → "${id}"</div>`
-      : `<div class="arabic">${r.arabic}</div>`;
+    if (!r) return "";
+    const arabic = r.matn   // hadith: the Prophet's words first; the chain of narrators folds away
+        ? `<div class="arabic">${r.matn}</div><details class="isnad"><summary>${window.I18N && I18N.lang === "ar" ? "النص كاملا مع السند" : "Full Arabic text with the chain of narrators (isnad)"}</summary><div class="arabic small">${r.arabic}</div></details>`
+        : `<div class="arabic">${r.arabic}</div>`;
     const src = r.type === "quran" ? "Translation: Sahih International" : "Translation: sunnah.com";
     if (window.I18N && I18N.lang === "ar") {      // Arabic: the verse itself + its lesson in Arabic
       return `<div class="ref-card">
@@ -394,7 +466,7 @@
         <div class="ref-title">${r.ref}</div>
         ${arabic}
         <div class="ref-text">💡 ${r.lesson}</div>
-        <div class="ref-src no-tr">للتحقق: <a href="${r.link}" target="_blank" rel="noopener">${r.link.replace("https://", "")}</a></div>
+        <div class="ref-src no-tr">${r.grade ? `الدرجة: ${r.grade.startsWith("Sahih (in") ? "صحيح" : "حسن صحيح (الترمذي)، صحيح (دار السلام)"} · ` : ""}للتحقق: <a href="${r.link}" target="_blank" rel="noopener">${r.link.replace("https://", "")}</a></div>
       </div>`;
     }
     return `<div class="ref-card">
@@ -402,7 +474,7 @@
       <div class="ref-title">${r.ref}</div>
       ${arabic}
       <div class="ref-text">“${r.translation}”</div>
-      <div class="ref-src">${src} · <a href="${r.link}" target="_blank" rel="noopener">verify: ${r.link.replace("https://", "")}</a></div>
+      <div class="ref-src">${src}${r.grade ? ` · Grade: ${r.grade}` : ""} · <a href="${r.link}" target="_blank" rel="noopener">verify: ${r.link.replace("https://", "")}</a></div>
     </div>`;
   }
 
@@ -410,7 +482,7 @@
     const it = topic.info[key];
     if (!it) return;
     let html = `<h2>${it.title}</h2>`;
-    html += `<div class="box science"><div class="box-tag">${topic.category === "Scientific Miracles" ? "🔬 The science" : "💡 Explanation"}</div>${it.text}</div>`;
+    html += `<div class="box science"><div class="box-tag">${topic.group === "signs" ? "🔬 The science" : "💡 Explanation"}</div>${it.text}</div>`;
     if (it.note) html += `<div class="box reflect"><div class="box-tag">💭 Reflection</div><p>${it.note}</p></div>`;
     if (it.refs && it.refs.length) {
       html += `<div class="label-sm" style="margin-top:16px">Islamic reference${it.refs.length > 1 ? "s" : ""}</div>`;
@@ -424,6 +496,8 @@
   $("info-close").onclick = closeInfo;
 
   function toast(msg, ms) {
+    // messages about the model are skipped while a full page covers it
+    if (currentView !== "explore" && !presenting) return;
     const t = $("toast");
     t.textContent = msg;
     t.classList.add("show");
@@ -434,7 +508,20 @@
   // =====================================================================
   // 9. VIEWS: explore / references / real life / quiz / credits
   // =====================================================================
-  document.querySelectorAll(".nav-btn").forEach((b) => b.addEventListener("click", () => setView(b.dataset.view)));
+  document.querySelectorAll(".nav-btn").forEach((b) => b.addEventListener("click", () => { document.body.classList.remove("nav-open"); setView(b.dataset.view); }));
+
+  // Phones: the top bar shows the title, Explore and "☰ More", which opens every other page
+  const more = document.createElement("button");
+  more.className = "nav-more nav-btn-plain";
+  more.type = "button";
+  more.setAttribute("aria-expanded", "false");
+  more.innerHTML = `<span aria-hidden="true">☰</span> <span>${window.I18N ? I18N.t("More") : "More"}</span>`;
+  more.onclick = () => {
+    const open = document.body.classList.toggle("nav-open");
+    more.setAttribute("aria-expanded", String(open));
+    measureTopbar();
+  };
+  $("topbar").insertBefore(more, $("topbar").querySelector('.nav-btn[data-view="refs"]'));
 
   function setView(v) {
     if (v === "video") { if (window.VIDEO) VIDEO.start(); return; }
@@ -459,7 +546,7 @@
   function buildRefsView() {
     $("refs-body").innerHTML = `
       <h2>📖 Qur'an &amp; Hadith References</h2>
-      <p class="lead">Every verse and hadith used in <b>${topic.title}</b>. All references are stored in <code>js/references.js</code> for checking.</p>
+      <p class="lead">Every verse and hadith used in <b>${topic.title}</b>, with a link to check each one at its source.</p>
       <div class="ref-grid">${topic.refs.map(refCard).join("")}</div>`;
   }
 
@@ -604,6 +691,7 @@
   }
 
   function runStep() {
+    document.documentElement.style.setProperty("--present-h", $("present").offsetHeight + "px");
     const steps = topic.steps;
     const s = steps[stepIndex];
     // Steps are written for members 1–4. If config.js lists fewer people,
@@ -652,8 +740,23 @@
   // =====================================================================
   buildTopicList();
   const fromHash = location.hash.replace("#", "");
-  if (TOPICS.some((t) => t.id === fromHash)) showStart(fromHash);
+  let resume = null;     // after switching language, come back inside the same exhibit
+  try { resume = sessionStorage.getItem("signs-systems-resume"); sessionStorage.removeItem("signs-systems-resume"); } catch (e) { /* ignore */ }
+  if (TOPICS.some((t) => t.id === fromHash)) { if (resume === fromHash) openTopic(fromHash); else showStart(fromHash); }
   else showScreen("screen-topics");
+
+  // Typing or changing #atm, #ocean… in the address bar (or Back/Forward) opens that exhibit
+  window.addEventListener("hashchange", () => {
+    const id = location.hash.replace("#", "");
+    const screen = document.body.dataset.screen;
+    if (TOPICS.some((t) => t.id === id)) {
+      if (topic && topic.id === id && screen !== "screen-topics") return;
+      if (screen === "app") clearScene();
+      showStart(id);
+    } else if (!id && screen !== "screen-topics") {
+      if (screen === "app") setView("home"); else showScreen("screen-topics");
+    }
+  });
 
   // ---------------------------------------------------------------------
   // Self-test (used only by the developer): open index.html?autotest

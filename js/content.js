@@ -23,7 +23,10 @@ window.TOPICS = [
 /* =================================================================== */
 {
   id: "atm",
+  // the exact words shown on the homepage card (copied word for word from references.js)
+  keyQuote: { ref: "baqarah275", text: "But Allah has permitted trade and has forbidden interest.", ar: "وَأَحَلَّ ٱللَّهُ ٱلْبَيْعَ وَحَرَّمَ ٱلرِّبَوٰا۟" },
   category: "Financial Contracts",
+  group: "finance",          // used by the code (the category name itself is translated)
   icon: "🏧",
   accent: "#2fbf9b",
   title: "Halal Finance ATM",
@@ -102,7 +105,10 @@ window.TOPICS = [
 /* =================================================================== */
 {
   id: "sky",
+  // the exact words shown on the homepage card (copied word for word from references.js)
+  keyQuote: { ref: "anbiya32", text: "And We made the sky a protected ceiling, but they, from its signs, are turning away." },
   category: "Scientific Miracles",
+  group: "signs",
   icon: "🌍",
   accent: "#4fa8ff",
   title: "Sky Shield",
@@ -114,7 +120,7 @@ window.TOPICS = [
       title: "Troposphere (0 – about 12 km)",
       text: "<p>The lowest layer. It holds about <b>75–80% of the air's mass</b> and almost all water vapour, so nearly all <b>weather</b> (clouds, rain, storms) happens here. Temperature drops as you go higher.</p><p>Its height is about 8 km over the poles and up to about 18 km over the equator.</p>",
       refs: ["tariq11"],
-      note: "Classical scholars explained 'the sky which returns' (86:11) as the sky returning rain again and again. Today we call this the water cycle, which happens in the troposphere."
+      note: "Allah swears by 'the sky which sends back' (86:11). Classical scholars such as Ibn Kathir explained this as the sky sending back rain again and again. Today we call this the water cycle, which happens in the troposphere."
     },
     stratosphere: {
       title: "Stratosphere & Ozone Layer (about 12 – 50 km)",
@@ -123,7 +129,7 @@ window.TOPICS = [
     },
     mesosphere: {
       title: "Mesosphere (about 50 – 85 km)",
-      text: "<p>The coldest layer, reaching about <b>−90 °C</b> at the top. <b>Most meteors burn up here</b>: friction and compression heat them so much they glow as 'shooting stars'.</p><p>Scientists estimate that dozens of tonnes of space dust and rock enter Earth's atmosphere every day. Almost all of it never reaches the ground.</p>",
+      text: "<p>The coldest layer, reaching about <b>−90 °C</b> at the top. <b>Most meteors burn up here</b>: they squeeze the air in front of them so hard that it heats up, and they glow as 'shooting stars'.</p><p>Scientists estimate that dozens of tonnes of space dust and rock enter Earth's atmosphere every day. Almost all of it never reaches the ground.</p>",
       refs: ["anbiya32"]
     },
     thermosphere: {
@@ -138,7 +144,7 @@ window.TOPICS = [
     },
     verse: {
       title: "The verse and the science, kept separate",
-      text: "<p><b>The verse:</b> Allah describes the sky as a 'protected ceiling' and says people turn away from its signs (21:32).</p><p><b>The science:</b> the atmosphere burns up meteors, blocks harmful UV, keeps temperatures stable and holds the air we breathe.</p><p><b>Our reflection:</b> many Muslims see these discoveries as a reason to reflect on the verse. The Qur'an is a book of guidance, not a science textbook, so we present the science alongside the verse as a sign to think about.</p>",
+      text: "<p><b>The verse:</b> Allah describes the sky as a 'protected ceiling' and says people turn away from its signs (21:32).</p><p><b>The science:</b> the atmosphere burns up meteors, blocks harmful UV, keeps temperatures stable and holds the air we breathe.</p><p><b>The classical reading:</b> commentators such as Ibn Kathir explained 'protected' as the sky being held high and kept from falling (compare 22:65), and guarded, as 37:6–7 describes the stars as an adornment and a protection.</p><p><b>Our reflection:</b> many Muslims today also see the atmosphere's protection as a reason to reflect on the verse. That is a modern reflection, not the only meaning. The Qur'an is a book of guidance, not a science textbook, so we present the science alongside the verse as a sign to think about.</p>",
       refs: ["anbiya32", "baqarah22"]
     },
     uv: {
@@ -197,13 +203,16 @@ window.TOPICS = [
 /* =================================================================== */
 {
   id: "waqf",
+  // the exact words shown on the homepage card (copied word for word from references.js)
+  keyQuote: { ref: "muslim1631", text: "When a man dies, his acts come to an end, but three, recurring charity, or knowledge (by which people) benefit, or a pious child, who prays for him" },
   category: "Financial Contracts",
+  group: "finance",          // used by the code (the category name itself is translated)
   icon: "🕌",
   accent: "#e0b04a",
   title: "Waqf: A Charity That Keeps Giving",
   subtitle: "Keep the asset, give away its benefit, for generations",
   howTo: "Choose an asset to donate, then drag the timeline slider to move forward through the years.",
-  refs: ["muslim1631", "bukhari2737", "imran92"],
+  refs: ["muslim1631", "bukhari2737", "tirmidhi3699", "imran92"],
   info: {
     waqf: {
       title: "What is a waqf?",
@@ -217,7 +226,7 @@ window.TOPICS = [
     },
     trustee: {
       title: "The mutawalli (trustee)",
-      text: "<p>The trustee looks after the waqf: repairing the well, paying the teachers, caring for the orchard. Umar's waqf allowed the manager to eat from it 'in a reasonable just manner', but not to become wealthy from it.</p>",
+      text: "<p>The trustee looks after the waqf: repairing the well, paying the teachers, caring for the orchard. The waqf of Umar (may Allah be pleased with him) allowed the manager to eat from it 'in a reasonable just manner', but not to become wealthy from it.</p>",
       refs: ["bukhari2737"]
     },
     people: {
@@ -229,6 +238,21 @@ window.TOPICS = [
       title: "Waqf in history",
       text: "<p>Umar ibn al-Khattab's land at Khaybar (Sahih al-Bukhari 2737) is a famous early waqf.</p><p>The <b>University of al-Qarawiyyin</b> in Fez, Morocco, was founded in 859 CE by <b>Fatima al-Fihri</b>, who used her inheritance to build a mosque and place of learning. It is often described as the oldest existing university still operating. Throughout Islamic history, waqfs funded wells, schools, hospitals, libraries and travellers' inns.</p>",
       refs: ["bukhari2737"]
+    },
+    rumah: {
+      title: "Uthman's well of Rumah",
+      text: "<p>In Madinah, people had to pay to drink from the well of Rumah. Uthman ibn Affan (may Allah be pleased with him) bought the well and made its water free for <b>\"the rich, the poor, and the wayfarer\"</b> (Jami' at-Tirmidhi 3699).</p><p>That is the waqf in this village: a water well whose benefit belongs to everyone, for as long as it flows.</p>",
+      refs: ["tirmidhi3699"]
+    },
+    kinds: {
+      title: "Kinds of waqf and its conditions",
+      text: "<ul><li><b>Charitable waqf (waqf khayri):</b> the benefit goes to the public: mosques, schools, wells, hospitals.</li><li><b>Family waqf (waqf ahli):</b> the benefit goes first to the giver's family and descendants, then to charity.</li></ul><p><b>Conditions:</b> the giver (<b>waqif</b>) must own the asset; the asset must last and be useful, like land, a building, a well or books; and its purpose must be good and permitted.</p><p>The giver's conditions decide who benefits, and the trustee must follow them. Umar named his: the poor, relatives, freeing slaves, the cause of Allah, travellers and guests.</p>",
+      refs: ["bukhari2737"]
+    },
+    uae: {
+      title: "Waqf in the UAE today",
+      text: "<p>Waqf is still alive here. Sharjah's Awqaf was set up in 1996, as the Awqaf General Trust, by an Emiri decree of His Highness Sheikh Dr Sultan bin Mohammed Al Qasimi, Ruler of Sharjah. Its waqf funds support mosques, schools, water projects and health care for people in need.</p><p>The UAE's Federal Law No. 5 of 2018 on Waqf sets out how waqfs are registered and run, and Dubai's Awqaf foundation looks after hundreds of registered endowments.</p>",
+      refs: ["muslim1631"]
     },
     love: {
       title: "Giving from what you love",
@@ -264,7 +288,7 @@ window.TOPICS = [
     { q: "In a waqf, what happens to the original asset?", options: ["It is sold after one year", "It is preserved and never sold, gifted or inherited", "It is shared between the donor's children", "It is given to the government"], answer: 1, explain: "The asset is preserved; only the benefit is given away." },
     { q: "According to Sahih Muslim 1631, which deed continues after death?", options: ["A big house", "Ongoing charity (sadaqah jariyah)", "Expensive clothes", "A fast car"], answer: 1, explain: "Ongoing charity, beneficial knowledge, and a righteous child who prays for the deceased." },
     { q: "Which companion made his land at Khaybar into a waqf?", options: ["Abu Bakr", "Umar ibn al-Khattab", "Ali ibn Abi Talib", "Bilal"], answer: 1, explain: "Sahih al-Bukhari 2737 narrates Umar's endowment at Khaybar." },
-    { q: "Surah Aal-Imran 3:92: you will not attain the good until you spend from…", options: ["What you love", "What you don't need", "Other people's money", "Only gold"], answer: 0, explain: "\"…until you spend from that which you love.\"" },
+    { q: "Surah Aal-Imran 3:92: you will not attain the good until you spend from…", options: ["What you love", "What you don't need", "Other people's money", "Only gold"], answer: 0, explain: "\"Never will you attain the good [reward] until you spend [in the way of Allah] from that which you love.\"" },
     { q: "What is the person who manages a waqf called?", options: ["Imam", "Mutawalli (trustee)", "Mufti", "Qadi"], answer: 1, explain: "The mutawalli maintains the waqf and distributes its benefits." }
   ],
   features: [
@@ -281,7 +305,10 @@ window.TOPICS = [
 /* =================================================================== */
 {
   id: "clock",
+  // the exact words shown on the homepage card (copied word for word from references.js)
+  keyQuote: { ref: "yasin38", text: "And the sun runs [on course] toward its stopping point.", ar: "وَٱلشَّمْسُ تَجْرِى لِمُسْتَقَرٍّ لَّهَا" },
   category: "Scientific Miracles",
+  group: "signs",
   icon: "🌙",
   accent: "#b28cff",
   title: "Cosmic Clock",
@@ -365,7 +392,10 @@ window.TOPICS = [
 /* =================================================================== */
 {
   id: "market",
+  // the exact words shown on the homepage card (copied word for word from references.js)
+  keyQuote: { ref: "nisa29", text: "do not consume one another's wealth unjustly but only [in lawful] business by mutual consent.", ar: "لَا تَأْكُلُوٓا۟ أَمْوَٰلَكُم بَيْنَكُم بِٱلْبَـٰطِلِ إِلَّآ أَن تَكُونَ تِجَـٰرَةً عَن تَرَاضٍ مِّنكُمْ" },
   category: "Financial Contracts",
+  group: "finance",          // used by the code (the category name itself is translated)
   icon: "🏪",
   accent: "#ff9f5a",
   title: "Islamic Business Investment Simulator",
@@ -444,7 +474,10 @@ window.TOPICS = [
 /* =================================================================== */
 {
   id: "ocean",
+  // the exact words shown on the homepage card (copied word for word from references.js)
+  keyQuote: { ref: "nur40", text: "like darknesses within an unfathomable sea which is covered by waves, upon which are waves, over which are clouds", ar: "أَوْ كَظُلُمَـٰتٍ فِى بَحْرٍ لُّجِّىٍّ يَغْشَىٰهُ مَوْجٌ مِّن فَوْقِهِۦ مَوْجٌ مِّن فَوْقِهِۦ سَحَابٌ" },
   category: "Scientific Miracles",
+  group: "signs",
   icon: "🌊",
   accent: "#2bc4d8",
   title: "Ocean Depth Explorer",
@@ -469,7 +502,7 @@ window.TOPICS = [
     },
     midnight: {
       title: "Midnight Zone (1000 – 4000 m)",
-      text: "<p><b>Total darkness</b>, near-freezing water and huge pressure. Many animals here make their own light. If you held out your hand, you could not see it.</p><p>Animals include the <b>anglerfish</b>, with a glowing lure, and the gulper eel.</p>",
+      text: "<p><b>Total darkness</b>, near-freezing water and huge pressure. Many animals here make their own light. As 24:40 says, if you put out your hand, you could hardly see it.</p><p>Animals include the <b>anglerfish</b>, with a glowing lure, and the gulper eel.</p>",
       refs: ["nur40"]
     },
     abyss: {

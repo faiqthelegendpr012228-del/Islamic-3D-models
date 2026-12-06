@@ -2,16 +2,19 @@
    kiosk.js  —  Self-running tour for the exhibition stand
    ---------------------------------------------------------------------
    Start it in any of these ways:
-     • press K on the keyboard (homepage or any exhibit)
+     • press Shift + K on the keyboard (homepage or any exhibit)
      • open the site with ?kiosk at the end of the link
      • click the "▶ Auto tour" button at the bottom of the homepage
    What it does, in a loop:
      1. slowly scrolls the homepage from space to the sea floor
-     2. opens each exhibit and plays its narrated video (first 4 steps)
+     2. opens each exhibit and plays its narrated video (4 steps; after the
+        first exhibit the welcome step is skipped, so the greeting is not
+        repeated six times in a row)
      3. goes back to the homepage and starts again
    Any touch, click or key press hands the site to the visitor.
    After 90 seconds with nobody touching it, the tour starts again
-   by itself (and clears the wallet and passport for the next person).
+   by itself and clears the wallet and passport for the next person.
+   Starting the tour by hand keeps your progress.
    ===================================================================== */
 
 (function () {
@@ -66,13 +69,14 @@
       let moved = false;
       const nextTopic = () => { if (moved || my !== token) return; moved = true; VIDEO.onend = null; later(() => playTopics(my, k + 1, done), 1200); };
       VIDEO.onend = nextTopic;
-      VIDEO.tour();
+      const from = k === 0 ? 0 : 1;      // skip the repeated "Assalamu alaikum, our model is…" after the first exhibit
+      VIDEO.tour(from);
       // stop after STEPS_PER_TOPIC steps (watch the step counter)
       const watch = setInterval(() => {
         if (my !== token) { clearInterval(watch); return; }
         const c = ($("vb-count") || {}).textContent || "";
         const n = parseInt(c, 10);
-        if (n > STEPS_PER_TOPIC) { clearInterval(watch); nextTopic(); }
+        if (n > STEPS_PER_TOPIC + from) { clearInterval(watch); nextTopic(); }
       }, 500);
       timers.push(watch);
       later(nextTopic, 100000);          // safety net: never stay on one exhibit too long
@@ -84,14 +88,14 @@
     scrollDive(my, () => playTopics(my, 0, () => loop(my)));
   }
 
-  function start() {
+  function start(fresh) {
     if (running) return;
     running = armed = true;
     token++;
     clearTimeout(idleTimer);
     try { sessionStorage.setItem("signs-systems-kiosk", "1"); } catch (e) { /* ignore */ }
-    // fresh visitor: clear wallet and passport
-    if (window.PASSPORT) PASSPORT.newVisitor(); else if (window.WALLET) WALLET.reset();
+    // restarting after 90 s with nobody there = a new visitor: clear wallet and passport
+    if (fresh) { if (window.PASSPORT) PASSPORT.newVisitor(); else if (window.WALLET) WALLET.reset(); }
     document.body.classList.add("kiosk");
     loop(token);
   }
@@ -107,26 +111,25 @@
 
   function armIdle() {
     clearTimeout(idleTimer);
-    if (armed && !running) idleTimer = setTimeout(start, IDLE_RESTART);
+    if (armed && !running) idleTimer = setTimeout(() => start(true), IDLE_RESTART);
   }
 
   // Any interaction hands control to the visitor (and resets the idle timer).
   // A short grace period after start ignores the click that started it.
   let startedAt = 0;
   const origStart = start;
-  function startNow() { startedAt = Date.now(); origStart(); }
+  function startNow() { startedAt = Date.now(); origStart(false); }
+  const isKioskKey = (e) => e.shiftKey && (e.key === "K" || e.key === "k") && !e.ctrlKey && !e.metaKey && !e.altKey &&
+    !(e.target.closest && e.target.closest("input, textarea, select"));
   ["pointerdown", "keydown", "wheel", "touchstart"].forEach((ev) =>
     window.addEventListener(ev, (e) => {
-      if (ev === "keydown" && (e.key === "k" || e.key === "K") && !e.target.closest("input, textarea, select")) return;
+      if (ev === "keydown" && isKioskKey(e)) return;
       if (running && Date.now() - startedAt > 800) stop();
       else armIdle();
     }, { capture: true, passive: true }));
 
-  window.addEventListener("keydown", (e) => {
-    if ((e.key === "k" || e.key === "K") && !e.ctrlKey && !e.metaKey && !e.altKey && !e.target.closest("input, textarea, select")) {
-      running ? stop() : startNow();
-    }
-  });
+  // Shift + K (not plain K, so a visitor typing can't start it by accident)
+  window.addEventListener("keydown", (e) => { if (isKioskKey(e)) running ? stop() : startNow(); });
 
   window.KIOSK = { start: startNow, stop, get running() { return running; } };
 

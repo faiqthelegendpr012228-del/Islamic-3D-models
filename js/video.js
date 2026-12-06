@@ -316,7 +316,7 @@
   }
 
   // ---------- public ----------
-  function startTour() {
+  function startTour(from) {
     APP().setView("explore");          // closes quiz/refs overlays (and calls stop() first)
     active = true;
     document.body.classList.add("video-mode");
@@ -326,7 +326,7 @@
     $("vb-play").onclick = () => (playing ? pause() : resume());
     APP().resize();
     if (synth) synth.cancel();
-    go(0);
+    go(Math.max(0, Math.min(from || 0, steps().length - 1)));
   }
 
   const VIDEO = {
@@ -347,7 +347,7 @@
     },
     get playing() { return active; },
     /** Start the narrated tour directly (used by kiosk mode). */
-    tour() { if (APP() && APP().topic) startTour(); },
+    tour(from) { if (APP() && APP().topic) startTour(from); },
     onend: null
   };
   window.VIDEO = VIDEO;

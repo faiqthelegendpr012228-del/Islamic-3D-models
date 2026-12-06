@@ -19,6 +19,8 @@
     get lang() { return lang; },
     set(l) {
       try { localStorage.setItem(KEY, l); } catch (e) { /* ignore */ }
+      // inside an exhibit: reopen the same exhibit after the reload, not its start screen
+      try { if (document.body.dataset.screen === "app" && location.hash.length > 1) sessionStorage.setItem("signs-systems-resume", location.hash.slice(1)); } catch (e) { /* ignore */ }
       const u = new URL(location.href); u.searchParams.delete("lang");
       location.href = u.toString();     // reload in the new language (wallet, passport etc. are kept)
       setTimeout(() => location.reload(), 50);
@@ -75,6 +77,8 @@
       if (parts.some((p, i) => p !== s.split(" · ")[i])) out = parts.join(" · ");
     }
     if (out === null) return raw;
+    // right-to-left: "back" and "forward" arrows point the other way
+    out = out.replace(/[←→]/g, (a) => (a === "←" ? "→" : "←"));
     return raw.replace(s, out);
   }
 
@@ -90,9 +94,11 @@
       const t = translate(n.nodeValue);
       if (t !== n.nodeValue) n.nodeValue = t;
     });
-    if (root.querySelectorAll) root.querySelectorAll("[placeholder],[title]").forEach((el) => {
+    if (root.querySelectorAll) root.querySelectorAll("[placeholder],[title],[aria-label]").forEach((el) => {
       if (el.placeholder && /[A-Za-z]/.test(el.placeholder)) el.placeholder = translate(el.placeholder);
       if (el.title && /[A-Za-z]/.test(el.title)) el.title = translate(el.title);
+      const al = el.getAttribute("aria-label");
+      if (al && /[A-Za-z]/.test(al)) el.setAttribute("aria-label", translate(al));
     });
   }
   I18N.translateTree = translateTree;
@@ -117,9 +123,10 @@
 
   function boot() {
     addSwitches();
-    if (lang !== "ar") return;
+    if (lang !== "ar") { document.documentElement.classList.remove("pre-ar"); return; }
     document.body.classList.add("rtl");
     translateTree(document.body);
+    document.documentElement.classList.remove("pre-ar");
     document.title = "دلائل وأنظمة · متحف تفاعلي للتربية الإسلامية";
     let queued = new Set(), timer = null;
     const obs = new MutationObserver((muts) => {

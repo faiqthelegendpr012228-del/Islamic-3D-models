@@ -205,7 +205,7 @@
     const yq = 990;
     text(fmtDate(last), yq + 20, font(700, 32), "#f6f2e7");
     text(T("Explore it yourself:", "استكشفه بنفسك:"), yq + 68, font(400, 28), "#b8c4d2");
-    text("faiqthelegendpr012228-del.github.io/Islamic-3D-models", yq + 104, font(600, 26), "#f3dfa6");
+    text("islamicassist.netlify.app", yq + 104, font(600, 26), "#f3dfa6");
     const finish = () => { try { c.toBlob(async (blob) => {
       const file = new File([blob], "signs-and-systems-certificate.png", { type: "image/png" });
       try {

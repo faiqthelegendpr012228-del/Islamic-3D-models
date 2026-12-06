@@ -75,7 +75,7 @@
 
   // ---------- pop-up card ----------
   const tip = document.createElement("div");
-  tip.id = "gl-tip"; tip.setAttribute("role", "tooltip");
+  tip.id = "gl-tip"; tip.setAttribute("role", "tooltip"); tip.setAttribute("aria-label", "Glossary");
   document.body.appendChild(tip);
   const audio = new Audio(); audio.preload = "none";
   function play(id) { audio.src = `audio/glossary/${id}.mp3`; audio.currentTime = 0; audio.play().catch(() => {}); }
@@ -90,6 +90,7 @@
       <div class="gt-def" ${ar ? 'dir="rtl" lang="ar"' : ""}>${ar ? t.arDef : t.en}</div>
       <button class="gt-play" type="button">🔊 ${ar ? "استمع" : "Hear it in Arabic"}</button>`;
     tip.querySelector(".gt-play").onclick = (e) => { e.stopPropagation(); play(t.id); };
+    tip.setAttribute("aria-label", t.term);
     tip.classList.add("show");
     const r = span.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
     let x = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), innerWidth - w - 8);

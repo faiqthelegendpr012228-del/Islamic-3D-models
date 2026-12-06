@@ -137,7 +137,7 @@
         <div class="pt-head">
           <div><div class="label-sm">${L("Today in", "اليوم في")} ${name}</div>
             <div class="pt-date">${now.toLocaleDateString(isAr() ? "ar-AE" : "en-GB", { weekday: "long", day: "numeric", month: "long" })}</div>
-            <div class="pt-hijri">${hijri(here)}</div></div>
+            <div class="pt-hijri">${hijri(here)} <small>(${L("Umm al-Qura", "أم القرى")})</small></div></div>
           <div class="pt-next"><div class="label-sm">${L("Next", "التالية")}</div>
             <b style="color:${COLORS[next]}">${NAMES[next][isAr() ? 1 : 0]}</b>
             <div>${L("in", "بعد")} ${inTxt}</div></div>
@@ -158,8 +158,8 @@
           ${opts.onShow ? `<button class="btn small pt-show">🌍 ${L("Show now on the Earth", "اعرض الآن على الأرض")}</button>` : ""}
         </div>
         <div class="pt-note">${L(
-          "Worked out on this page from the Sun's position (UAE method, Sun 18.2° below the horizon for Fajr and Isha). Always follow your local mosque or the official Awqaf timetable, which can differ by a minute or two.",
-          "محسوبة في هذه الصفحة من موقع الشمس (الطريقة الإماراتية: الشمس ‎18.2°‎ تحت الأفق للفجر والعشاء). اتبع دائمًا مسجدك أو تقويم الأوقاف الرسمي، فقد يختلف بدقيقة أو اثنتين.")}</div>`;
+          "Worked out on this page from the Sun's position (UAE method, Sun 18.2° below the horizon for Fajr and Isha). Always follow your local mosque or the official Awqaf timetable, which can differ by a minute or two. The Hijri date follows the Umm al-Qura calendar; the UAE's date, set by moon sighting, can be one day different.",
+          "محسوبة في هذه الصفحة من موقع الشمس (الطريقة الإماراتية: الشمس ‎18.2°‎ تحت الأفق للفجر والعشاء). اتبع دائمًا مسجدك أو تقويم الأوقاف الرسمي، فقد يختلف بدقيقة أو اثنتين. والتاريخ الهجري وفق تقويم أم القرى، وقد يختلف التاريخ الرسمي في الإمارات، المبني على رؤية الهلال، بيوم واحد.")}</div>`;
 
       el.querySelector(".pt-place").onchange = (e) => {
         if (e.target.value === "here") return locate();

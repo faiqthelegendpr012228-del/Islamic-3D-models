@@ -59,10 +59,16 @@
   function stopHtml(s, i) {
     const t = topicById(s.id);
     if (!t) return "";
-    // show a verse/lesson not already shown at an earlier stop
-    const refId = t.refs.find((r) => !usedRefs.has(r) && window.REFERENCES[r] && window.REFERENCES[r].lesson) || t.refs[0];
+    // English: the exhibit's key verse or hadith, quoted word for word (content.js → keyQuote).
+    // Arabic: the one-line lesson, shown as a summary (no quotation marks: it is not the verse itself).
+    const kq = t.keyQuote;
+    const refId = kq ? kq.ref : t.refs[0];
     usedRefs.add(refId);
     const firstRef = window.REFERENCES[refId];
+    const isAr = window.I18N && I18N.lang === "ar";
+    const quoteHtml = !firstRef ? "" : (!isAr && kq)
+      ? `<blockquote class="stop-lesson">“${kq.text}”<cite>${firstRef.ref}</cite></blockquote>`
+      : firstRef.lesson ? `<div class="stop-lesson summary">${firstRef.lesson}<cite>${firstRef.ref}</cite></div>` : "";
     const refNames = t.refs.slice(0, 3).map((r) => window.REFERENCES[r].ref.replace(/ \(.*\)/, "")).join(" · ");
     const side = i % 2 === 0 ? "left" : "right";
     return `
@@ -73,7 +79,7 @@
           <div class="stop-icon">${t.icon}</div>
           <h2>${t.title}</h2>
           <p class="stop-sub">${t.subtitle}</p>
-          ${firstRef && firstRef.lesson ? `<blockquote class="stop-lesson">“${firstRef.lesson}”<cite>${firstRef.ref}</cite></blockquote>` : ""}
+          ${quoteHtml}
           <div class="stop-refs">📖 ${refNames}</div>
           <button class="btn accent stop-enter" data-topic="${t.id}">Enter exhibit ▶</button>
         </article>
@@ -85,20 +91,18 @@
     if (!root || !window.TOPICS) return;
     const cfg = window.APP_CONFIG || {};
 
-    root.innerHTML = `
-      <section class="dive-stop dive-hero zone-space" id="stop-hero">
-        <div class="sc"><div class="sc-stars"></div><div class="sc-stars s2"></div></div>
-        <div class="hero-inner">
-          <div class="kicker">${cfg.schoolName || "Islamic Studies Project"}</div>
-          <h1 class="title-xl">Signs &amp; Systems</h1>
-          <p class="subtitle">Don't just read the Qur'an's teachings. Explore them.</p>
-          <div class="divider">✦</div>
-          <p class="hero-text">Six interactive 3D exhibits on one journey, from the Moon's orbit to the bottom of the sea.
-             Scroll down to begin the dive.</p>
-          <button class="btn ghost small hero-kiosk" id="hero-kiosk" title="The website plays all six exhibits by itself (or press K)">▶ Auto tour</button>
-          <div class="hero-scroll" aria-hidden="true"><span></span></div>
-        </div>
-      </section>
+    // The first screen (#stop-hero) is already in index.html, so it shows before any script
+    // runs. Keep that element (re-creating it would count as a late paint), fill in its
+    // buttons, and add the six stops and the sea floor after it.
+    let hero = $("stop-hero");
+    if (!hero) { root.insertAdjacentHTML("afterbegin", `<section class="dive-stop dive-hero zone-space" id="stop-hero"><div class="sc"><div class="sc-stars"></div><div class="sc-stars s2"></div></div><div class="hero-inner"><div class="kicker"></div><h1 class="title-xl">Signs &amp; Systems</h1><p class="subtitle">Don't just read the Qur'an's teachings. Explore them.</p><div class="divider">✦</div><p class="hero-text">Six interactive 3D exhibits on one journey, from the Moon's orbit to the bottom of the sea. Scroll down to begin the dive.</p></div></section>`); hero = $("stop-hero"); }
+    hero.querySelector(".kicker").textContent = cfg.schoolName || "Islamic Studies Project";
+    if (!$("hero-begin")) hero.querySelector(".hero-inner").insertAdjacentHTML("beforeend", `
+          <button class="btn accent small hero-kiosk" id="hero-begin">▼ Begin the dive</button>
+          <button class="btn ghost small hero-kiosk" id="hero-kiosk" title="The website plays all six exhibits by itself (shortcut: Shift + K)">▶ Auto tour <kbd class="kbd-hint no-tr">Shift + K</kbd></button>
+          <div class="hero-scroll" aria-hidden="true"><span></span></div>`);
+    [...root.children].forEach((c) => { if (c !== hero) c.remove(); });
+    root.insertAdjacentHTML("beforeend", `
       ${STOPS.map(stopHtml).join("")}
       <section class="dive-stop dive-end zone-floor" id="stop-end">
         <div class="screen-inner">
@@ -110,11 +114,11 @@
           <div class="end-tools">
             <button class="btn ghost small" id="dive-toolkit">🧰 Toolkit</button>
             <button class="btn ghost small" id="dive-glossary">📚 Glossary</button>
-            <button class="btn ghost small" id="dive-kiosk" title="The website plays all six exhibits by itself (or press K)">▶ Auto tour</button>
+            <button class="btn ghost small" id="dive-kiosk" title="The website plays all six exhibits by itself (shortcut: Shift + K)">▶ Auto tour</button>
           </div>
           <p class="credit-line">${(cfg.members || []).map((m) => m.name).join(" · ")} · ${cfg.className || ""}</p>
         </div>
-      </section>`;
+      </section>`);
 
     // Side rail: one dot per stop
     $("dive-rail").innerHTML =
@@ -133,6 +137,10 @@
     $("dive-top").addEventListener("click", () => $("stop-hero").scrollIntoView({ behavior: "smooth" }));
     $("dive-kiosk").addEventListener("click", () => window.KIOSK && KIOSK.start());
     $("hero-kiosk").addEventListener("click", () => window.KIOSK && KIOSK.start());
+    $("hero-begin").addEventListener("click", () => {
+      const first = $("stop-" + STOPS[0].id), calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (first) $("screen-topics").scrollTo({ top: first.offsetTop, behavior: calm ? "auto" : "smooth" });
+    });
     $("dive-toolkit").addEventListener("click", () => window.TOOLKIT && TOOLKIT.open());
     $("dive-glossary").addEventListener("click", () => window.GLOSSARY && GLOSSARY.open());
 

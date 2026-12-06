@@ -2,7 +2,7 @@
    myths-data.js  —  "Myth or Fact?" cards for each exhibit
    fact: true = FACT, false = MYTH.  ref: where the answer comes from.
    ar: the same card in Arabic (used by the Arabic interface).
-   FOR THE TEACHER: please check these, like the quiz questions.
+   Every exhibit has four cards: two myths and two facts.
    ===================================================================== */
 window.MYTHS = {
   atm: [
@@ -29,13 +29,19 @@ window.MYTHS = {
       ref: "Surah Al-Anbiya 21:32",
       ar: { s: "القرآن كتاب علوم.", why: "القرآن كتاب هداية، يلفت النظر إلى الكون آياتٍ للتفكر. ولهذا نعرض العلم منفصلا عن الآيات في هذا المعرض." } },
     { s: "Most meteors burn up before they reach the ground.", fact: true,
-      why: "Meteors hit the atmosphere at huge speed. Friction heats them until they glow and burn up, mostly in the mesosphere, 50 to 85 km up.",
+      why: "Meteors hit the atmosphere at huge speed. They squeeze the air in front of them so hard that it heats up, and they glow and burn up, mostly in the mesosphere, 50 to 85 km up.",
       ref: "Science: the mesosphere",
       ar: { s: "معظم الشهب تحترق قبل أن تصل إلى الأرض.", why: "تصطدم الشهب بالغلاف الجوي بسرعة هائلة فتسخن وتتوهج وتحترق، وغالبا في طبقة الميزوسفير على ارتفاع خمسين إلى خمسة وثمانين كيلومترا." } },
     { s: "The ozone layer blocks all of the Sun's ultraviolet (UV) rays.", fact: false,
       why: "Ozone absorbs all UV-C and most UV-B, but much UV-A still reaches us. That is why sunscreen and the UV index still matter.",
       ref: "Science: the stratosphere",
-      ar: { s: "طبقة الأوزون تحجب كل الأشعة فوق البنفسجية.", why: "يمتص الأوزون كل الأشعة من نوع سي ومعظم نوع بي، لكن كثيرا من نوع أ يصل إلينا، ولهذا نحتاج إلى واقي الشمس." } }
+      ar: { s: "طبقة الأوزون تحجب كل الأشعة فوق البنفسجية.", why: "يمتص الأوزون كل الأشعة من نوع سي ومعظم نوع بي، لكن كثيرا من نوع أ يصل إلينا، ولهذا نحتاج إلى واقي الشمس." } },
+    {
+      s: "Earth's magnetic field helps protect us from charged particles from the Sun.", fact: true,
+      why: "The magnetic field turns away most of the charged particles in the solar wind. Some are guided towards the poles, where they make the auroras.",
+      ref: "Science: the magnetosphere",
+      ar: { s: "المجال المغناطيسي للأرض يساعد على حمايتنا من الجسيمات المشحونة القادمة من الشمس.", why: "يصرف المجال المغناطيسي معظم الجسيمات المشحونة في الرياح الشمسية، ويوجّه بعضها نحو القطبين حيث تصنع الشفق القطبي." }
+    }
   ],
   waqf: [
     { s: "Only rich people can make a waqf.", fact: false,
@@ -49,7 +55,13 @@ window.MYTHS = {
     { s: "One of the oldest universities still teaching today began as a waqf.", fact: true,
       why: "Al-Qarawiyyin in Fez, Morocco, was founded in 859 CE by Fatima al-Fihri, who spent her inheritance on it. It is still teaching students today.",
       ref: "History: al-Qarawiyyin, 859 CE",
-      ar: { s: "من أقدم الجامعات التي ما زالت تعلّم اليوم جامعةٌ بدأت وقفا.", why: "أسست فاطمة الفهرية جامعة القرويين في فاس سنة ٨٥٩ م من ميراثها، وما زالت تعلّم الطلاب حتى اليوم." } }
+      ar: { s: "من أقدم الجامعات التي ما زالت تعلّم اليوم جامعةٌ بدأت وقفا.", why: "أسست فاطمة الفهرية جامعة القرويين في فاس سنة ٨٥٩ م من ميراثها، وما زالت تعلّم الطلاب حتى اليوم." } },
+    {
+      s: "A well, a school, a hospital or an orchard can all be a waqf, not only a mosque.", fact: true,
+      why: "Wells, schools, hospitals, orchards, libraries and travellers' inns have all been made waqf. Any lasting asset whose benefit can be given away can be a waqf.",
+      ref: "Sahih al-Bukhari 2737 · History of waqf",
+      ar: { s: "يمكن أن يكون الوقف بئرا أو مدرسة أو مستشفى أو بستانا، لا مسجدا فقط.", why: "أُوقفت الآبار والمدارس والمستشفيات والبساتين والمكتبات والخانات. وكل أصل باقٍ يمكن التصدق بنفعه يصح أن يكون وقفا." }
+    }
   ],
   clock: [
     { s: "The Moon makes its own light.", fact: false,
@@ -63,7 +75,13 @@ window.MYTHS = {
     { s: "Prayer times stay the same all year round.", fact: false,
       why: "Prayer times follow the Sun's position, so they shift every day with the seasons and are different in every city.",
       ref: "Surah An-Nisa 4:103",
-      ar: { s: "أوقات الصلاة ثابتة طوال السنة.", why: "أوقات الصلاة تتبع موقع الشمس، فتتغير كل يوم مع الفصول وتختلف من مدينة إلى أخرى." } }
+      ar: { s: "أوقات الصلاة ثابتة طوال السنة.", why: "أوقات الصلاة تتبع موقع الشمس، فتتغير كل يوم مع الفصول وتختلف من مدينة إلى أخرى." } },
+    {
+      s: "A Hijri (lunar) year is shorter than a solar year.", fact: true,
+      why: "Twelve lunar months make about 354 days, about 11 days fewer than a solar year. That is why Ramadan comes about 11 days earlier each year.",
+      ref: "Surah Al-Baqarah 2:189",
+      ar: { s: "السنة الهجرية أقصر من السنة الشمسية.", why: "اثنا عشر شهرا قمريا نحو ٣٥٤ يوما، أي أقل من السنة الشمسية بنحو ١١ يوما، ولذلك يأتي رمضان كل عام أبكر بنحو ١١ يوما." }
+    }
   ],
   market: [
     { s: "Any business profit is halal as long as the business is legal in your country.", fact: false,
@@ -77,7 +95,13 @@ window.MYTHS = {
     { s: "Islam forbids making a profit.", fact: false,
       why: "Islam encourages honest trade and profit. What it forbids is riba: a guaranteed extra on a loan with no shared risk.",
       ref: "Surah Al-Baqarah 2:275",
-      ar: { s: "الإسلام يحرّم الربح.", why: "الإسلام يشجّع التجارة الصادقة والربح، وإنما يحرّم الربا: الزيادة المضمونة على القرض دون مشاركة في المخاطرة." } }
+      ar: { s: "الإسلام يحرّم الربح.", why: "الإسلام يشجّع التجارة الصادقة والربح، وإنما يحرّم الربا: الزيادة المضمونة على القرض دون مشاركة في المخاطرة." } },
+    {
+      s: "In Mudarabah, an honest loss of money is carried by the investor, not the entrepreneur.", fact: true,
+      why: "Unless the entrepreneur was careless or dishonest, the investor carries the money loss. The entrepreneur loses their time and effort.",
+      ref: "Fiqh of mudarabah",
+      ar: { s: "في المضاربة يتحمل صاحبُ المال الخسارةَ المالية بلا تقصير، لا المضارب.", why: "ما لم يقصّر المضارب أو يخن، فإن خسارة المال على صاحب المال، ويخسر المضارب وقته وجهده." }
+    }
   ],
   ocean: [
     { s: "Sunlight reaches the bottom of the deep ocean.", fact: false,
@@ -91,6 +115,12 @@ window.MYTHS = {
     { s: "Where a river meets the sea, the fresh and salty water mix completely straight away.", fact: false,
       why: "A boundary zone forms where they meet, and the waters mix only gradually. The Qur'an describes a barrier (barzakh) between them.",
       ref: "Surah Al-Furqan 25:53",
-      ar: { s: "عندما يلتقي النهر بالبحر يختلط الماء العذب بالمالح فورا وبشكل كامل.", why: "تتكوّن منطقة فاصلة عند التقائهما، ولا يختلطان إلا تدريجيا، ويصف القرآن بينهما برزخا." } }
+      ar: { s: "عندما يلتقي النهر بالبحر يختلط الماء العذب بالمالح فورا وبشكل كامل.", why: "تتكوّن منطقة فاصلة عند التقائهما، ولا يختلطان إلا تدريجيا، ويصف القرآن بينهما برزخا." } },
+    {
+      s: "Some deep-sea animals make their own light.", fact: true,
+      why: "In the dark twilight and midnight zones, animals such as lanternfish and anglerfish glow by bioluminescence.",
+      ref: "Science: bioluminescence",
+      ar: { s: "بعض حيوانات أعماق البحر تصنع ضوءها بنفسها.", why: "في منطقتي الشفق ومنتصف الليل المظلمتين تتوهج حيوانات مثل سمك الفانوس وأبو الشص بالضيائية الحيوية." }
+    }
   ]
 };

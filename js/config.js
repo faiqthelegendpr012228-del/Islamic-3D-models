@@ -1,43 +1,37 @@
 /* =====================================================================
-   config.js  —  EDIT THIS FILE FIRST!
+   config.js  —  project details shared by every page
    ---------------------------------------------------------------------
-   Put your group's real names and roles here. Every screen in the app
-   (start screen, presentation mode, credits, info card) reads from this
-   file, so you only have to change the names once.
+   The school, class, presenter and prices used across the site
+   (start screen, presentation mode, credits, info card, zakat tools).
    ===================================================================== */
 
 window.APP_CONFIG = {
   // Name of the school / class shown on the start and credits screens
-  schoolName: "Gems Westminister School Sharjah",
+  schoolName: "GEMS Westminster School Sharjah",
   className: "Y12-BD",
-  teacherName: "Ms.Mukhsana",
+  teacherName: "Ms. Mukhsana",
 
-  // The group members (1 to 4 people). Presentation Mode shows who is
-  // speaking at each step. With one person, they present every step;
-  // to add teammates, copy the line below and change the name and role.
+  // Presentation Mode shows who is speaking at each step.
   members: [
-    { name: "Muhammad Faiq Naveed", role: "Islamic research & Qur'an references,3D model design & interactions, Real-life examples & science facts and Quiz, presentation & info card" },
+    { name: "Muhammad Faiq Naveed", role: "Research, Qur'an and hadith references, 3D models and interactions, science facts, quizzes and presentation" }
   ],
 
   // Currency symbol used in the finance topics (ATM, Waqf, Market).
   currency: "AED ",
 
-  // Today's prices (AED per gram) used by the Zakat calculators.
-  // They change every day: update them before the exhibition
-  // (search "UAE gold rate today"). Visitors can also type their own.
+  // Gold and silver prices (AED per gram) used by the zakat calculators.
+  // The calculators show the date below next to every nisab, and
+  // visitors can type today's price themselves.
   goldPricePerGram: 496.75,      // 24 carat
   silverPricePerGram: 7.14,
+  pricesDate: "2026-11-26",      // the day these prices were checked
 
   // Nisab for the ATM exhibit's quick calculator = 85 g of 24 carat gold.
   // 85 g × 496.75 AED = 42,223.75 AED
   defaultNisab: 42223.75,
 
-  // OPTIONAL: your own recorded videos (e.g. made in CapCut).
-  // Leave a topic out (or empty) and its "Watch video" button plays the
-  // narrated 3D tour instead. You can use a YouTube link, or a video file
-  // put in a "videos" folder (keep each file under 100 MB for GitHub).
-  //   atm: "https://youtu.be/XXXXXXXXXXX",
-  //   waqf: "videos/waqf.mp4",
+  // Optional recorded videos per exhibit (a YouTube link or a file in
+  // videos/). An exhibit without one plays the narrated 3D tour.
   videos: {
   }
 };

@@ -39,7 +39,7 @@
   btn.onclick = () => window.APP_API && open(APP_API.topic.id);
   const topbar = $("topbar");
   if (topbar) topbar.insertBefore(btn, topbar.querySelector('[data-view="present"]'));
-  document.addEventListener("topicopen", (e) => { btn.style.display = MODELS[e.detail] ? "" : "none"; });
+  // every exhibit shows the button; the Ocean explains why it has no room-size model
 
   // ---------- the viewer window ----------
   const modal = document.createElement("section");
@@ -50,7 +50,17 @@
   function close() { modal.classList.remove("open"); const mv = modal.querySelector("model-viewer"); if (mv) mv.remove(); }
 
   function open(id) {
-    if (!MODELS[id]) return;
+    if (!MODELS[id]) {
+      $("ar-body").innerHTML = `
+        <div class="kicker">${T("Augmented reality", "الواقع المعزز")}</div>
+        <h2>📱 ${T("Not for this exhibit", "غير متاح لهذا المعرض")}</h2>
+        <p>${T("The Ocean Depth Explorer is 11,000 metres deep from top to bottom. Shrunk to fit on a table, the shallow zones would be thinner than a sheet of paper, so it has no room view. The other five exhibits do: try the ATM, Sky Shield, Waqf village, Cosmic Clock or Market.",
+               "يمتد مستكشف أعماق المحيط ١١٠٠٠ متر من أعلاه إلى أسفله، ولو صُغّر ليوضع على طاولة لصارت المناطق الضحلة أرق من ورقة، لذلك لا يُعرض في الغرفة. أما المعارض الخمسة الأخرى فتُعرض: جرّب الصرّاف الآلي أو درع السماء أو قرية الوقف أو الساعة الكونية أو السوق.")}</p>
+        <div class="j-actions"><span></span><button class="btn small" id="ar-close">${T("Close", "إغلاق")}</button></div>`;
+      $("ar-close").onclick = close;
+      modal.classList.add("open");
+      return;
+    }
     const t = (window.TOPICS || []).find((x) => x.id === id) || { title: id };
     const phone = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform));
     $("ar-body").innerHTML = `
@@ -85,5 +95,5 @@
 
   // open straight from a link: ...?ar=waqf
   const want = new URLSearchParams(location.search).get("ar");
-  if (want && MODELS[want]) window.addEventListener("load", () => setTimeout(() => { window.APP_ENTER && APP_ENTER(want); open(want); }, 600));
+  if (want && MODELS[want]) (function (f) { if (document.readyState === "complete") f(); else window.addEventListener("load", f); })(() => setTimeout(() => { window.APP_ENTER && APP_ENTER(want); open(want); }, 600));
 })();
