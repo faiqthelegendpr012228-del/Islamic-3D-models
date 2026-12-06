@@ -182,6 +182,11 @@ window.UI_AR = {
   "Fajr": "الفجر", "Sunrise": "الشروق", "Dhuhr": "الظهر", "Asr": "العصر", "Maghrib": "المغرب", "Isha": "العشاء",
   "After sunrise: no obligatory prayer (Duha is optional)": "بعد الشروق: لا صلاة مفروضة (والضحى سنة)",
   "Show each body's orbit": "أظهر مدار كل جرم", "Sun's path in the galaxy": "مسار الشمس في المجرة",
+  // Cosmic Clock additions (Arabic for these new labels should be checked by a native speaker)
+  "Play the month": "شغّل الشهر", "Pause": "إيقاف مؤقت", "Season": "الفصل", "Equinox": "الاعتدال", "June solstice": "الانقلاب الصيفي (يونيو)", "December solstice": "الانقلاب الشتوي (ديسمبر)", "Orbits: ON": "المدارات: مفعّلة",
+  "Local solar time at the solstice. Real clock times depend on your longitude, time zone and season.": "التوقيت الشمسي المحلي يوم الانقلاب. الأوقات الحقيقية تعتمد على خط الطول والمنطقة الزمنية والفصل.",
+  "The Sun never gets 18° below the horizon here, so the angle rule gives no Fajr or Isha time": "لا تنخفض الشمس هنا 18° تحت الأفق، فلا تعطي قاعدة الزاوية وقتًا للفجر أو العشاء",
+  "Angle from the Sun": "الزاوية عن الشمس",
   // Market
   "Investment Simulator": "محاكي الاستثمار", "Islamic Business Investment Simulator": "محاكي الاستثمار الإسلامي",
   "Step 1 · Halal screening": "الخطوة ١ · الفحص الشرعي", "Step 2 · Choose a contract": "الخطوة ٢ · اختر عقدا", "Step 3 · Simulate a year": "الخطوة ٣ · جرّب سنة",
@@ -234,6 +239,7 @@ window.UI_AR_PATTERNS = [
   [/^(\d+)\/(\d+) collected(: your certificate is ready!)?$/, (m) => `جمعت ${m[1]}/${m[2]}` + (m[3] ? ": شهادتك جاهزة!" : "")],
   [/^(\d+)\/(\d+) · (.+)$/, "$1/$2 · $3"],
   [/^(\d+)% of the face is lit · a new month starts when the crescent is sighted$/, "$1٪ من الوجه مضاء · يبدأ الشهر الجديد عند رؤية الهلال"],
+  [/^Angle from the Sun: (\d+)°$/, "الزاوية عن الشمس: $1°"],
   [/^You need to buy a AED ([\d,]+) car$/, "تحتاج إلى شراء سيارة بقيمة $1 درهم"],
   [/^Withdraw my savings \(AED ([\d,]+)\)$/, "اسحب مدخراتي ($1 درهم)"],
   [/^Ask for a AED ([\d,]+) interest loan$/, "اطلب قرضا بفائدة بقيمة $1 درهم"],
