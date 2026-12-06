@@ -109,6 +109,9 @@ body[data-screen="app"] #settings-pill, body.kiosk #settings-pill, body.video-mo
 .tl-item::before { content: ""; position: absolute; inset-inline-start: -24px; top: 6px; width: 15px; height: 15px; border-radius: 50%; background: #4fa8ff; border: 3px solid var(--panel-solid); }
 .tl-item.then::before { background: var(--gold); width: 19px; height: 19px; inset-inline-start: -26px; }
 .tl-item.before::before { background: #8a97a8; }
+.tl-item.classical::before { background: #b28cff; }
+.tl-item.classical .tl-year { color: #cbb3ff; }
+.tl-item.classical .tl-text { padding: 8px 12px; border-radius: 12px; background: rgba(178,140,255,0.08); border: 1px solid rgba(178,140,255,0.35); }
 .tl-year { font-weight: 800; font-size: 1.3rem; color: #9cd0ff; line-height: 1.1; }
 .tl-item.then .tl-year { color: var(--gold); font-size: 1.1rem; }
 .tl-item.before .tl-year { color: #b8c4d2; font-size: 1rem; }

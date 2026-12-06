@@ -129,3 +129,7 @@ body.video-mode #app::after {          /* soft dark fade at the bottom so subtit
   .vb-btn.big { padding: 4px 14px; }
   .vb-seg button, .vb-select { font-size: 0.78rem; padding: 4px 9px; }
 }
+
+/* keep the player clear of the "Powered by Netlify" badge in the bottom-right corner */
+#video-bar { bottom: calc(var(--corner-safe, 60px) + 4px); }
+@media (max-width: 760px), (max-height: 620px) { #video-bar { bottom: calc(var(--corner-safe, 60px) + 2px); } }

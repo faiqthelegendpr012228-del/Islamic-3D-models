@@ -93,7 +93,8 @@ body.kiosk[data-screen="screen-topics"] #screen-topics { bottom: 0; }
 body[data-screen="screen-topics"] #hud {
   left: 0; right: 0; bottom: 0 !important; min-height: var(--dive-bar-h, 62px);
   flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px;
-  padding: 8px 12px; background: rgba(4, 10, 18, 0.96);
+  /* the right end is kept free for the "Powered by Netlify" badge */
+  padding: 8px 200px 8px 12px; background: rgba(4, 10, 18, 0.96);
   border-top: 1px solid rgba(232, 195, 106, 0.35);
 }
 body[data-screen="screen-topics"] .hud-chip { padding: 6px 14px 6px 10px; gap: 8px; box-shadow: none; }
@@ -101,6 +102,9 @@ body[data-screen="screen-topics"] .wc-icon { font-size: 1.1rem; }
 body[data-screen="screen-topics"] .wc-bal { font-size: 0.95rem; }
 body[data-screen="screen-topics"] #kiosk-chip { display: inline-flex; border-color: #ff6b8a; }
 @media (max-width: 760px) {
+  /* phones: the bar sits just above the Netlify badge strip, so all buttons fit on one row */
+  body[data-screen="screen-topics"] #hud { bottom: var(--corner-safe, 60px) !important; padding-right: 12px; }
+  body[data-screen="screen-topics"] #screen-topics { bottom: calc(var(--dive-bar-h, 62px) + var(--corner-safe, 60px)); }
   body[data-screen="screen-topics"] .hud-chip { padding: 5px 10px 5px 8px; }
   body[data-screen="screen-topics"] .hud-chip .wc-steps { display: none; }
   body[data-screen="screen-topics"] #kiosk-chip .wc-steps { display: inline; border: 0; padding: 0; }
