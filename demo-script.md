@@ -1,7 +1,7 @@
 # 🎤 Demo Script
 
 **Presenter:** Muhammad Faiq Naveed
-**Live website:** https://faiqthelegendpr012228-del.github.io/Islamic-3D-models/
+**Live website:** https://islamicassist.netlify.app/
 
 This file has two parts:
 - **Part A: the 2-minute website pitch** for judges and visitors (the whole museum).

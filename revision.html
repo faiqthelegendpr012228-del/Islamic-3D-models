@@ -8,7 +8,10 @@
   <style>
     /* revision.html — one printable A4 page per exhibit, plus a teacher's answer key.
        Everything comes from the same files as the website (content.js, references.js …). */
-    @page { size: A4 portrait; margin: 12mm; }
+@font-face { font-family: "Amiri"; font-style: normal; font-weight: 400; font-display: swap;
+      src: url("fonts/amiri-arabic-400-normal.woff2") format("woff2");
+      unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0898-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC; }
+        @page { size: A4 portrait; margin: 12mm; }
     * { box-sizing: border-box; }
     body { margin: 0; font-family: "Segoe UI", Poppins, system-ui, Arial, sans-serif; color: #111; background: #e9edf2; font-size: 10pt; line-height: 1.35; }
     html[lang="ar"] body { font-family: "Segoe UI", "Noto Naskh Arabic", Tahoma, sans-serif; }
@@ -30,7 +33,7 @@
     html[lang="ar"] h2 { letter-spacing: 0; text-transform: none; }
     .verses { display: grid; gap: 5px; }
     .verse { border-inline-start: 3px solid #e8c36a; padding: 3px 9px; background: #faf7ee; }
-    .verse .ar { font-family: "Amiri", "Traditional Arabic", "Scheherazade New", serif; font-size: 13pt; direction: rtl; text-align: right; line-height: 1.7; }
+    .verse .ar { font-family: "Amiri", "Traditional Arabic", "Scheherazade New", serif; font-size: 12.5pt; direction: rtl; text-align: right; line-height: 1.6; }
     .verse .tr { font-style: italic; }
     .verse .rf { font-size: 8.5pt; color: #666; font-weight: 700; }
     ul.ideas { margin: 0; padding-inline-start: 18px; }
@@ -69,6 +72,7 @@
   <script src="js/content-ar.js"></script>
   <script src="js/references-ar.js"></script>
   <script src="js/glossary-data.js"></script>
+  <script src="js/revision-data.js"></script>
   <script>
   (function () {
     "use strict";
@@ -84,34 +88,30 @@
     const LETTERS = AR ? ["أ", "ب", "ج", "د"] : ["A", "B", "C", "D"];
     let only = params.get("topic") || "all", withKey = params.get("key") !== "0";
 
-    const strip = (h) => String(h || "").replace(/<li>/g, " • ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
-    const firstSentence = (h) => { const t = strip(h).replace(/^•\s*/, ""); const m = t.match(/^.{20,}?[.!?؟](\s|$)/); return m ? m[0].trim() : t.slice(0, 180); };
-    const clip = (s, n) => { s = String(s || ""); if (s.length <= n) return s; const c = s.slice(0, n); return c.slice(0, c.lastIndexOf(" ")) + " …"; };
     const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
     const ar = (t) => (window.TOPICS_AR && TOPICS_AR[t.id]) || {};
 
-    function terms(t) {
-      const text = (JSON.stringify(t.info) + t.title + t.subtitle + JSON.stringify(t.quiz) + JSON.stringify(t.realLife)).toLowerCase();
-      return (window.GLOSSARY_TERMS || []).map((g) => ({ g, n: g.match.reduce((s, m) => s + (text.split(m.toLowerCase()).length - 1), 0) }))
-        .filter((x) => x.n > 0).sort((a, b) => b.n - a.n).slice(0, 6).map((x) => x.g);
+    // Each sheet's verses, key ideas and key words come from js/revision-data.js.
+    // Verse excerpts are copied word for word; a cut is shown with "…".
+    function excerpt(full, part) {
+      if (!part) return full;
+      const f = full.normalize("NFC"), p = part.normalize("NFC"), i = f.indexOf(p);
+      if (i < 0) return part;
+      return (i > 0 ? "… " : "") + part + (i + p.length < f.trimEnd().length ? " …" : "");
     }
-
     function sheet(t, n, o) {
-      o = o || { ideas: 5, terms: 6 };
-      const a = ar(t);
-      const verses = t.refs.slice(0, 3).map((k) => {
-        const r = REFERENCES[k] || {}, ra = (window.REFERENCES_AR || {})[k] || {};
-        // long hadith: a short excerpt (the reference is there to read it in full); Qur'an verses stay whole
-        const arText = r.type === "hadith" ? clip(r.arabic, 200) : (r.arabic || "");
+      o = o || { ideas: 5, terms: 4 };
+      const a = ar(t), rv = (window.REVISION || {})[t.id];
+      const verses = rv.verses.map((v) => {
+        const r = REFERENCES[v.ref] || {}, ra = (window.REFERENCES_AR || {})[v.ref] || {};
+        const arText = excerpt(r.matn || r.arabic || "", v.ar);
         return `<div class="verse"><div class="ar">${arText}</div>
-          ${AR ? (ra.lesson ? `<div>${esc(ra.lesson)}</div>` : "") : `<div class="tr">“${esc(clip(r.translation, 190))}”</div>`}
+          ${AR ? (ra.lesson ? `<div>${esc(ra.lesson)}</div>` : "") : `<div class="tr">“${esc(excerpt(r.translation, v.en))}”</div>`}
           <div class="rf">${esc(AR && ra.ref ? ra.ref : r.ref || "")}</div></div>`;
       }).join("");
-      const ideas = Object.keys(t.info).filter((k) => k !== "verse").slice(0, o.ideas).map((k) => {
-        const i = (AR && a.info && a.info[k]) ? a.info[k] : t.info[k];
-        return `<li><b>${esc(i.title)}:</b> ${esc(firstSentence(i.text))}</li>`;
-      }).join("");
-      const tm = terms(t).slice(0, o.terms).map((g) => `<div><b>${esc(g.term)} <span class="a">${g.ar}</span></b>: ${esc(AR ? g.arDef : g.en)}</div>`).join("");
+      const ideas = rv.ideas.slice(0, o.ideas).map((p) => `<li>${esc(AR ? p[1] : p[0])}</li>`).join("");
+      const tm = rv.words.slice(0, o.terms).map((w) => typeof w === "string" ? (window.GLOSSARY_TERMS || []).find((g) => g.id === w) : w)
+        .filter(Boolean).map((g) => `<div><b>${AR ? `<span class="a">${g.ar}</span>` : `${esc(g.term)} <span class="a">${g.ar}</span>`}</b>: ${esc(AR ? g.arDef : g.en)}</div>`).join("");
       const quiz = (AR && a.quiz ? a.quiz : t.quiz).map((q, i) => `<div class="q"><b>${i + 1}.</b> ${esc(q.q)}
           <div class="opts">${q.options.map((o, j) => `<span>${LETTERS[j]}. ${esc(o)}</span>`).join("")}</div></div>`).join("");
       return `<section class="sheet" data-id="${t.id}" style="--c:${t.accent}">
@@ -150,7 +150,7 @@
       el.classList.add("measure");
       let pt = 10;
       el.style.fontSize = pt + "pt";
-      while (!fits(el) && pt > 8.75) { pt -= 0.25; el.style.fontSize = pt + "pt"; }
+      while (!fits(el) && pt > 9.5) { pt -= 0.25; el.style.fontSize = pt + "pt"; }
       const ok = fits(el);
       el.classList.remove("measure");
       return ok;
@@ -158,7 +158,7 @@
     function fitAll() {
       document.querySelectorAll(".sheet").forEach((el) => {
         const t = topics.find((x) => x.id === el.dataset.id);
-        const steps = [{ ideas: 5, terms: 6 }, { ideas: 5, terms: 4 }, { ideas: 4, terms: 4 }, { ideas: 3, terms: 4 }, { ideas: 3, terms: 2 }];
+        const steps = [{ ideas: 5, terms: 4 }, { ideas: 5, terms: 3 }, { ideas: 4, terms: 3 }, { ideas: 4, terms: 2 }];
         let cur = el;
         for (const o of steps) {
           if (t && o !== steps[0]) {

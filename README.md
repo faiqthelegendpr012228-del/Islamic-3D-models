@@ -2,7 +2,7 @@
 
 Six interactive 3D exhibits that connect the Qur'an and Sunnah to science, money and everyday life.
 
-🌐 **Live website:** https://faiqthelegendpr012228-del.github.io/Islamic-3D-models/
+🌐 **Live website:** https://islamicassist.netlify.app/
 
 **Website features**
 - 🌍 **The dive homepage:** one scroll from space to the sea floor, with an exhibit at each stop.
@@ -23,7 +23,7 @@ Six interactive 3D exhibits that connect the Qur'an and Sunnah to science, money
 - 👓 **Easy-read settings** (⚙ Settings): bigger text, a dyslexia-friendly font (OpenDyslexic), high contrast, and calm mode (no animations).
 - 📶 **Works with no Wi-Fi:** on the live website the site saves itself on the device and opens without internet; ⚙ Settings → **Save everything** downloads all voices and 3D models (do this on the exhibition laptop). It can also be **installed as an app** on phones and laptops.
 - 📤 **Share your certificate** as a picture (WhatsApp, Instagram) with a QR code to the site.
-- ▶ **Auto tour:** press **K** (or the "▶ Auto tour" button on the homepage) for a self-running tour on the exhibition screen. Any touch hands it to the visitor; after 90 seconds untouched it restarts.
+- ▶ **Auto tour:** press **Shift + K** (or the "▶ Auto tour" button on the homepage) for a self-running tour on the exhibition screen. Any touch hands it to the visitor; after 90 seconds untouched it restarts.
 
 | # | Topic | Category |
 |---|---|---|
@@ -46,7 +46,7 @@ Six interactive 3D exhibits that connect the Qur'an and Sunnah to science, money
 3. Scroll down to a topic, click **Enter exhibit ▶**, then **▶ Start** (or **🎬 Watch the video**).
 
 That's it: no installing and no server.
-⚠️ **Opened from the folder, you need an internet connection** for the 3D engine (Three.js). The **live website** works offline once it has been opened (see ⚙ Settings → Works with no Wi-Fi).
+The 3D engine (Three.js) is included in the `lib` folder, so the exhibits open without an internet connection, even from the folder. The **live website** also works offline once it has been opened (see ⚙ Settings → Works with no Wi-Fi).
 
 **Shortcut:** to jump straight to one topic, add its name after a `#`, for example `index.html#ocean`.
 Topic names: `atm`, `sky`, `waqf`, `clock`, `market`, `ocean`.

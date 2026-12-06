@@ -82,8 +82,9 @@
       pick.value = t.id;
       location.hash = t.id;
       document.documentElement.style.setProperty("--accent", t.accent);
-      const main = REFERENCES[t.refs[0]];
-      const hasArabic = main.arabic && main.arabic.indexOf(ARABIC_PLACEHOLDER) !== 0;
+      // the exhibit's key verse or hadith, word for word (content.js → keyQuote)
+      const main = REFERENCES[t.keyQuote ? t.keyQuote.ref : t.refs[0]];
+      const quote = t.keyQuote ? t.keyQuote.text : main.translation;
       const C = APP_CONFIG;
       document.getElementById("card").innerHTML = `
         <div class="head">
@@ -95,8 +96,8 @@
         <h2>📖 Key reference</h2>
         <div class="main-ref">
           <div class="r">${main.ref}</div>
-          ${hasArabic ? `<div class="ar">${main.arabic}</div>` : ""}
-          <div class="t">“${main.translation}”</div>
+          <div class="ar">${(t.keyQuote && t.keyQuote.ar) || main.matn || main.arabic}</div>
+          <div class="t">“${quote}”</div>
         </div>
         <h2>📜 All Islamic references</h2>
         <ul class="refs">${t.refs.map((r) => `<li><b>${REFERENCES[r].ref}</b>: ${REFERENCES[r].lesson}</li>`).join("")}</ul>
@@ -104,7 +105,7 @@
         <ul class="features">${t.features.map((f) => `<li>${f}</li>`).join("")}</ul>
         <div class="foot">
           <div><b>${C.members.length === 1 ? "Presented by" : "Group"}:</b> ${C.members.map((m) => m.name).join(", ")}<br>${C.className} · ${C.teacherName}</div>
-          <div style="text-align:right"><b>Open:</b> index.html#${t.id}<br>Interactive 3D · Three.js</div>
+          <div style="text-align:right"><b>Open:</b> islamicassist.netlify.app/#${t.id}<br>Interactive 3D · Three.js</div>
         </div>
         <div class="src">Qur'an translation: Sahih International (quran.com). Hadith translation: sunnah.com.</div>`;
     }

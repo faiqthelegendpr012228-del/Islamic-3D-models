@@ -5,6 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Signs &amp; Systems · Islamic Studies Interactive Museum</title>
   <meta name="description" content="Six interactive 3D exhibits connecting the Qur'an and Sunnah to science, money and everyday life.">
+  <!-- link previews (WhatsApp, Instagram, Teams…) -->
+  <link rel="canonical" href="https://islamicassist.netlify.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Signs &amp; Systems">
+  <meta property="og:title" content="Signs &amp; Systems · Islamic Studies Interactive Museum">
+  <meta property="og:description" content="Six interactive 3D exhibits connecting the Qur'an and Sunnah to science, money and everyday life. GEMS Westminster School Sharjah.">
+  <meta property="og:url" content="https://islamicassist.netlify.app/">
+  <meta property="og:image" content="https://islamicassist.netlify.app/images/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Signs &amp; Systems: six interactive 3D exhibits on the Qur'an, science and money">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/dive.css">
   <link rel="stylesheet" href="css/wallet.css">
@@ -29,27 +41,56 @@
       var ez = JSON.parse(localStorage.getItem("signs-systems-easyread")) || {}, c = document.documentElement.classList;
       if (ez.size === 1) c.add("ez-l"); if (ez.size === 2) c.add("ez-xl");
       if (ez.dys) c.add("ez-dys"); if (ez.hc) c.add("ez-hc"); if (ez.calm) c.add("ez-calm");
+      // Arabic visitors: hide the English first paint until the page has been translated
+      if (localStorage.getItem("signs-systems-lang") === "ar" || /[?&]lang=ar/.test(location.search)) c.add("pre-ar");
     } catch (e) {}
   </script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to the exhibits</a>
+
+  <!-- Shown if JavaScript is switched off -->
+  <noscript>
+    <div style="position:fixed;inset:0;z-index:999;display:grid;place-items:center;background:#08131f;color:#f6f2e7;font:18px/1.5 'Segoe UI',Arial,sans-serif;padding:24px;text-align:center">
+      <div><h1 style="margin:0 0 8px">Signs &amp; Systems</h1>
+      <p>Six interactive 3D exhibits connecting the Qur'an and Sunnah to science, money and everyday life.</p>
+      <p>Please switch on JavaScript to open the museum.</p></div>
+    </div>
+  </noscript>
 
   <!-- Shown until Three.js has loaded (needs an internet connection) -->
-  <div id="loading">Loading 3D engine…</div>
+  <div id="loading" class="hide" role="status"></div>
+
+  <main id="main" tabindex="-1">
 
   <!-- ============ SCREEN 1: THE DIVE (homepage: space → sky → town → sea) ============ -->
-  <section id="screen-topics" class="screen dive">
+  <section id="screen-topics" class="screen dive active">
     <nav id="dive-rail" class="hidden" aria-label="Exhibits"></nav>
-    <div id="dive"></div>
+    <!-- The first screen is in the HTML, so it appears at once (dive.js then builds the whole journey) -->
+    <div id="dive">
+      <section class="dive-stop dive-hero zone-space" id="stop-hero">
+        <div class="sc"><div class="sc-stars"></div><div class="sc-stars s2"></div></div>
+        <div class="hero-inner">
+          <div class="kicker">GEMS Westminster School Sharjah</div>
+          <h1 class="title-xl">Signs &amp; Systems</h1>
+          <p class="subtitle">Don't just read the Qur'an's teachings. Explore them.</p>
+          <div class="divider">✦</div>
+          <p class="hero-text">Six interactive 3D exhibits on one journey, from the Moon's orbit to the bottom of the sea. Scroll down to begin the dive.</p>
+          <button class="btn accent small hero-kiosk" id="hero-begin">▼ Begin the dive</button>
+          <button class="btn ghost small hero-kiosk" id="hero-kiosk" title="The website plays all six exhibits by itself (shortcut: Shift + K)">▶ Auto tour <kbd class="kbd-hint no-tr">Shift + K</kbd></button>
+          <div class="hero-scroll" aria-hidden="true"><span></span></div>
+        </div>
+      </section>
+    </div>
   </section>
 
   <!-- ============ SCREEN 2: START SCREEN for the chosen topic ============ -->
   <section id="screen-start" class="screen">
     <div class="screen-inner" style="padding-top:70px">
       <div class="big-icon" id="start-icon">🏧</div>
-      <div class="kicker" id="start-cat">Category</div>
-      <h1 class="title-xl" id="start-title">Title</h1>
-      <p class="subtitle" id="start-sub">Subtitle</p>
+      <div class="kicker" id="start-cat">Islamic Studies</div>
+      <h1 class="title-xl" id="start-title">Signs &amp; Systems</h1>
+      <p class="subtitle" id="start-sub">Six interactive 3D exhibits</p>
       <div class="divider">✦</div>
       <div class="label-sm">Presented by</div>
       <div class="members" id="start-members"></div>
@@ -64,7 +105,7 @@
 
   <!-- ============ SCREEN 3: THE 3D APP ============ -->
   <div id="app">
-    <canvas id="scene-canvas"></canvas>
+    <canvas id="scene-canvas" role="img" aria-label="3D model"></canvas>
     <div id="labels"></div>
     <div class="scene-note" id="scene-note">Drag to rotate · Scroll to zoom · Right-drag to move</div>
 
@@ -96,10 +137,10 @@
 
     <!-- presentation mode bar -->
     <div id="present">
-      <div class="speaker"><div class="sp-label">Now speaking</div><div class="sp-name" id="sp-name">Member 1</div><div class="sp-label" id="sp-num">Member 1</div></div>
+      <div class="speaker"><div class="sp-label">Now speaking</div><div class="sp-name" id="sp-name"></div><div class="sp-label" id="sp-num">Presenter</div></div>
       <div class="present-text">
-        <h3 id="pr-title">Step title</h3>
-        <p id="pr-say">What to say…</p>
+        <h3 id="pr-title"></h3>
+        <p id="pr-say"></p>
         <div class="present-meta">
           <span id="pr-step">Step 1 / 8</span>
           <div class="progress"><div id="pr-progress"></div></div>
@@ -113,8 +154,9 @@
       </div>
     </div>
 
-    <div id="toast"></div>
+    <div id="toast" role="status" aria-live="polite"></div>
   </div>
+  </main>
 
   <!-- ============ SHARED WALLET (finance topics) ============ -->
   <!-- floating buttons (bottom-left): passport always, wallet in the finance topics -->
@@ -122,50 +164,67 @@
     <button id="wallet-chip" class="hud-chip" title="Open my money journey"></button>
     <button id="passport-chip" class="hud-chip show" title="Open my explorer's passport"></button>
     <button id="glossary-chip" class="hud-chip show" title="Glossary of Islamic terms" onclick="window.GLOSSARY && GLOSSARY.open()">📚 <span class="wc-steps" data-i18n="glossary.chip">Glossary</span></button>
-    <button id="kiosk-chip" class="hud-chip show" title="The website plays all six exhibits by itself (or press K)" onclick="window.KIOSK && KIOSK.start()">▶ <span class="wc-steps">Auto tour</span></button>
+    <button id="kiosk-chip" class="hud-chip show" title="The website plays all six exhibits by itself (shortcut: Shift + K)" onclick="window.KIOSK && KIOSK.start()">▶ <span class="wc-steps">Auto tour</span></button>
   </div>
   <section id="journey" class="modal" role="dialog" aria-label="My money journey"><div id="journey-body" class="modal-body"></div></section>
   <section id="passport" class="modal" role="dialog" aria-label="Explorer's passport"><div id="passport-body" class="modal-body"></div></section>
   <section id="certificate" class="modal" role="dialog" aria-label="Certificate"><div id="certificate-body"></div></section>
 
-  <!-- ===== Scripts (classic scripts so it works by double-clicking — no server needed) ===== -->
-  <!-- Three.js 3D engine + OrbitControls (rotate / zoom with the mouse) from CDNs -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
-
-  <!-- Our own files: settings, references, text, then the engine and the six scenes -->
-  <script src="js/config.js"></script>
-  <script src="js/references.js"></script>
-  <script src="js/content.js"></script>
-  <!-- English / العربية -->
-  <script src="js/content-ar.js"></script>
-  <script src="js/references-ar.js"></script>
-  <script src="js/ui-ar.js"></script>
-  <script src="js/i18n.js"></script>
-  <script src="js/wallet.js"></script>
-  <script src="js/passport.js"></script>
-  <script src="js/helpers3d.js"></script>
-  <script src="js/scenes/atm.js"></script>
-  <script src="js/scenes/sky.js"></script>
-  <script src="js/scenes/waqf.js"></script>
-  <script src="js/scenes/clock.js"></script>
-  <script src="js/scenes/market.js"></script>
-  <script src="js/scenes/ocean.js"></script>
-  <script src="js/dive.js"></script>
-  <script src="js/app.js"></script>
-  <script src="js/narration.js"></script>
-  <script src="js/video.js"></script>
-  <script src="js/kiosk.js"></script>
-  <script src="js/ar.js"></script>
-  <script src="js/glossary-data.js"></script>
-  <script src="js/glossary.js"></script>
-  <script src="js/myths-data.js"></script>
-  <script src="js/myths.js"></script>
-  <!-- Toolkit: prayer times, zakat calculator, then & now, settings (easy-read + offline) -->
-  <script src="js/prayer.js"></script>
-  <script src="js/zakat.js"></script>
-  <script src="js/timeline.js"></script>
-  <script src="js/settings.js"></script>
-  <script src="js/toolkit.js"></script>
+  <!-- ===== Scripts =====
+       lib/three.min.js + OrbitControls: the Three.js r128 3D engine (MIT licence, lib/three-LICENSE.txt),
+       kept in the site so it still loads if a school network blocks outside CDNs.
+       Then settings, references and text, English/Arabic, the engine and the six scenes, the
+       toolkit, and screen-reader names for emoji buttons. -->
+  <!-- The scripts load after the first screen has been drawn, in this order, so the page
+       appears at once even on a slow phone connection -->
+  <script>
+    (function () {
+      var SCRIPTS = [
+        "lib/three.min.js",
+        "lib/OrbitControls.js",
+        "js/config.js",
+        "js/references.js",
+        "js/content.js",
+        "js/content-ar.js",
+        "js/references-ar.js",
+        "js/ui-ar.js",
+        "js/i18n.js",
+        "js/wallet.js",
+        "js/passport.js",
+        "js/helpers3d.js",
+        "js/scenes/atm.js",
+        "js/scenes/sky.js",
+        "js/scenes/waqf.js",
+        "js/scenes/clock.js",
+        "js/scenes/market.js",
+        "js/scenes/ocean.js",
+        "js/dive.js",
+        "js/app.js",
+        "js/narration.js",
+        "js/video.js",
+        "js/kiosk.js",
+        "js/ar.js",
+        "js/glossary-data.js",
+        "js/glossary.js",
+        "js/myths-data.js",
+        "js/myths.js",
+        "js/prayer.js",
+        "js/zakat.js",
+        "js/timeline.js",
+        "js/settings.js",
+        "js/toolkit.js",
+        "js/a11y.js"
+      ];
+      function go() {
+        SCRIPTS.forEach(function (src) {
+          var s = document.createElement("script");
+          s.src = src; s.async = false;          // keep the order
+          document.body.appendChild(s);
+        });
+      }
+      if (document.readyState === "complete") setTimeout(go, 0);
+      else window.addEventListener("load", function () { setTimeout(go, 0); });
+    })();
+  </script>
 </body>
 </html>

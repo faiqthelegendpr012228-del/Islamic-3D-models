@@ -12,9 +12,10 @@
    ===================================================================== */
 
 // BUILD START (written by tools/build_offline.py, do not edit by hand)
-const VERSION = "240fec19df";
+const VERSION = "be3e055e1b";
 const CORE = [
 "./",
+"404.html",
 "index.html",
 "manifest.webmanifest",
 "revision.html",
@@ -29,7 +30,9 @@ const CORE = [
 "css/tools.css",
 "css/video.css",
 "css/wallet.css",
+"fonts/Amiri-OFL.txt",
 "fonts/OpenDyslexic-OFL.txt",
+"fonts/amiri-arabic-400-normal.woff2",
 "fonts/opendyslexic-latin-400-normal.woff2",
 "fonts/opendyslexic-latin-700-normal.woff2",
 "images/apple-touch-icon.png",
@@ -41,7 +44,9 @@ const CORE = [
 "images/icon-192.png",
 "images/icon-512.png",
 "images/icon-maskable-512.png",
+"images/og-image.png",
 "images/site-qr.png",
+"js/a11y.js",
 "js/app.js",
 "js/ar.js",
 "js/config.js",
@@ -60,6 +65,7 @@ const CORE = [
 "js/prayer.js",
 "js/references-ar.js",
 "js/references.js",
+"js/revision-data.js",
 "js/settings.js",
 "js/timeline.js",
 "js/toolkit.js",
@@ -73,8 +79,9 @@ const CORE = [
 "js/scenes/ocean.js",
 "js/scenes/sky.js",
 "js/scenes/waqf.js",
-"https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js",
-"https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"
+"lib/OrbitControls.js",
+"lib/three-LICENSE.txt",
+"lib/three.min.js"
 ];
 const EXTRA = [
 "audio/ar-daniel/atm/1.mp3",
@@ -355,7 +362,7 @@ const EXTRA = [
 "models/waqf.glb",
 "https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"
 ];
-const TOTAL_MB = 27;
+const TOTAL_MB = 28;
 // BUILD END
 
 const CODE = "signs-code-" + VERSION;   // pages, scripts, styles (replaced on every update)
