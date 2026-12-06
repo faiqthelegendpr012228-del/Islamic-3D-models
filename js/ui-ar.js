@@ -187,6 +187,8 @@ window.UI_AR = {
   "Local solar time at the solstice. Real clock times depend on your longitude, time zone and season.": "التوقيت الشمسي المحلي يوم الانقلاب. الأوقات الحقيقية تعتمد على خط الطول والمنطقة الزمنية والفصل.",
   "The Sun never gets 18° below the horizon here, so the angle rule gives no Fajr or Isha time": "لا تنخفض الشمس هنا 18° تحت الأفق، فلا تعطي قاعدة الزاوية وقتًا للفجر أو العشاء",
   "Angle from the Sun": "الزاوية عن الشمس",
+  // Ocean additions (check with a native speaker)
+  "The boundary is sharp but not a solid wall: a few particles slowly cross it.": "الحاجز واضح لكنه ليس جدارًا صلبًا: تعبره بعض الجسيمات ببطء.",
   // Sky Shield additions (check with a native speaker)
   "Click a layer to compare its real thickness with how it is drawn here": "انقر على طبقة لمقارنة سماكتها الحقيقية بما هو مرسوم هنا",
   "Ozone ON: UV-C and most UV-B are absorbed": "الأوزون يعمل: تُمتص الأشعة فوق البنفسجية C ومعظم B",

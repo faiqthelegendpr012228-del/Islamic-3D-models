@@ -56,11 +56,11 @@ TOPIC_SCENES.ocean = function (ctx) {
 
   // ---- Depth ruler with zone labels ----
   const zones = [
-    { key: "sunlight", name: "☀️ Sunlight Zone", from: 0, to: 200 },
-    { key: "twilight", name: "🌆 Twilight Zone", from: 200, to: 1000 },
-    { key: "midnight", name: "🌑 Midnight Zone", from: 1000, to: 4000 },
-    { key: "abyss", name: "⛰️ Abyssal Zone", from: 4000, to: 6000 },
-    { key: "hadal", name: "🕳️ Hadal Zone", from: 6000, to: 11000 }
+    { key: "sunlight", name: "Sunlight Zone", from: 0, to: 200 },
+    { key: "twilight", name: "Twilight Zone", from: 200, to: 1000 },
+    { key: "midnight", name: "Midnight Zone", from: 1000, to: 4000 },
+    { key: "abyss", name: "Abyssal Zone", from: 4000, to: 6000 },
+    { key: "hadal", name: "Hadal Zone", from: 6000, to: 11000 }
   ];
   const ruler = H3.cyl(0.08, 0.08, -yOf(MAX_DEPTH), 0xe8c36a, -6, yOf(MAX_DEPTH) / 2, -2, 8, { emissive: 0xe8c36a, emissiveIntensity: 0.6 });
   dive.add(ruler);
@@ -73,8 +73,8 @@ TOPIC_SCENES.ocean = function (ctx) {
   zones.forEach((z) => {
     ctx.hotspot(new THREE.Vector3(-6, yOf(z.from) - 0.6, -2), `${z.name} · ${z.from.toLocaleString("en-US")}–${z.to.toLocaleString("en-US")} m`, z.key, { visible: () => mode === "dive" });
   });
-  ctx.hotspot(new THREE.Vector3(6, 0.8, -4), "🌊 Surface waves", "internal", { visible: () => mode === "dive" });
-  ctx.hotspot(new THREE.Vector3(6, yOf(PYC) + 0.6, -4), "〰️ Internal waves", "internal", { visible: () => mode === "dive" });
+  ctx.hotspot(new THREE.Vector3(6, 0.8, -4), "Surface waves", "internal", { visible: () => mode === "dive" });
+  ctx.hotspot(new THREE.Vector3(6, yOf(PYC) + 0.6, -4), "Internal waves", "internal", { visible: () => mode === "dive" });
 
   // ---- The deep sea floor (Challenger Deep) ----
   const floor = new THREE.Mesh(new THREE.CircleGeometry(60, 40), H3.mat(0x2b2b33, { roughness: 1 }));
@@ -105,8 +105,8 @@ TOPIC_SCENES.ocean = function (ctx) {
   }
   const glowSprite = (c, s) => H3.glow(c, s);
 
-  addCreature("🐬 Dolphin", 15, 4, -1, () => { const f = fish(0x8a9bb0, 3.2); const fin = new THREE.Mesh(new THREE.ConeGeometry(0.25, 0.6, 4), H3.mat(0x8a9bb0)); fin.position.y = 0.35; f.add(fin); return f; }, "sunlight");
-  addCreature("🐢 Sea turtle", 45, -3, 1.5, () => {
+  addCreature("Dolphin", 15, 4, -1, () => { const f = fish(0x8a9bb0, 3.2); const fin = new THREE.Mesh(new THREE.ConeGeometry(0.25, 0.6, 4), H3.mat(0x8a9bb0)); fin.position.y = 0.35; f.add(fin); return f; }, "sunlight");
+  addCreature("Sea turtle", 45, -3, 1.5, () => {
     const g = new THREE.Group();
     const shell = H3.sphere(0.8, 0x4f7f3a); shell.scale.set(1, 0.4, 0.8); g.add(shell);
     g.add(H3.sphere(0.25, 0x8fb070, 0.9, 0, 0));
@@ -114,17 +114,17 @@ TOPIC_SCENES.ocean = function (ctx) {
     return g;
   }, "sunlight");
   // a school of small fish
-  addCreature("🐟 Fish school", 30, 2, 3, () => {
+  addCreature("Fish school", 30, 2, 3, () => {
     const g = new THREE.Group();
     for (let i = 0; i < 14; i++) { const f = fish(0xffc94a, 0.9); f.scale.setScalar(0.5); f.position.set(Math.random() * 3, Math.random() * 1.5, Math.random() * 1.5); g.add(f); }
     return g;
   }, "sunlight");
-  addCreature("✨ Lanternfish", 500, 3, 0, () => {
+  addCreature("Lanternfish", 500, 3, 0, () => {
     const g = fish(0x2a3a4a, 1.4);
     for (let i = 0; i < 4; i++) { const s = glowSprite(0x7fe7ff, 0.35); s.position.set(-0.3 + i * 0.25, -0.15, 0.18); g.add(s); }
     return g;
   }, "twilight");
-  addCreature("🎐 Jellyfish", 750, -2.5, 1, () => {
+  addCreature("Jellyfish", 750, -2.5, 1, () => {
     const g = new THREE.Group();
     const bell = new THREE.Mesh(new THREE.SphereGeometry(0.7, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xc77dff, transparent: true, opacity: 0.6 }));
     g.add(bell);
@@ -132,7 +132,7 @@ TOPIC_SCENES.ocean = function (ctx) {
     g.add(glowSprite(0xd29bff, 2.2));
     return g;
   }, "twilight", "bob");
-  addCreature("🎣 Anglerfish", 2000, 3, 0.5, () => {
+  addCreature("Anglerfish", 2000, 3, 0.5, () => {
     const g = new THREE.Group();
     const body = H3.sphere(0.8, 0x1a1a22); g.add(body);
     const jaw = H3.box(0.9, 0.08, 0.9, 0xdddddd, 0.5, -0.25, 0); g.add(jaw);
@@ -140,19 +140,19 @@ TOPIC_SCENES.ocean = function (ctx) {
     const lure = glowSprite(0x9dffb0, 1.1); lure.position.set(1.0, 1.25, 0); g.add(lure);
     return g;
   }, "midnight");
-  addCreature("🐍 Gulper eel", 2800, -3, 0, () => {
+  addCreature("Gulper eel", 2800, -3, 0, () => {
     const g = new THREE.Group();
     for (let i = 0; i < 10; i++) g.add(H3.sphere(0.25 - i * 0.015, 0x141418, -i * 0.35, Math.sin(i * 0.7) * 0.2, 0, null, 8));
     const mouth = H3.sphere(0.5, 0x101014, 0.35, 0, 0); mouth.scale.set(1, 0.8, 0.6); g.add(mouth);
     const tip = glowSprite(0xff5fa2, 0.6); tip.position.set(-3.5, 0, 0); g.add(tip);
     return g;
   }, "midnight");
-  addCreature("🦿 Tripod fish", 4700, 2.5, 0, () => {
+  addCreature("Tripod fish", 4700, 2.5, 0, () => {
     const g = fish(0x6a6f78, 1.8);
     [-0.6, 0.6].forEach((x) => { const leg = H3.cyl(0.03, 0.03, 1.4, 0x6a6f78, x, -0.8, 0, 4); g.add(leg); });
     return g;
   }, "abyss", "still");
-  addCreature("🩷 Snailfish", 8000, -2.5, 0.5, () => fish(0xf3c6d0, 1.6, { mat: { transparent: true, opacity: 0.8, emissive: 0x3a2028 } }), "hadal");
+  addCreature("Snailfish", 8000, -2.5, 0.5, () => fish(0xf3c6d0, 1.6, { mat: { transparent: true, opacity: 0.8, emissive: 0x3a2028 } }), "hadal");
 
   // ---- Submarine ----
   const sub = new THREE.Group();
@@ -207,6 +207,7 @@ TOPIC_SCENES.ocean = function (ctx) {
   seas.add(bar);
   const barBase = barGeo.attributes.position.array.slice();
   // particles: fresh (green) above, salty (blue) below; they bounce off the barrier
+  const MIX_CHANCE = 0.02;      // chance per boundary hit that a parcel crosses (slow mixing)
   const parts = [];
   for (let i = 0; i < 160; i++) {
     const fresh = i % 2 === 0;
@@ -218,12 +219,12 @@ TOPIC_SCENES.ocean = function (ctx) {
     parts.push({ s, fresh, v: new THREE.Vector3((fresh ? 1 : -1) * (0.4 + Math.random() * 0.5), (Math.random() - 0.5) * 0.3, (Math.random() - 0.5) * 0.3) });
   }
   // labels
-  const riverSign = H3.sign("🏞️ RIVER (fresh)", 5, 1, { w: 512, h: 100, font: "bold 52px Segoe UI", bg: "#0f2236", fg: "#9dffd0" }); riverSign.position.set(-L / 2 + 3, 1.4, 0); seas.add(riverSign);
-  const seaSign = H3.sign("🌊 SEA (salty)", 5, 1, { w: 512, h: 100, font: "bold 52px Segoe UI", bg: "#0f2236", fg: "#8cc6ff" }); seaSign.position.set(L / 2 - 3, 1.4, 0); seas.add(seaSign);
+  const riverSign = H3.sign("River (fresh)", 5, 1, { w: 512, h: 100, font: "bold 52px Segoe UI", bg: "#0f2236", fg: "#9dffd0" }); riverSign.position.set(-L / 2 + 3, 1.4, 0); seas.add(riverSign);
+  const seaSign = H3.sign("Sea (salty)", 5, 1, { w: 512, h: 100, font: "bold 52px Segoe UI", bg: "#0f2236", fg: "#8cc6ff" }); seaSign.position.set(L / 2 - 3, 1.4, 0); seas.add(seaSign);
   const seasVis = () => mode === "seas";
   ctx.hotspot(new THREE.Vector3(400 - 6, -1.2, D / 2), "Fresh & sweet water", "barrier", { visible: seasVis });
   ctx.hotspot(new THREE.Vector3(400 + 6, -6.5, D / 2), "Salty & bitter water", "barrier", { visible: seasVis });
-  ctx.hotspot(new THREE.Vector3(400 + 0, interfaceY(0), D / 2), "🚧 Barrier (halocline)", "barrier", { visible: seasVis });
+  ctx.hotspot(new THREE.Vector3(400 + 0, interfaceY(0), D / 2), "Barrier (halocline)", "barrier", { visible: seasVis });
   // salinity probe
   const probe = new THREE.Group();
   probe.add(H3.cyl(0.05, 0.05, 9, 0xdddddd, 0, 4.5, 0, 6));
@@ -233,15 +234,18 @@ TOPIC_SCENES.ocean = function (ctx) {
   // =====================================================================
   // LIGHT & COLOUR MODEL
   // Each colour fades exponentially: I = e^(−depth / L). The L values
-  // (metres) are chosen so red is ~gone by 10 m, orange ~30 m,
-  // yellow ~50 m, green ~100 m, and blue lasts the longest.
+  // (metres) are approximate figures for clear open ocean: red is gone
+  // within about 10–15 m, orange and yellow soon after, green by roughly
+  // 100 m, and blue lasts longest (about 1% of surface blue is left near
+  // 200 m, the usual bottom of the sunlight zone). Real values vary with
+  // plankton, sediment and the angle of the Sun.
   // =====================================================================
   const BANDS = [
     { name: "Red", css: "#ff6b6b", rgb: [1.0, 0.15, 0.1], L: 3.2 },
-    { name: "Orange", css: "#ffa94d", rgb: [1.0, 0.55, 0.1], L: 8 },
+    { name: "Orange", css: "#ffa94d", rgb: [1.0, 0.55, 0.1], L: 6 },
     { name: "Yellow", css: "#ffe066", rgb: [1.0, 0.95, 0.3], L: 14 },
     { name: "Green", css: "#69db7c", rgb: [0.2, 0.85, 0.4], L: 28 },
-    { name: "Blue", css: "#74c0fc", rgb: [0.1, 0.45, 1.0], L: 110 }
+    { name: "Blue", css: "#74c0fc", rgb: [0.1, 0.45, 1.0], L: 45 }
   ];
   const bandI = (b, d) => Math.exp(-d / b.L);
   function waterColor(d) {
@@ -252,15 +256,16 @@ TOPIC_SCENES.ocean = function (ctx) {
     return new THREE.Color(Math.min(1, r * s * 0.6), Math.min(1, g * s * 0.9 + 0.02), Math.min(1, b * s + 0.03));
   }
   const lightPct = (d) => Math.round(100 * BANDS.reduce((a, b) => a + bandI(b, d), 0) / BANDS.length);
+  const rawPct = (d) => 100 * BANDS.reduce((a, b) => a + bandI(b, d), 0) / BANDS.length;   // not rounded, so a trace of light can show as "<1%"
   const zoneOf = (d) => zones.find((z) => d < z.to) || zones[zones.length - 1];
 
   // =====================================================================
   // RIGHT PANEL
   // =====================================================================
   ctx.tools.innerHTML = `
-    <h3>🌊 Ocean Depth Explorer</h3>
+    <h3>Ocean Depth Explorer</h3>
     <div class="how">${ctx.topic.howTo}</div>
-    <div class="seg"><button data-mode="dive" class="on">🚢 Dive</button><button data-mode="seas">🏞️ Two Seas</button></div>
+    <div class="seg"><button data-mode="dive" class="on">Dive</button><button data-mode="seas">Two Seas</button></div>
     <div id="o-dive">
       <div class="result-box">
         <div class="label-sm">Depth gauge</div>
@@ -277,15 +282,16 @@ TOPIC_SCENES.ocean = function (ctx) {
       <div class="tool-section">
         <div class="label-sm">Sunlight colours remaining</div>
         <div id="o-spec" style="display:flex;gap:6px;margin:8px 0"></div>
-        <div class="tool-row"><button class="btn ghost small" id="o-light">🔬 How light fades</button><button class="btn ghost small" id="o-lamp">💡 Sub lights: AUTO</button></div>
+        <div class="tool-row"><button class="btn ghost small" id="o-light">How light fades</button><button class="btn ghost small" id="o-lamp">Sub lights: AUTO</button></div>
       </div>
     </div>
     <div id="o-seas" style="display:none">
       <div class="how">An estuary: lighter fresh river water flows over denser salty sea water. Between them is a sharp boundary called a <b>halocline</b>.</div>
+      <div class="how">The boundary is sharp but not a solid wall: a few particles slowly cross it.</div>
       <div class="label-sm">Lower the salinity probe</div>
       <input type="range" id="o-probe" min="0" max="100" value="10">
       <div class="result-box"><div class="label-sm">Salinity (parts per thousand)</div><div class="big-number" id="o-sal">0.5</div><div id="o-saltxt"></div></div>
-      <div class="tool-row"><button class="btn ghost small" id="o-bar">🚧 About the barrier</button></div>
+      <div class="tool-row"><button class="btn ghost small" id="o-bar">About the barrier</button></div>
     </div>`;
   const $t = (id) => ctx.tools.querySelector(id);
   $t("#o-spec").innerHTML = BANDS.map((b, i) => `<div style="flex:1;text-align:center"><div id="o-b${i}" style="height:34px;border-radius:8px;background:${b.css}"></div><small>${b.name}</small></div>`).join("");
@@ -294,7 +300,7 @@ TOPIC_SCENES.ocean = function (ctx) {
   $t("#o-slider").oninput = (e) => setDepth(MAX_DEPTH * Math.pow(+e.target.value / 1000, 2));
   $t("#o-light").onclick = () => ctx.info("light");
   let lampMode = "auto";
-  $t("#o-lamp").onclick = (e) => { lampMode = lampMode === "auto" ? "on" : lampMode === "on" ? "off" : "auto"; e.target.textContent = "💡 Sub lights: " + lampMode.toUpperCase(); setDepth(depth); };
+  $t("#o-lamp").onclick = (e) => { lampMode = lampMode === "auto" ? "on" : lampMode === "on" ? "off" : "auto"; e.target.textContent = "Sub lights: " + lampMode.toUpperCase(); setDepth(depth); };
   $t("#o-probe").oninput = (e) => setProbe(+e.target.value);
   $t("#o-bar").onclick = () => ctx.info("barrier");
 
@@ -323,7 +329,7 @@ TOPIC_SCENES.ocean = function (ctx) {
     $t("#o-depth").textContent = Math.round(depth).toLocaleString("en-US") + " m";
     $t("#o-zone").textContent = z.name;
     const temp = depth < 200 ? 25 - depth * 0.05 : depth < 1000 ? 15 - (depth - 200) * 0.0125 : depth < 4000 ? 5 - (depth - 1000) * 0.001 : 2;
-    $t("#o-stats").innerHTML = `Pressure ≈ <b>${(1 + depth / 10).toFixed(0)}×</b> surface · Water ≈ <b><bdi dir="ltr">${temp.toFixed(0)} °C</bdi></b> · Sunlight <b>${depth >= 1000 ? "none" : Math.max(0, Math.round(lightPct(depth))) + "%"}</b>${depth >= 1000 ? "<br>🌑 Total darkness: 'When one puts out his hand [therein], he can hardly see it' (24:40)" : ""}`;
+    $t("#o-stats").innerHTML = `Pressure ≈ <b>${(1 + depth / 10).toFixed(0)}×</b> surface · Water ≈ <b><bdi dir="ltr">${temp.toFixed(0)} °C</bdi></b> · Sunlight <b>${depth >= 1000 ? "none" : (rawPct(depth) >= 1 ? Math.round(rawPct(depth)) : "<1") + "%"}</b>${depth >= 1000 ? "<br>Total darkness: 'When one puts out his hand [therein], he can hardly see it' (24:40)" : ""}`;
     BANDS.forEach((b, i) => { $t("#o-b" + i).style.opacity = Math.max(0.06, bandI(b, depth)); });
   }
   function goDepth(d, secs) {
@@ -341,7 +347,7 @@ TOPIC_SCENES.ocean = function (ctx) {
     const k = 1 / (1 + Math.exp((y - iy) * 4));
     const sal = 0.5 + k * 34.5;
     $t("#o-sal").textContent = sal.toFixed(1);
-    $t("#o-saltxt").innerHTML = sal < 3 ? "💧 Fresh river water (sweet)" : sal > 32 ? "🧂 Salty sea water (bitter)" : "🚧 Inside the boundary layer: salinity changes very quickly";
+    $t("#o-saltxt").innerHTML = sal < 3 ? "Fresh river water (sweet)" : sal > 32 ? "Salty sea water (bitter)" : "Inside the boundary layer: salinity changes very quickly";
     probeTip.material.color.set(sal < 3 ? 0x5fd4a8 : sal > 32 ? 0x3f7fff : 0xffffff);
   }
 
@@ -424,14 +430,21 @@ TOPIC_SCENES.ocean = function (ctx) {
       const p = barGeo.attributes.position.array;
       for (let i = 0; i < p.length; i += 3) p[i + 2] = Math.sin(barBase[i] * 0.8 + time * 2) * 0.12 + Math.sin(barBase[i + 1] * 1.5 + time * 1.3) * 0.08;
       barGeo.attributes.position.needsUpdate = true;
-      barrier.material.opacity = 0.3 + Math.sin(time * 2) * 0.08;
       // particles drift; when they reach the barrier they turn back, so each water keeps its own side
       parts.forEach((pt) => {
         const s = pt.s.position;
         s.addScaledVector(pt.v, dt);
         const iy = interfaceY(s.x);
-        if (pt.fresh && s.y < iy + 0.25) { pt.v.y = Math.abs(pt.v.y) + 0.1; s.y = iy + 0.25; }
-        if (!pt.fresh && s.y > iy - 0.25) { pt.v.y = -Math.abs(pt.v.y) - 0.1; s.y = iy - 0.25; }
+        // The boundary is sharp but it is not a solid wall: now and then a parcel of water crosses
+        // (slow mixing) and takes on the character of the other water. Most particles turn back.
+        if (pt.fresh && s.y < iy + 0.25) {
+          if (Math.random() < MIX_CHANCE) { pt.fresh = false; pt.s.material.color.set(0x6fa8ff); s.y = iy - 0.3; pt.v.y = -Math.abs(pt.v.y) - 0.1; }
+          else { pt.v.y = Math.abs(pt.v.y) + 0.1; s.y = iy + 0.25; }
+        }
+        if (!pt.fresh && s.y > iy - 0.25) {
+          if (Math.random() < MIX_CHANCE) { pt.fresh = true; pt.s.material.color.set(0x9dffd0); s.y = iy + 0.3; pt.v.y = Math.abs(pt.v.y) + 0.1; }
+          else { pt.v.y = -Math.abs(pt.v.y) - 0.1; s.y = iy - 0.25; }
+        }
         if (s.y > -0.2) pt.v.y = -Math.abs(pt.v.y);
         if (s.y < -Hgt + 0.2) pt.v.y = Math.abs(pt.v.y);
         if (s.x > L / 2 - 0.3) { pt.v.x = -Math.abs(pt.v.x); }
