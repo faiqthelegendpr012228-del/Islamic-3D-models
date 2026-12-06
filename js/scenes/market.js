@@ -12,17 +12,17 @@ TOPIC_SCENES.market = function (ctx) {
   const { THREE, scene, camera, controls } = ctx;
   const money = ctx.money;
 
-  scene.background = new THREE.Color(0xf2d9a8);
-  scene.fog = new THREE.Fog(0xf2d9a8, 30, 70);
-  scene.add(new THREE.HemisphereLight(0xffffff, 0xb08850, 0.95));
+  scene.background = new THREE.Color(0x0b1017);
+  scene.fog = new THREE.Fog(0x0b1017, 30, 70);
+  scene.add(new THREE.HemisphereLight(0xdfe6f0, 0x3a2f20, 0.8));
   const sun = new THREE.DirectionalLight(0xfff0d0, 0.8); sun.position.set(-8, 18, 10); scene.add(sun);
 
   // ground with a star-patterned plaza
-  const ground = new THREE.Mesh(new THREE.CircleGeometry(30, 64), H3.mat(0xd9b77e, { roughness: 1 }));
+  const ground = new THREE.Mesh(new THREE.CircleGeometry(30, 64), H3.mat(0x1d2531, { roughness: 1 }));
   ground.rotation.x = -Math.PI / 2; scene.add(ground);
-  const plaza = new THREE.Mesh(new THREE.CircleGeometry(7, 8), H3.mat(0xc79a5b, { roughness: 1 }));
+  const plaza = new THREE.Mesh(new THREE.CircleGeometry(7, 8), H3.mat(0x2a3443, { roughness: 1 }));
   plaza.rotation.x = -Math.PI / 2; plaza.position.y = 0.01; scene.add(plaza);
-  const plaza2 = new THREE.Mesh(new THREE.CircleGeometry(7, 8), H3.mat(0xb98a4e, { roughness: 1 }));
+  const plaza2 = new THREE.Mesh(new THREE.CircleGeometry(7, 8), H3.mat(0x344052, { roughness: 1 }));
   plaza2.rotation.x = -Math.PI / 2; plaza2.rotation.z = Math.PI / 8; plaza2.position.y = 0.005; scene.add(plaza2);
   const fountain = H3.cyl(1.0, 1.2, 0.5, 0xe8e2d0, 0, 0.25, 0, 8); scene.add(fountain);
   scene.add(H3.cyl(0.85, 0.85, 0.52, 0x3fa9d6, 0, 0.27, 0, 8));
@@ -63,7 +63,7 @@ TOPIC_SCENES.market = function (ctx) {
     scene.add(g);
     s.group = g; s.badge = badge;
     ctx.clickable(g, () => screen(s.id));
-    ctx.hotspot(new THREE.Vector3(Math.sin(a) * 10.4, 4.3, Math.cos(a) * 10.4), s.icon + " " + s.name, () => screen(s.id));
+    ctx.hotspot(new THREE.Vector3(Math.sin(a) * 10.4, 4.3, Math.cos(a) * 10.4), s.name, () => screen(s.id));
   });
 
   // scanning beam (a glowing ring that sweeps down over the shop)
@@ -104,7 +104,7 @@ TOPIC_SCENES.market = function (ctx) {
   // RIGHT PANEL
   // =====================================================================
   ctx.tools.innerHTML = `
-    <h3>🏪 Investment Simulator</h3>
+    <h3>Investment Simulator</h3>
     <div class="how">${ctx.topic.howTo}</div>
     <div id="m-wallet"></div>
     <div class="tool-section" id="m-step1">
@@ -124,18 +124,18 @@ TOPIC_SCENES.market = function (ctx) {
       <div class="tool-section">
         <div class="label-sm">Step 3 · Simulate a year</div>
         <div class="tool-row">
-          <button class="btn small" style="background:#3ddc97;border-color:#3ddc97" data-y="0.3">😀 Good year +30%</button>
-          <button class="btn small" data-y="0.08">🙂 Normal +8%</button>
-          <button class="btn small" style="background:#ff6b6b;border-color:#ff6b6b" data-y="-0.2">😟 Bad year −20%</button>
+          <button class="btn small" style="background:transparent;border-color:var(--good);color:var(--good)" data-y="0.3">Good year +30%</button>
+          <button class="btn small" data-y="0.08">Normal +8%</button>
+          <button class="btn small" style="background:transparent;border-color:var(--bad);color:var(--bad)" data-y="-0.2">Bad year −20%</button>
         </div>
-        <div class="tool-row"><button class="btn ghost small" id="m-rand">🎲 Random 5 years</button><button class="btn ghost small" id="m-reset">↺ Reset</button></div>
+        <div class="tool-row"><button class="btn ghost small" id="m-rand">Random 5 years</button><button class="btn ghost small" id="m-reset">↺ Reset</button></div>
       </div>
       <div class="tool-section">
         <div class="label-sm">Side-by-side after <b id="m-ny">0</b> year(s): total gain or loss</div>
         <div class="bars" id="m-bars"></div>
         <div class="bar-labels"><div>Investor</div><div>Entrepreneur</div><div>Interest lender</div><div>Borrower</div></div>
         <div id="m-log"></div>
-        <div class="tool-row"><button class="btn ghost small" id="m-consent">🤝 Mutual consent (4:29)</button><button class="btn ghost small" id="m-loaninfo">⚖️ Why not interest?</button></div>
+        <div class="tool-row"><button class="btn ghost small" id="m-consent">Mutual consent (4:29)</button><button class="btn ghost small" id="m-loaninfo">Why not interest?</button></div>
       </div>
     </div>`;
   const $t = (id) => ctx.tools.querySelector(id);
@@ -156,22 +156,22 @@ TOPIC_SCENES.market = function (ctx) {
   function renderWallet() {
     if (!wBox.isConnected) return false;
     const st = W.state;
-    let html = `<div class="wallet-box"><div class="wb-head"><span class="label-sm">💳 Your wallet · step 2</span><span class="wb-bal">${money(st.balance)}</span></div>`;
+    let html = `<div class="wallet-box"><div class="wb-head"><span class="label-sm">Your wallet · step 2</span><span class="wb-bal">${money(st.balance)}</span></div>`;
     if (!st.earned) {
       html += `<div class="wb-note">Your wallet is empty. Start at the Halal ATM to withdraw your savings.</div>
-               <button class="btn ghost small" id="w-atm">🏧 Go to the ATM ▶</button>`;
+               <button class="btn ghost small" id="w-atm">Go to the ATM ▶</button>`;
     } else if (st.investOpen) {
       const share = walletYears();
       html += `<div class="wb-note">${money(st.invested)} invested in the ${shop ? shop.name : "business"}. Simulate some years below, then close the deal.</div>
-               <button class="btn accent" id="w-close" ${years.length ? "" : "disabled"}>💰 Close the deal: ${years.length ? "get back " + money(Math.max(0, st.invested + share)) : "simulate a year first"}</button>`;
+               <button class="btn accent" id="w-close" ${years.length ? "" : "disabled"}>Close the deal: ${years.length ? "get back " + money(Math.max(0, st.invested + share)) : "simulate a year first"}</button>`;
     } else if (st.returned) {
-      html += `<div class="wb-note">✅ Investment closed: ${st.returned.result >= 0 ? "profit" : "loss"} of ${money(st.returned.result)} after ${st.returned.years} year(s). The risk was shared, not pushed onto one side.</div>
-               <button class="btn accent" id="w-next">🕌 Next: give for generations in the Waqf village ▶</button>`;
+      html += `<div class="wb-note">Investment closed: ${st.returned.result >= 0 ? "profit" : "loss"} of ${money(st.returned.result)} after ${st.returned.years} year(s). The risk was shared, not pushed onto one side.</div>
+               <button class="btn accent" id="w-next">Next: give for generations in the Waqf village ▶</button>`;
     } else if (!shop) {
       html += `<div class="wb-note">Click a shop in the market to screen it. Only a halal business can receive your money.</div>`;
     } else {
       const amt = Math.min(capInv, st.balance);
-      html += `<button class="btn accent" id="w-invest" ${amt > 0 ? "" : "disabled"}>💳 Invest ${money(amt)} from my wallet</button>
+      html += `<button class="btn accent" id="w-invest" ${amt > 0 ? "" : "disabled"}>Invest ${money(amt)} from my wallet</button>
                <div class="wb-note">Into the ${shop.name} as <b>${contract === "mudarabah" ? "Mudarabah" : "Musharakah"}</b>. Change the amount or contract below first if you like.</div>`;
     }
     wBox.innerHTML = html + `</div>`;
@@ -183,13 +183,13 @@ TOPIC_SCENES.market = function (ctx) {
       if (W.invest(amt, shop.name, contract === "mudarabah" ? "Mudarabah" : "Musharakah")) {
         capInv = amt; $t("#m-inv").value = amt; $t("#m-inv").disabled = true;
         resetSim();
-        ctx.toast("💳 " + money(amt) + " invested. Now simulate some years.");
+        ctx.toast("" + money(amt) + " invested. Now simulate some years.");
       }
     });
     on("#w-close", () => {
       const back = W.closeInvestment(walletYears(), years.length);
       $t("#m-inv").disabled = false;
-      ctx.toast("💰 " + money(back) + " returned to your wallet.");
+      ctx.toast("" + money(back) + " returned to your wallet.");
     });
   }
   W.onChange(renderWallet);
@@ -214,18 +214,18 @@ TOPIC_SCENES.market = function (ctx) {
     $t("#m-screen").className = "result-box " + (s.halal ? "good" : "bad");
     if (s.halal) {
       shop = s;
-      $t("#m-screen").innerHTML = `<b>${s.icon} ${s.name}: ✅ PASSED</b><br>${s.why}<br><small>No alcohol, gambling, pork or interest-based income.</small>`;
+      $t("#m-screen").innerHTML = `<b>${s.name}: PASSED</b><br>${s.why}<br><small>No alcohol, gambling, pork or interest-based income.</small>`;
       $t("#m-sim").style.opacity = 1; $t("#m-sim").style.pointerEvents = "auto"; $t("#m-sim").removeAttribute("aria-disabled");
       resetSim();
-      ctx.toast(`✅ ${s.name} passed halal screening. Now choose a contract.`);
+      ctx.toast(`${s.name} passed halal screening. Now choose a contract.`);
     } else {
-      $t("#m-screen").innerHTML = `<b>${s.icon} ${s.name}: ❌ REJECTED</b><br>${s.why}<br><button class="btn ghost small" id="m-why" style="margin-top:6px">📖 Show the verse</button>`;
+      $t("#m-screen").innerHTML = `<b>${s.name}: REJECTED</b><br>${s.why}<br><button class="btn ghost small" id="m-why" style="margin-top:6px">Show the verse</button>`;
       $t("#m-why").onclick = () => ctx.info("screening");
       // a rejected shop locks steps 2 and 3 until a halal shop is chosen
       shop = null;
       $t("#m-sim").style.opacity = 0.45; $t("#m-sim").style.pointerEvents = "none"; $t("#m-sim").setAttribute("aria-disabled", "true");
       resetSim();
-      ctx.toast(`❌ ${s.name} fails halal screening. We cannot invest here.`);
+      ctx.toast(`${s.name} fails halal screening. We cannot invest here.`);
     }
   }
 
@@ -246,7 +246,7 @@ TOPIC_SCENES.market = function (ctx) {
   function simulate(r) {
     if (!shop) return;
     const capital = capInv + capEnt;
-    const result = capital * r * (shop.growth || 1);          // profit (+) or loss (−) of the business
+    const result = capital * r;          // profit (+) or loss (−) of the business: exactly the return you pressed, no hidden multiplier
     let inv = 0, ent = 0;
     if (result >= 0) { inv = result * ratio / 100; ent = result * (100 - ratio) / 100; }
     else if (contract === "mudarabah") { inv = result; ent = 0; }                     // investor carries the money loss
@@ -274,7 +274,7 @@ TOPIC_SCENES.market = function (ctx) {
       <div class="result-box ${last.result >= 0 ? "good" : "bad"}"><b>Year ${years.length}: business ${last.result >= 0 ? "profit" : "loss"} ${money(last.result)}</b><br>
       ${contract === "mudarabah" ? "Mudarabah" : "Musharakah"}: investor ${money(last.inv)}, entrepreneur ${money(last.ent)}${last.result < 0 && contract === "mudarabah" ? " (loses effort, not money)" : ""}.<br>
       Interest loan: lender <b>+${money(last.lend)}</b> guaranteed, borrower ${money(last.borr)}.</div>
-      <div class="how">${last.result < 0 ? "⚖️ In the Islamic contract the risk is shared. With interest, the lender still gains while the borrower sinks into debt." : "Both partners share the success according to their agreement."}</div>` : `<div class="how">Press a year button to start.</div>`;
+      <div class="how">${last.result < 0 ? "In the Islamic contract the risk is shared. With interest, the lender still gains while the borrower sinks into debt." : "Both partners share the success according to their agreement."}</div>` : `<div class="how">Press a year button to start.</div>`;
     // update the 3D coin towers (height ∝ total, red if negative)
     Object.keys(totals).forEach((k) => {
       const t = towers[k];
@@ -293,7 +293,6 @@ TOPIC_SCENES.market = function (ctx) {
       t.mesh.position.y = t.mesh.scale.y / 2;
       t.label.offset.y = t.mesh.scale.y + 0.6;
     });
-    SHOPS.forEach((s) => { if (s.badge.visible) s.badge.position.y = 4.7 + Math.sin(time * 3) * 0.1; });
   }
 
   // ---------------- Presentation actions ----------------
